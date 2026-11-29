@@ -1,9 +1,12 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R2_H2_R1_H1_R1
 
--- Credit: @DomTheDeveloper
--- The Lucas certificate lemma follows the finite-window reduction in PR 57031.
--- The prime 316955440822738177 divides 11^64+1. Its successor supplies
--- 251, whose successor would be a second supplier of 3 alongside 5+1.
+/-!
+# The exponent-64 case of Erdős 1052
+
+The prime 316955440822738177 forces 251. Both 251 and 5 would supply 3.
+
+Credit: @DomTheDeveloper. The Lucas certificate lemma follows upstream PR 57031.
+-/
 
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1
   (facts prime_dvd_prime_pow kernel_balance_one one_add_pow_dvd_of_odd_mul)
@@ -54,21 +57,77 @@ private theorem prime_of_cert (p a : ℕ) (L : List ℕ) :
       rw [cast_power, h, Nat.cast_one]
     have hmod := (ZMod.natCast_eq_natCast_iff' _ _ _).mp hcast
     exact hall q hx (by simpa only [Nat.mod_eq_of_lt (power_lt _), Nat.mod_eq_of_lt hp] using hmod)
-private theorem prime46146251 : Nat.Prime 46146251 := by
-  apply prime_of_cert 46146251 6 [2,5,5,5,5,19,29,67] (by decide +kernel)
+set_option maxRecDepth 12000 in
+private theorem certified251 : Nat.Prime 251 := by
+  apply prime_of_cert 251 6 [2, 5, 5, 5] (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  rcases hq with rfl | rfl | rfl | rfl
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
 
 set_option maxRecDepth 12000 in
-private theorem prime316955440822738177 : Nat.Prime 316955440822738177 := by
-  apply prime_of_cert 316955440822738177 5
-    [2,2,2,2,2,2,2,2,3,3,19,156901,46146251] (by decide +kernel)
+private theorem certified523 : Nat.Prime 523 := by
+  apply prime_of_cert 523 2 [2, 3, 3, 29] (by decide +kernel)
+  intro q hq
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+  rcases hq with rfl | rfl | rfl | rfl
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+
+set_option maxRecDepth 12000 in
+private theorem certified156901 : Nat.Prime 156901 := by
+  apply prime_of_cert 156901 6 [2, 2, 3, 5, 5, 523] (by decide +kernel)
+  intro q hq
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact certified523
+
+set_option maxRecDepth 12000 in
+private theorem certified46146251 : Nat.Prime 46146251 := by
+  apply prime_of_cert 46146251 6 [2, 5, 5, 5, 5, 19, 29, 67] (by decide +kernel)
+  intro q hq
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+
+set_option maxRecDepth 12000 in
+private theorem certified316955440822738177 : Nat.Prime 316955440822738177 := by
+  apply prime_of_cert 316955440822738177 5 [2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 19, 156901, 46146251] (by decide +kernel)
   intro q hq
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
   rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  all_goals first | exact prime46146251 | decide +kernel
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact (by decide +kernel)
+  · exact certified156901
+  · exact certified46146251
 
+set_option maxRecDepth 12000 in
 theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R2_H2_R1_H1_R1.H1 := by
   refine ⟨0, ?_⟩
   intro n hn hs he _ _ _ _ h5 _ _ _
@@ -87,8 +146,8 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_
     one_add_pow_dvd_of_odd_mul (by omega)
   have qroot : 316955440822738177 ∣ (1 : ℕ) + 11 ^ 64 := by decide +kernel
   have hq : 316955440822738177 ∈ P :=
-    root _ prime316955440822738177 (by decide) (by simp) (qroot.trans lift)
-  have h251 : 251 ∈ P := child 251 (by decide) (by decide) (by simp) _ hq (by decide)
+    root _ certified316955440822738177 (by decide) (by simp) (qroot.trans lift)
+  have h251 : 251 ∈ P := child 251 certified251 (by decide) (by simp) _ hq (by decide)
   have same : (251 : ℕ) = 5 :=
     unique 3 (by decide) (by decide) (by simp) 251 h251 5 h5P (by decide) (by decide)
   exact (by decide : (251 : ℕ) ≠ 5) same
