@@ -3,6 +3,7 @@ import OMAReductions.R_Erdos101_erdos_101_R3_H2_R1_H2_R2_H1_R3
 -- Step Erdos101.erdos_101.R3.H2.R1.H2.R2.H1.R3.H1: the incidence identity
 -- and point-pencil bound for four-point lines.
 -- Credit: @DomTheDeveloper; structural lemmas from @ubuwaits.
+-- The second bound uses that two distinct lines through a point share no other point.
 
 open scoped Classical BigOperators
 
