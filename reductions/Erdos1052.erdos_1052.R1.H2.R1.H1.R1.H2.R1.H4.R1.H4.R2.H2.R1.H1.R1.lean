@@ -846,4954 +846,3593 @@ private theorem setting {m e : ℕ} {P : Finset ℕ} (hP : ∀ p ∈ P, p.Prime 
     have h5 := reach 5 (by norm_num) (by decide) (by decide) p hp hd
     exact reserve 5 (by norm_num) (by decide) (by decide) (five_dvd_two_pow_add_one ha) p hp hd
 
+/-- Each listed state has already been excluded by an earlier certificate. -/
+private def Covered (P : Finset ℕ) (states : List (List ℕ × List ℕ × ℕ)) : Prop :=
+  ∀ X Y N, (X,Y,N) ∈ states → St P X Y N → False
+
+private theorem coveredNil {P : Finset ℕ} : Covered P [] := by
+  intro X Y N h
+  cases h
+
+private theorem coveredCons {P : Finset ℕ} {X Y : List ℕ} {N : ℕ}
+    {rest : List (List ℕ × List ℕ × ℕ)} (first : St P X Y N → False)
+    (remaining : Covered P rest) : Covered P ((X,Y,N) :: rest) := by
+  intro A B t h hs
+  rcases List.mem_cons.mp h with eq | mem
+  · simp only [Prod.mk.injEq] at eq
+    rcases eq with ⟨rfl, rfl, rfl⟩
+    exact first hs
+  · exact remaining A B t mem hs
+
+
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need43c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,127,61,31,3,5,7] [11,13,43] 223 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 223 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 223 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need43c1 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,241,127,61,31,3,5,7] [223,11,13,43] 307 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 307 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 307 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need43c2 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,127,61,31,3,5,7] [241,223,11,13,43] 307 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 307 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 307 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need43c3 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [127,61,31,3,5,7] [223,11,13,43] 127 → False := by
-  refine chunk_sound C [([307,241,127,61,31,3,5,7], [223,11,13,43], 307),([307,127,61,31,3,5,7], [241,223,11,13,43], 307)] ?branches 55 _ _ 127 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need43c1 C hs
-    · exact need43c2 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need43c1 C) (coveredCons (need43c2 C) coveredNil)) 55 _ _ 127 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need43c4 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [241,61,31,3,5,7] [223,127,11,13,43] 241 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 241 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 241 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need43c5 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [61,31,3,5,7] [127,11,13,43] 121 → False := by
-  refine chunk_sound C [([241,61,31,3,5,7], [223,127,11,13,43], 241)] ?branches 55 _ _ 121 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need43c4 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need43c4 C) coveredNil) 55 _ _ 121 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need43c6 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [127,31,3,5,7] [61,11,13,43] 127 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 127 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 127 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need43c7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [31,3,5,7] [127,61,11,13,43] 121 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 121 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 121 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need43c8 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7] [11,13,43] 17 → False := by
-  refine chunk_sound C [([223,127,61,31,3,5,7], [11,13,43], 223),([127,61,31,3,5,7], [223,11,13,43], 127),([61,31,3,5,7], [127,11,13,43], 121),([127,31,3,5,7], [61,11,13,43], 127),([31,3,5,7], [127,61,11,13,43], 121)] ?branches 55 _ _ 17 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need43c0 C hs
-    · exact need43c3 C hs
-    · exact need43c5 C hs
-    · exact need43c6 C hs
-    · exact need43c7 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need43c0 C) (coveredCons (need43c3 C) (coveredCons (need43c5 C) (coveredCons (need43c6 C) (coveredCons (need43c7 C) coveredNil))))) 55 _ _ 17 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need43 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7] [11,13,43] 3 → False := by
-  refine chunk_sound C [([3,5,7], [11,13,43], 17)] ?branches 55 _ _ 3 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need43c8 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need43c8 C) coveredNil) 55 _ _ 3 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need31c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,43] [11,13,31] 65 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 65 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 65 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need31 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,43] [11,13,31] 3 → False := by
-  refine chunk_sound C [([3,5,7,43], [11,13,31], 65)] ?branches 55 _ _ 3 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need31c0 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need31c0 C) coveredNil) 55 _ _ 3 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need61c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [241,223,127,31,3,5,7,43] [11,13,61] 961 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 961 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 961 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need61c1 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,127,31,3,5,7,43] [241,11,13,61] 445 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 445 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 445 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need61c2 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,241,127,31,3,5,7,43] [223,11,13,61] 613 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 613 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 613 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need61c3 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [601,241,127,31,3,5,7,43] [433,307,223,11,13,61] 601 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 601 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 601 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need61c4 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,241,127,31,3,5,7,43] [601,433,307,223,11,13,61] 967 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 967 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need61c5 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [241,127,31,3,5,7,43] [601,433,307,223,11,13,61] 481 → False := by
-  refine chunk_sound C [([967,241,127,31,3,5,7,43], [601,433,307,223,11,13,61], 967)] ?branches 55 _ _ 481 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need61c4 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need61c4 C) coveredNil) 55 _ _ 481 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need61c6 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,127,31,3,5,7,43] [241,223,11,13,61] 613 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 613 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 613 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need61c7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [127,31,3,5,7,43] [241,223,11,13,61] 253 → False := by
-  refine chunk_sound C [([307,127,31,3,5,7,43], [241,223,11,13,61], 613)] ?branches 55 _ _ 253 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need61c6 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need61c6 C) coveredNil) 55 _ _ 253 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need61c8 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [127,31,3,5,7,43] [11,13,61] 127 → False := by
-  refine chunk_sound C [([241,223,127,31,3,5,7,43], [11,13,61], 961),([223,127,31,3,5,7,43], [241,11,13,61], 445),([307,241,127,31,3,5,7,43], [223,11,13,61], 613),([601,241,127,31,3,5,7,43], [433,307,223,11,13,61], 601),([241,127,31,3,5,7,43], [601,433,307,223,11,13,61], 481),([127,31,3,5,7,43], [241,223,11,13,61], 253)] ?branches 55 _ _ 127 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need61c0 C hs
-    · exact need61c1 C hs
-    · exact need61c2 C hs
-    · exact need61c3 C hs
-    · exact need61c5 C hs
-    · exact need61c7 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need61c0 C) (coveredCons (need61c1 C) (coveredCons (need61c2 C) (coveredCons (need61c3 C) (coveredCons (need61c5 C) (coveredCons (need61c7 C) coveredNil)))))) 55 _ _ 127 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need61c9 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,241,31,3,5,7,43] [223,127,11,13,61] 307 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 307 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 307 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need61c10 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [31,3,5,7,43] [241,223,127,11,13,61] 241 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 241 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 241 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need61c11 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [31,3,5,7,43] [127,11,13,61] 121 → False := by
-  refine chunk_sound C [([307,241,31,3,5,7,43], [223,127,11,13,61], 307),([31,3,5,7,43], [241,223,127,11,13,61], 241)] ?branches 55 _ _ 121 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need61c9 C hs
-    · exact need61c10 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need61c9 C) (coveredCons (need61c10 C) coveredNil)) 55 _ _ 121 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need61c12 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,43] [31,11,13,61] 65 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 65 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 65 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need61 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,43] [11,13,61] 3 → False := by
-  refine chunk_sound C [([127,31,3,5,7,43], [11,13,61], 127),([31,3,5,7,43], [127,11,13,61], 121),([3,5,7,43], [31,11,13,61], 65)] ?branches 55 _ _ 3 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need61c8 C hs
-    · exact need61c11 C hs
-    · exact need61c12 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need61c8 C) (coveredCons (need61c11 C) (coveredCons (need61c12 C) coveredNil))) 55 _ _ 3 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,241,223,61,31,3,5,7,43] [11,13,127] 967 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 967 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c1 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1783,967,241,223,61,31,3,5,7,43] [487,11,13,127] 1783 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1783 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1783 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c2 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,241,223,61,31,3,5,7,43] [1783,487,11,13,127] 1933 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1933 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c3 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [241,223,61,31,3,5,7,43] [487,11,13,127] 961 → False := by
-  refine chunk_sound C [([1783,967,241,223,61,31,3,5,7,43], [487,11,13,127], 1783),([967,241,223,61,31,3,5,7,43], [1783,487,11,13,127], 1933)] ?branches 55 _ _ 961 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need127c1 C hs
-    · exact need127c2 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need127c1 C) (coveredCons (need127c2 C) coveredNil)) 55 _ _ 961 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c4 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,61,31,3,5,7,43] [487,241,11,13,127] 889 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 889 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 889 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c5 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,61,31,3,5,7,43] [241,11,13,127] 445 → False := by
-  refine chunk_sound C [([223,61,31,3,5,7,43], [487,241,11,13,127], 889)] ?branches 55 _ _ 445 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need127c4 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need127c4 C) coveredNil) 55 _ _ 445 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c6 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,613,487,307,241,61,31,3,5,7,43] [223,11,13,127] 967 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 967 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,613,307,241,61,31,3,5,7,43] [487,223,11,13,127] 1933 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1933 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c8 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,307,241,61,31,3,5,7,43] [613,487,223,11,13,127] 1933 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1933 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c9 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,241,61,31,3,5,7,43] [487,223,11,13,127] 613 → False := by
-  refine chunk_sound C [([967,613,307,241,61,31,3,5,7,43], [487,223,11,13,127], 1933),([967,307,241,61,31,3,5,7,43], [613,487,223,11,13,127], 1933)] ?branches 55 _ _ 613 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need127c7 C hs
-    · exact need127c8 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need127c7 C) (coveredCons (need127c8 C) coveredNil)) 55 _ _ 613 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c10 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,241,61,31,3,5,7,43] [223,11,13,127] 307 → False := by
-  refine chunk_sound C [([967,613,487,307,241,61,31,3,5,7,43], [223,11,13,127], 967),([307,241,61,31,3,5,7,43], [487,223,11,13,127], 613)] ?branches 55 _ _ 307 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need127c6 C hs
-    · exact need127c9 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need127c6 C) (coveredCons (need127c9 C) coveredNil)) 55 _ _ 307 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c11 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [601,487,241,61,31,3,5,7,43] [307,223,11,13,127] 601 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 601 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 601 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c12 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,241,61,31,3,5,7,43] [1231,601,307,223,11,13,127] 967 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 967 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c13 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,241,61,31,3,5,7,43] [601,307,223,11,13,127] 487 → False := by
-  refine chunk_sound C [([967,487,241,61,31,3,5,7,43], [1231,601,307,223,11,13,127], 967)] ?branches 55 _ _ 487 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need127c12 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need127c12 C) coveredNil) 55 _ _ 487 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c14 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,601,241,61,31,3,5,7,43] [487,307,223,11,13,127] 967 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 967 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c15 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,241,61,31,3,5,7,43] [1693,1231,853,601,487,307,223,11,13,127] 1933 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1933 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c16 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,241,61,31,3,5,7,43] [853,601,487,307,223,11,13,127] 967 → False := by
-  refine chunk_sound C [([967,241,61,31,3,5,7,43], [1693,1231,853,601,487,307,223,11,13,127], 1933)] ?branches 55 _ _ 967 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need127c15 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need127c15 C) coveredNil) 55 _ _ 967 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c17 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [241,61,31,3,5,7,43] [601,487,307,223,11,13,127] 481 → False := by
-  refine chunk_sound C [([967,241,61,31,3,5,7,43], [853,601,487,307,223,11,13,127], 967)] ?branches 55 _ _ 481 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need127c16 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need127c16 C) coveredNil) 55 _ _ 481 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c18 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [241,61,31,3,5,7,43] [307,223,11,13,127] 241 → False := by
-  refine chunk_sound C [([601,487,241,61,31,3,5,7,43], [307,223,11,13,127], 601),([487,241,61,31,3,5,7,43], [601,307,223,11,13,127], 487),([967,601,241,61,31,3,5,7,43], [487,307,223,11,13,127], 967),([241,61,31,3,5,7,43], [601,487,307,223,11,13,127], 481)] ?branches 55 _ _ 241 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need127c11 C hs
-    · exact need127c13 C hs
-    · exact need127c14 C hs
-    · exact need127c17 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need127c11 C) (coveredCons (need127c13 C) (coveredCons (need127c14 C) (coveredCons (need127c17 C) coveredNil)))) 55 _ _ 241 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c19 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,307,61,31,3,5,7,43] [241,223,11,13,127] 487 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 487 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 487 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c20 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,61,31,3,5,7,43] [241,223,11,13,127] 307 → False := by
-  refine chunk_sound C [([487,307,61,31,3,5,7,43], [241,223,11,13,127], 487)] ?branches 55 _ _ 307 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need127c19 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need127c19 C) coveredNil) 55 _ _ 307 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c21 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,61,31,3,5,7,43] [307,241,223,11,13,127] 487 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 487 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 487 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c22 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [61,31,3,5,7,43] [601,487,307,241,223,11,13,127] 481 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 481 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 481 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c23 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [61,31,3,5,7,43] [223,11,13,127] 241 → False := by
-  refine chunk_sound C [([307,241,61,31,3,5,7,43], [223,11,13,127], 307),([241,61,31,3,5,7,43], [307,223,11,13,127], 241),([307,61,31,3,5,7,43], [241,223,11,13,127], 307),([487,61,31,3,5,7,43], [307,241,223,11,13,127], 487),([61,31,3,5,7,43], [601,487,307,241,223,11,13,127], 481)] ?branches 55 _ _ 241 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need127c10 C hs
-    · exact need127c18 C hs
-    · exact need127c20 C hs
-    · exact need127c21 C hs
-    · exact need127c22 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need127c10 C) (coveredCons (need127c18 C) (coveredCons (need127c20 C) (coveredCons (need127c21 C) (coveredCons (need127c22 C) coveredNil))))) 55 _ _ 241 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c24 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [61,31,3,5,7,43] [11,13,127] 61 → False := by
-  refine chunk_sound C [([967,487,241,223,61,31,3,5,7,43], [11,13,127], 967),([241,223,61,31,3,5,7,43], [487,11,13,127], 961),([223,61,31,3,5,7,43], [241,11,13,127], 445),([61,31,3,5,7,43], [223,11,13,127], 241)] ?branches 55 _ _ 61 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need127c0 C hs
-    · exact need127c3 C hs
-    · exact need127c5 C hs
-    · exact need127c23 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need127c0 C) (coveredCons (need127c3 C) (coveredCons (need127c5 C) (coveredCons (need127c23 C) coveredNil)))) 55 _ _ 61 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c25 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,241,31,3,5,7,43] [223,61,11,13,127] 307 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 307 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 307 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c26 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [31,3,5,7,43] [241,223,61,11,13,127] 241 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 241 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 241 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c27 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [31,3,5,7,43] [61,11,13,127] 121 → False := by
-  refine chunk_sound C [([307,241,31,3,5,7,43], [223,61,11,13,127], 307),([31,3,5,7,43], [241,223,61,11,13,127], 241)] ?branches 55 _ _ 121 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need127c25 C hs
-    · exact need127c26 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need127c25 C) (coveredCons (need127c26 C) coveredNil)) 55 _ _ 121 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127c28 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,43] [11,13,127] 17 → False := by
-  refine chunk_sound C [([61,31,3,5,7,43], [11,13,127], 61),([31,3,5,7,43], [61,11,13,127], 121)] ?branches 55 _ _ 17 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need127c24 C hs
-    · exact need127c27 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need127c24 C) (coveredCons (need127c27 C) coveredNil)) 55 _ _ 17 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,43] [11,13,127] 3 → False := by
-  refine chunk_sound C [([3,5,7,43], [11,13,127], 17)] ?branches 55 _ _ 3 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need127c28 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need127c28 C) coveredNil) 55 _ _ 3 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1933,1783,967,487,223,127,61,31,3,5,7,43] [5503,11,13,241] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c1 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,1783,967,487,223,127,61,31,3,5,7,43] [11,13,241] 5323 → False := by
-  refine chunk_sound C [([8191,5323,1933,1783,967,487,223,127,61,31,3,5,7,43], [5503,11,13,241], 8191)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need241c0 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c0 C) coveredNil) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c2 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1783,967,487,223,127,61,31,3,5,7,43] [5323,11,13,241] 3865 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3865 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c3 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1783,967,487,223,127,61,31,3,5,7,43] [1933,11,13,241] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c4 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1783,967,487,223,127,61,31,3,5,7,43] [1933,11,13,241] 3565 → False := by
-  refine chunk_sound C [([5323,1783,967,487,223,127,61,31,3,5,7,43], [1933,11,13,241], 5323)] ?branches 55 _ _ 3565 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need241c3 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c3 C) coveredNil) 55 _ _ 3565 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c5 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,1933,967,487,223,127,61,31,3,5,7,43] [1783,11,13,241] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c6 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,967,487,223,127,61,31,3,5,7,43] [5503,1783,11,13,241] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5503,1933,967,487,223,127,61,31,3,5,7,43] [5323,1783,11,13,241] 5503 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5503 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5503 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c8 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,487,223,127,61,31,3,5,7,43] [5503,5323,1783,11,13,241] 3865 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3865 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c9 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,967,487,223,127,61,31,3,5,7,43] [1933,1783,11,13,241] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c10 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,223,127,61,31,3,5,7,43] [5323,1933,1783,11,13,241] 3865 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3865 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c11 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,223,127,61,31,3,5,7,43] [1783,11,13,241] 1933 → False := by
-  refine chunk_sound C [([8191,5503,5323,1933,967,487,223,127,61,31,3,5,7,43], [1783,11,13,241], 8191),([5323,1933,967,487,223,127,61,31,3,5,7,43], [5503,1783,11,13,241], 5323),([5503,1933,967,487,223,127,61,31,3,5,7,43], [5323,1783,11,13,241], 5503),([1933,967,487,223,127,61,31,3,5,7,43], [5503,5323,1783,11,13,241], 3865),([5323,967,487,223,127,61,31,3,5,7,43], [1933,1783,11,13,241], 5323),([967,487,223,127,61,31,3,5,7,43], [5323,1933,1783,11,13,241], 3865)] ?branches 55 _ _ 1933 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need241c5 C hs
-    · exact need241c6 C hs
-    · exact need241c7 C hs
-    · exact need241c8 C hs
-    · exact need241c9 C hs
-    · exact need241c10 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c5 C) (coveredCons (need241c6 C) (coveredCons (need241c7 C) (coveredCons (need241c8 C) (coveredCons (need241c9 C) (coveredCons (need241c10 C) coveredNil)))))) 55 _ _ 1933 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c12 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1783,487,223,127,61,31,3,5,7,43] [967,11,13,241] 3565 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3565 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3565 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c13 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,223,127,61,31,3,5,7,43] [1783,967,11,13,241] 3889 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3889 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3889 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c14 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,1783,967,223,127,61,31,3,5,7,43] [487,11,13,241] 3901 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3901 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c15 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,1783,967,223,127,61,31,3,5,7,43] [1951,487,11,13,241] 2683 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2683 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c16 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1783,967,223,127,61,31,3,5,7,43] [2683,1951,487,11,13,241] 3865 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3865 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c17 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1783,967,223,127,61,31,3,5,7,43] [1933,487,11,13,241] 3901 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3901 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c18 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1783,967,223,127,61,31,3,5,7,43] [1951,1933,487,11,13,241] 2683 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2683 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c19 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1783,967,223,127,61,31,3,5,7,43] [1951,1933,487,11,13,241] 1783 → False := by
-  refine chunk_sound C [([2683,1783,967,223,127,61,31,3,5,7,43], [1951,1933,487,11,13,241], 2683)] ?branches 55 _ _ 1783 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need241c18 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c18 C) coveredNil) 55 _ _ 1783 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c20 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,967,223,127,61,31,3,5,7,43] [1783,487,11,13,241] 3901 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3901 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c21 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,967,223,127,61,31,3,5,7,43] [1951,1783,487,11,13,241] 2683 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2683 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c22 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,223,127,61,31,3,5,7,43] [2683,1951,1783,487,11,13,241] 3865 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3865 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c23 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,967,223,127,61,31,3,5,7,43] [1933,1783,487,11,13,241] 3901 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3901 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c24 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,967,223,127,61,31,3,5,7,43] [1951,1933,1783,487,11,13,241] 2683 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2683 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c25 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,223,127,61,31,3,5,7,43] [1951,1933,1783,487,11,13,241] 1933 → False := by
-  refine chunk_sound C [([2683,967,223,127,61,31,3,5,7,43], [1951,1933,1783,487,11,13,241], 2683)] ?branches 55 _ _ 1933 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need241c24 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c24 C) coveredNil) 55 _ _ 1933 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c26 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,223,127,61,31,3,5,7,43] [487,11,13,241] 967 → False := by
-  refine chunk_sound C [([1951,1933,1783,967,223,127,61,31,3,5,7,43], [487,11,13,241], 3901),([2683,1933,1783,967,223,127,61,31,3,5,7,43], [1951,487,11,13,241], 2683),([1933,1783,967,223,127,61,31,3,5,7,43], [2683,1951,487,11,13,241], 3865),([1951,1783,967,223,127,61,31,3,5,7,43], [1933,487,11,13,241], 3901),([1783,967,223,127,61,31,3,5,7,43], [1951,1933,487,11,13,241], 1783),([1951,1933,967,223,127,61,31,3,5,7,43], [1783,487,11,13,241], 3901),([2683,1933,967,223,127,61,31,3,5,7,43], [1951,1783,487,11,13,241], 2683),([1933,967,223,127,61,31,3,5,7,43], [2683,1951,1783,487,11,13,241], 3865),([1951,967,223,127,61,31,3,5,7,43], [1933,1783,487,11,13,241], 3901),([967,223,127,61,31,3,5,7,43], [1951,1933,1783,487,11,13,241], 1933)] ?branches 55 _ _ 967 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need241c14 C hs
-    · exact need241c15 C hs
-    · exact need241c16 C hs
-    · exact need241c17 C hs
-    · exact need241c19 C hs
-    · exact need241c20 C hs
-    · exact need241c21 C hs
-    · exact need241c22 C hs
-    · exact need241c23 C hs
-    · exact need241c25 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c14 C) (coveredCons (need241c15 C) (coveredCons (need241c16 C) (coveredCons (need241c17 C) (coveredCons (need241c19 C) (coveredCons (need241c20 C) (coveredCons (need241c21 C) (coveredCons (need241c22 C) (coveredCons (need241c23 C) (coveredCons (need241c25 C) coveredNil)))))))))) 55 _ _ 967 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c27 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1783,223,127,61,31,3,5,7,43] [967,487,11,13,241] 1783 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1783 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1783 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c28 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,127,61,31,3,5,7,43] [1783,967,487,11,13,241] 1777 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1777 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1777 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c29 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,127,61,31,3,5,7,43] [11,13,241] 445 → False := by
-  refine chunk_sound C [([5323,1933,1783,967,487,223,127,61,31,3,5,7,43], [11,13,241], 5323),([1933,1783,967,487,223,127,61,31,3,5,7,43], [5323,11,13,241], 3865),([1783,967,487,223,127,61,31,3,5,7,43], [1933,11,13,241], 3565),([967,487,223,127,61,31,3,5,7,43], [1783,11,13,241], 1933),([1783,487,223,127,61,31,3,5,7,43], [967,11,13,241], 3565),([487,223,127,61,31,3,5,7,43], [1783,967,11,13,241], 3889),([967,223,127,61,31,3,5,7,43], [487,11,13,241], 967),([1783,223,127,61,31,3,5,7,43], [967,487,11,13,241], 1783),([223,127,61,31,3,5,7,43], [1783,967,487,11,13,241], 1777)] ?branches 55 _ _ 445 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need241c1 C hs
-    · exact need241c2 C hs
-    · exact need241c4 C hs
-    · exact need241c11 C hs
-    · exact need241c12 C hs
-    · exact need241c13 C hs
-    · exact need241c26 C hs
-    · exact need241c27 C hs
-    · exact need241c28 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c1 C) (coveredCons (need241c2 C) (coveredCons (need241c4 C) (coveredCons (need241c11 C) (coveredCons (need241c12 C) (coveredCons (need241c13 C) (coveredCons (need241c26 C) (coveredCons (need241c27 C) (coveredCons (need241c28 C) coveredNil))))))))) 55 _ _ 445 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c30 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,4903,1933,967,613,487,307,127,61,31,3,5,7,43] [5503,223,11,13,241] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c31 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,4903,1933,967,613,487,307,127,61,31,3,5,7,43] [223,11,13,241] 5323 → False := by
-  refine chunk_sound C [([8191,5323,4903,1933,967,613,487,307,127,61,31,3,5,7,43], [5503,223,11,13,241], 8191)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need241c30 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c30 C) coveredNil) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c32 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,4903,1933,967,613,487,307,127,61,31,3,5,7,43] [5503,5323,223,11,13,241] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c33 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,1933,967,613,487,307,127,61,31,3,5,7,43] [5323,223,11,13,241] 4903 → False := by
-  refine chunk_sound C [([8191,4903,1933,967,613,487,307,127,61,31,3,5,7,43], [5503,5323,223,11,13,241], 8191)] ?branches 55 _ _ 4903 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need241c32 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c32 C) coveredNil) 55 _ _ 4903 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c34 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1933,967,613,487,307,127,61,31,3,5,7,43] [5503,4903,223,11,13,241] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c35 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,967,613,487,307,127,61,31,3,5,7,43] [4903,223,11,13,241] 5323 → False := by
-  refine chunk_sound C [([8191,5323,1933,967,613,487,307,127,61,31,3,5,7,43], [5503,4903,223,11,13,241], 8191)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need241c34 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c34 C) coveredNil) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c36 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,613,487,307,127,61,31,3,5,7,43] [5323,4903,223,11,13,241] 3865 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3865 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c37 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,4903,967,613,487,307,127,61,31,3,5,7,43] [1933,223,11,13,241] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c38 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,967,613,487,307,127,61,31,3,5,7,43] [5323,1933,223,11,13,241] 4903 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 4903 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c39 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,967,613,487,307,127,61,31,3,5,7,43] [4903,1933,223,11,13,241] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c40 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,613,487,307,127,61,31,3,5,7,43] [1933,223,11,13,241] 3865 → False := by
-  refine chunk_sound C [([5323,4903,967,613,487,307,127,61,31,3,5,7,43], [1933,223,11,13,241], 5323),([4903,967,613,487,307,127,61,31,3,5,7,43], [5323,1933,223,11,13,241], 4903),([5323,967,613,487,307,127,61,31,3,5,7,43], [4903,1933,223,11,13,241], 5323)] ?branches 55 _ _ 3865 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need241c37 C hs
-    · exact need241c38 C hs
-    · exact need241c39 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c37 C) (coveredCons (need241c38 C) (coveredCons (need241c39 C) coveredNil))) 55 _ _ 3865 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c41 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,613,487,307,127,61,31,3,5,7,43] [967,223,11,13,241] 4903 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 4903 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c42 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [613,487,307,127,61,31,3,5,7,43] [4903,967,223,11,13,241] 4897 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 4897 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 4897 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c43 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,487,307,127,61,31,3,5,7,43] [613,223,11,13,241] 3865 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3865 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c44 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,307,127,61,31,3,5,7,43] [613,223,11,13,241] 1933 → False := by
-  refine chunk_sound C [([1933,967,487,307,127,61,31,3,5,7,43], [613,223,11,13,241], 3865)] ?branches 55 _ _ 1933 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need241c43 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c43 C) coveredNil) 55 _ _ 1933 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c45 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,307,127,61,31,3,5,7,43] [223,11,13,241] 487 → False := by
-  refine chunk_sound C [([5323,4903,1933,967,613,487,307,127,61,31,3,5,7,43], [223,11,13,241], 5323),([4903,1933,967,613,487,307,127,61,31,3,5,7,43], [5323,223,11,13,241], 4903),([5323,1933,967,613,487,307,127,61,31,3,5,7,43], [4903,223,11,13,241], 5323),([1933,967,613,487,307,127,61,31,3,5,7,43], [5323,4903,223,11,13,241], 3865),([967,613,487,307,127,61,31,3,5,7,43], [1933,223,11,13,241], 3865),([4903,613,487,307,127,61,31,3,5,7,43], [967,223,11,13,241], 4903),([613,487,307,127,61,31,3,5,7,43], [4903,967,223,11,13,241], 4897),([967,487,307,127,61,31,3,5,7,43], [613,223,11,13,241], 1933)] ?branches 55 _ _ 487 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need241c31 C hs
-    · exact need241c33 C hs
-    · exact need241c35 C hs
-    · exact need241c36 C hs
-    · exact need241c40 C hs
-    · exact need241c41 C hs
-    · exact need241c42 C hs
-    · exact need241c44 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c31 C) (coveredCons (need241c33 C) (coveredCons (need241c35 C) (coveredCons (need241c36 C) (coveredCons (need241c40 C) (coveredCons (need241c41 C) (coveredCons (need241c42 C) (coveredCons (need241c44 C) coveredNil)))))))) 55 _ _ 487 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c46 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,1951,1933,967,613,307,127,61,31,3,5,7,43] [487,223,11,13,241] 4903 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 4903 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c47 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,967,613,307,127,61,31,3,5,7,43] [4903,487,223,11,13,241] 3901 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3901 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c48 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,2683,1933,967,613,307,127,61,31,3,5,7,43] [1951,487,223,11,13,241] 4903 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 4903 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c49 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,967,613,307,127,61,31,3,5,7,43] [4903,1951,487,223,11,13,241] 2683 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2683 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c50 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,1933,967,613,307,127,61,31,3,5,7,43] [2683,1951,487,223,11,13,241] 4903 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 4903 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c51 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,613,307,127,61,31,3,5,7,43] [4903,2683,1951,487,223,11,13,241] 3865 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3865 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c52 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,1951,967,613,307,127,61,31,3,5,7,43] [1933,487,223,11,13,241] 4903 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 4903 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c53 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,967,613,307,127,61,31,3,5,7,43] [4903,1933,487,223,11,13,241] 3901 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3901 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c54 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,2683,967,613,307,127,61,31,3,5,7,43] [1951,1933,487,223,11,13,241] 4903 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 4903 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c55 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,967,613,307,127,61,31,3,5,7,43] [4903,1951,1933,487,223,11,13,241] 2683 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2683 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c56 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,613,307,127,61,31,3,5,7,43] [2683,1951,1933,487,223,11,13,241] 3865 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3865 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c57 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,613,307,127,61,31,3,5,7,43] [487,223,11,13,241] 1933 → False := by
-  refine chunk_sound C [([4903,1951,1933,967,613,307,127,61,31,3,5,7,43], [487,223,11,13,241], 4903),([1951,1933,967,613,307,127,61,31,3,5,7,43], [4903,487,223,11,13,241], 3901),([4903,2683,1933,967,613,307,127,61,31,3,5,7,43], [1951,487,223,11,13,241], 4903),([2683,1933,967,613,307,127,61,31,3,5,7,43], [4903,1951,487,223,11,13,241], 2683),([4903,1933,967,613,307,127,61,31,3,5,7,43], [2683,1951,487,223,11,13,241], 4903),([1933,967,613,307,127,61,31,3,5,7,43], [4903,2683,1951,487,223,11,13,241], 3865),([4903,1951,967,613,307,127,61,31,3,5,7,43], [1933,487,223,11,13,241], 4903),([1951,967,613,307,127,61,31,3,5,7,43], [4903,1933,487,223,11,13,241], 3901),([4903,2683,967,613,307,127,61,31,3,5,7,43], [1951,1933,487,223,11,13,241], 4903),([2683,967,613,307,127,61,31,3,5,7,43], [4903,1951,1933,487,223,11,13,241], 2683),([967,613,307,127,61,31,3,5,7,43], [2683,1951,1933,487,223,11,13,241], 3865)] ?branches 55 _ _ 1933 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need241c46 C hs
-    · exact need241c47 C hs
-    · exact need241c48 C hs
-    · exact need241c49 C hs
-    · exact need241c50 C hs
-    · exact need241c51 C hs
-    · exact need241c52 C hs
-    · exact need241c53 C hs
-    · exact need241c54 C hs
-    · exact need241c55 C hs
-    · exact need241c56 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c46 C) (coveredCons (need241c47 C) (coveredCons (need241c48 C) (coveredCons (need241c49 C) (coveredCons (need241c50 C) (coveredCons (need241c51 C) (coveredCons (need241c52 C) (coveredCons (need241c53 C) (coveredCons (need241c54 C) (coveredCons (need241c55 C) (coveredCons (need241c56 C) coveredNil))))))))))) 55 _ _ 1933 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c58 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [613,307,127,61,31,3,5,7,43] [967,487,223,11,13,241] 1225 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1225 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1225 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c59 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,307,127,61,31,3,5,7,43] [1951,613,487,223,11,13,241] 1933 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1933 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c60 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,307,127,61,31,3,5,7,43] [1933,613,487,223,11,13,241] 1933 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1933 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c61 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,307,127,61,31,3,5,7,43] [613,487,223,11,13,241] 967 → False := by
-  refine chunk_sound C [([1933,967,307,127,61,31,3,5,7,43], [1951,613,487,223,11,13,241], 1933),([967,307,127,61,31,3,5,7,43], [1933,613,487,223,11,13,241], 1933)] ?branches 55 _ _ 967 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need241c59 C hs
-    · exact need241c60 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c59 C) (coveredCons (need241c60 C) coveredNil)) 55 _ _ 967 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c62 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,127,61,31,3,5,7,43] [487,223,11,13,241] 613 → False := by
-  refine chunk_sound C [([967,613,307,127,61,31,3,5,7,43], [487,223,11,13,241], 1933),([613,307,127,61,31,3,5,7,43], [967,487,223,11,13,241], 1225),([967,307,127,61,31,3,5,7,43], [613,487,223,11,13,241], 967)] ?branches 55 _ _ 613 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need241c57 C hs
-    · exact need241c58 C hs
-    · exact need241c61 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c57 C) (coveredCons (need241c58 C) (coveredCons (need241c61 C) coveredNil))) 55 _ _ 613 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c63 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1201,967,601,487,127,61,31,3,5,7,43] [307,223,11,13,241] 1201 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1201 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1201 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c64 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [601,487,127,61,31,3,5,7,43] [307,223,11,13,241] 601 → False := by
-  refine chunk_sound C [([1201,967,601,487,127,61,31,3,5,7,43], [307,223,11,13,241], 1201)] ?branches 55 _ _ 601 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need241c63 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c63 C) coveredNil) 55 _ _ 601 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c65 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,127,61,31,3,5,7,43] [1777,1693,1231,601,307,223,11,13,241] 967 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 967 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c66 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,127,61,31,3,5,7,43] [1231,601,307,223,11,13,241] 967 → False := by
-  refine chunk_sound C [([967,487,127,61,31,3,5,7,43], [1777,1693,1231,601,307,223,11,13,241], 967)] ?branches 55 _ _ 967 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need241c65 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c65 C) coveredNil) 55 _ _ 967 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c67 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,127,61,31,3,5,7,43] [601,307,223,11,13,241] 487 → False := by
-  refine chunk_sound C [([967,487,127,61,31,3,5,7,43], [1231,601,307,223,11,13,241], 967)] ?branches 55 _ _ 487 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need241c66 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c66 C) coveredNil) 55 _ _ 487 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c68 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1201,967,601,127,61,31,3,5,7,43] [487,307,223,11,13,241] 1201 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1201 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1201 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c69 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,601,127,61,31,3,5,7,43] [1201,487,307,223,11,13,241] 1933 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1933 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c70 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [601,127,61,31,3,5,7,43] [967,487,307,223,11,13,241] 1201 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1201 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1201 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c71 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1231,967,127,61,31,3,5,7,43] [853,601,487,307,223,11,13,241] 1231 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1231 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1231 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c72 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1693,967,127,61,31,3,5,7,43] [1231,853,601,487,307,223,11,13,241] 1693 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1693 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1693 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c73 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1777,967,127,61,31,3,5,7,43] [1693,1231,853,601,487,307,223,11,13,241] 1777 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1777 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1777 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c74 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,127,61,31,3,5,7,43] [1777,1693,1231,853,601,487,307,223,11,13,241] 1933 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1933 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c75 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [127,61,31,3,5,7,43] [1693,1231,967,853,601,487,307,223,11,13,241] 1009 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1009 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1009 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c76 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [127,61,31,3,5,7,43] [853,601,487,307,223,11,13,241] 505 → False := by
-  refine chunk_sound C [([1231,967,127,61,31,3,5,7,43], [853,601,487,307,223,11,13,241], 1231),([1693,967,127,61,31,3,5,7,43], [1231,853,601,487,307,223,11,13,241], 1693),([1777,967,127,61,31,3,5,7,43], [1693,1231,853,601,487,307,223,11,13,241], 1777),([967,127,61,31,3,5,7,43], [1777,1693,1231,853,601,487,307,223,11,13,241], 1933),([127,61,31,3,5,7,43], [1693,1231,967,853,601,487,307,223,11,13,241], 1009)] ?branches 55 _ _ 505 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need241c71 C hs
-    · exact need241c72 C hs
-    · exact need241c73 C hs
-    · exact need241c74 C hs
-    · exact need241c75 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c71 C) (coveredCons (need241c72 C) (coveredCons (need241c73 C) (coveredCons (need241c74 C) (coveredCons (need241c75 C) coveredNil))))) 55 _ _ 505 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c77 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [127,61,31,3,5,7,43] [487,307,223,11,13,241] 505 → False := by
-  refine chunk_sound C [([1201,967,601,127,61,31,3,5,7,43], [487,307,223,11,13,241], 1201),([967,601,127,61,31,3,5,7,43], [1201,487,307,223,11,13,241], 1933),([601,127,61,31,3,5,7,43], [967,487,307,223,11,13,241], 1201),([127,61,31,3,5,7,43], [853,601,487,307,223,11,13,241], 505)] ?branches 55 _ _ 505 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need241c68 C hs
-    · exact need241c69 C hs
-    · exact need241c70 C hs
-    · exact need241c76 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c68 C) (coveredCons (need241c69 C) (coveredCons (need241c70 C) (coveredCons (need241c76 C) coveredNil)))) 55 _ _ 505 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c78 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,61,31,3,5,7,43] [487,127,11,13,241] 889 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 889 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 889 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c79 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,61,31,3,5,7,43] [127,11,13,241] 445 → False := by
-  refine chunk_sound C [([223,61,31,3,5,7,43], [487,127,11,13,241], 889)] ?branches 55 _ _ 445 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need241c78 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c78 C) coveredNil) 55 _ _ 445 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c80 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,307,61,31,3,5,7,43] [223,127,11,13,241] 487 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 487 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 487 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c81 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,61,31,3,5,7,43] [223,127,11,13,241] 307 → False := by
-  refine chunk_sound C [([487,307,61,31,3,5,7,43], [223,127,11,13,241], 487)] ?branches 55 _ _ 307 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need241c80 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c80 C) coveredNil) 55 _ _ 307 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c82 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,61,31,3,5,7,43] [307,223,127,11,13,241] 487 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 487 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 487 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c83 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [61,31,3,5,7,43] [601,487,307,223,127,11,13,241] 481 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 481 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 481 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c84 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [61,31,3,5,7,43] [223,127,11,13,241] 121 → False := by
-  refine chunk_sound C [([307,61,31,3,5,7,43], [223,127,11,13,241], 307),([487,61,31,3,5,7,43], [307,223,127,11,13,241], 487),([61,31,3,5,7,43], [601,487,307,223,127,11,13,241], 481)] ?branches 55 _ _ 121 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need241c81 C hs
-    · exact need241c82 C hs
-    · exact need241c83 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c81 C) (coveredCons (need241c82 C) (coveredCons (need241c83 C) coveredNil))) 55 _ _ 121 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c85 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [61,31,3,5,7,43] [11,13,241] 121 → False := by
-  refine chunk_sound C [([223,127,61,31,3,5,7,43], [11,13,241], 445),([487,307,127,61,31,3,5,7,43], [223,11,13,241], 487),([307,127,61,31,3,5,7,43], [487,223,11,13,241], 613),([601,487,127,61,31,3,5,7,43], [307,223,11,13,241], 601),([487,127,61,31,3,5,7,43], [601,307,223,11,13,241], 487),([127,61,31,3,5,7,43], [487,307,223,11,13,241], 505),([223,61,31,3,5,7,43], [127,11,13,241], 445),([61,31,3,5,7,43], [223,127,11,13,241], 121)] ?branches 55 _ _ 121 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need241c29 C hs
-    · exact need241c45 C hs
-    · exact need241c62 C hs
-    · exact need241c64 C hs
-    · exact need241c67 C hs
-    · exact need241c77 C hs
-    · exact need241c79 C hs
-    · exact need241c84 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c29 C) (coveredCons (need241c45 C) (coveredCons (need241c62 C) (coveredCons (need241c64 C) (coveredCons (need241c67 C) (coveredCons (need241c77 C) (coveredCons (need241c79 C) (coveredCons (need241c84 C) coveredNil)))))))) 55 _ _ 121 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c86 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,127,31,3,5,7,43] [61,11,13,241] 445 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 445 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 445 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c87 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,127,31,3,5,7,43] [223,61,11,13,241] 613 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 613 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 613 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c88 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [127,31,3,5,7,43] [223,61,11,13,241] 253 → False := by
-  refine chunk_sound C [([307,127,31,3,5,7,43], [223,61,11,13,241], 613)] ?branches 55 _ _ 253 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need241c87 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c87 C) coveredNil) 55 _ _ 253 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c89 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [31,3,5,7,43] [223,127,61,11,13,241] 241 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 241 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 241 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241c90 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,43] [11,13,241] 17 → False := by
-  refine chunk_sound C [([61,31,3,5,7,43], [11,13,241], 121),([223,127,31,3,5,7,43], [61,11,13,241], 445),([127,31,3,5,7,43], [223,61,11,13,241], 253),([31,3,5,7,43], [223,127,61,11,13,241], 241)] ?branches 55 _ _ 17 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need241c85 C hs
-    · exact need241c86 C hs
-    · exact need241c88 C hs
-    · exact need241c89 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c85 C) (coveredCons (need241c86 C) (coveredCons (need241c88 C) (coveredCons (need241c89 C) coveredNil)))) 55 _ _ 17 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,43] [11,13,241] 3 → False := by
-  refine chunk_sound C [([3,5,7,43], [11,13,241], 17)] ?branches 55 _ _ 3 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need241c90 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need241c90 C) coveredNil) 55 _ _ 3 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [720763,676147,524287,468421,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 720763 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 720763 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c1 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,468421,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c2 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,468421,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c3 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,468421,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c4 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1048573,720763,676147,524287,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,11,13,223,307] 1048573 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1048573 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1048573 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c5 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,468421,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c6 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,11,13,223,307] 676147 → False := by
-  refine chunk_sound C [([1048573,720763,676147,524287,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,11,13,223,307], 1048573),([676147,524287,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [720763,468421,11,13,223,307], 676147)] ?branches 55 _ _ 676147 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c4 C hs
-    · exact supply7c5 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c4 C) (coveredCons (supply7c5 C) coveredNil)) 55 _ _ 676147 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c8 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,468421,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c9 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 466567 → False := by
-  refine chunk_sound C [([720763,676147,524287,468421,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [11,13,223,307], 720763),([676147,524287,468421,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [720763,11,13,223,307], 676147),([524287,468421,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [676147,11,13,223,307], 524287),([676147,468421,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [524287,11,13,223,307], 676147),([676147,524287,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,11,13,223,307], 676147),([524287,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [676147,468421,11,13,223,307], 524287),([676147,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [524287,468421,11,13,223,307], 676147)] ?branches 55 _ _ 466567 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c0 C hs
-    · exact supply7c1 C hs
-    · exact supply7c2 C hs
-    · exact supply7c3 C hs
-    · exact supply7c6 C hs
-    · exact supply7c7 C hs
-    · exact supply7c8 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c0 C) (coveredCons (supply7c1 C) (coveredCons (supply7c2 C) (coveredCons (supply7c3 C) (coveredCons (supply7c6 C) (coveredCons (supply7c7 C) (coveredCons (supply7c8 C) coveredNil))))))) 55 _ _ 466567 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c10 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [720763,676147,524287,468421,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,11,13,223,307] 720763 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 720763 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c11 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,468421,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,466567,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c12 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,468421,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,466567,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c13 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,468421,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,466567,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c14 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [720763,676147,524287,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,466567,11,13,223,307] 720763 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 720763 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c15 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,468421,466567,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c16 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,466567,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c17 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,468421,466567,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c18 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,11,13,223,307] 468421 → False := by
-  refine chunk_sound C [([720763,676147,524287,468421,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,11,13,223,307], 720763),([676147,524287,468421,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [720763,466567,11,13,223,307], 676147),([524287,468421,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [676147,466567,11,13,223,307], 524287),([676147,468421,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [524287,466567,11,13,223,307], 676147),([720763,676147,524287,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,466567,11,13,223,307], 720763),([676147,524287,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [720763,468421,466567,11,13,223,307], 676147),([524287,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [676147,468421,466567,11,13,223,307], 524287),([676147,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [524287,468421,466567,11,13,223,307], 676147)] ?branches 55 _ _ 468421 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c10 C hs
-    · exact supply7c11 C hs
-    · exact supply7c12 C hs
-    · exact supply7c13 C hs
-    · exact supply7c14 C hs
-    · exact supply7c15 C hs
-    · exact supply7c16 C hs
-    · exact supply7c17 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c10 C) (coveredCons (supply7c11 C) (coveredCons (supply7c12 C) (coveredCons (supply7c13 C) (coveredCons (supply7c14 C) (coveredCons (supply7c15 C) (coveredCons (supply7c16 C) (coveredCons (supply7c17 C) coveredNil)))))))) 55 _ _ 468421 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c19 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [720763,676147,524287,466567,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,11,13,223,307] 720763 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 720763 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c20 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,466567,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,234211,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c21 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,466567,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,11,13,223,307] 524287 → False := by
-  refine chunk_sound C [([720763,676147,524287,466567,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,11,13,223,307], 720763),([676147,524287,466567,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [720763,234211,11,13,223,307], 676147)] ?branches 55 _ _ 524287 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c19 C hs
-    · exact supply7c20 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c19 C) (coveredCons (supply7c20 C) coveredNil)) 55 _ _ 524287 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c22 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c23 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,11,13,223,307] 524287 → False := by
-  refine chunk_sound C [([676147,524287,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,234211,11,13,223,307], 676147)] ?branches 55 _ _ 524287 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c22 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c22 C) coveredNil) 55 _ _ 524287 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c24 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,11,13,223,307] 262141 → False := by
-  refine chunk_sound C [([524287,466567,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,11,13,223,307], 524287),([524287,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,234211,11,13,223,307], 524287)] ?branches 55 _ _ 262141 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c21 C hs
-    · exact supply7c23 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c21 C) (coveredCons (supply7c23 C) coveredNil)) 55 _ _ 262141 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c25 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,468421,466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c26 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,468421,466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,11,13,223,307] 524287 → False := by
-  refine chunk_sound C [([676147,524287,468421,466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,11,13,223,307], 676147)] ?branches 55 _ _ 524287 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c25 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c25 C) coveredNil) 55 _ _ 524287 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c27 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,131071,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c28 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,131071,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c29 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,11,13,223,307] 466567 → False := by
-  refine chunk_sound C [([524287,468421,466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,11,13,223,307], 524287),([676147,524287,466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,131071,11,13,223,307], 676147),([524287,466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [676147,468421,131071,11,13,223,307], 524287)] ?branches 55 _ _ 466567 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c26 C hs
-    · exact supply7c27 C hs
-    · exact supply7c28 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c26 C) (coveredCons (supply7c27 C) (coveredCons (supply7c28 C) coveredNil))) 55 _ _ 466567 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c30 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,468421,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c31 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,468421,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,11,13,223,307] 524287 → False := by
-  refine chunk_sound C [([676147,524287,468421,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,131071,11,13,223,307], 676147)] ?branches 55 _ _ 524287 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c30 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c30 C) coveredNil) 55 _ _ 524287 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c32 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,466567,131071,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c33 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,466567,131071,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c34 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,11,13,223,307] 468421 → False := by
-  refine chunk_sound C [([524287,468421,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,131071,11,13,223,307], 524287),([676147,524287,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,466567,131071,11,13,223,307], 676147),([524287,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [676147,468421,466567,131071,11,13,223,307], 524287)] ?branches 55 _ _ 468421 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c31 C hs
-    · exact supply7c32 C hs
-    · exact supply7c33 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c31 C) (coveredCons (supply7c32 C) (coveredCons (supply7c33 C) coveredNil))) 55 _ _ 468421 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c35 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,466567,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c36 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,466567,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,11,13,223,307] 524287 → False := by
-  refine chunk_sound C [([676147,524287,466567,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,131071,11,13,223,307], 676147)] ?branches 55 _ _ 524287 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c35 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c35 C) coveredNil) 55 _ _ 524287 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c37 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,131071,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c38 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,131071,11,13,223,307] 468505 → False := by
-  refine chunk_sound C [([676147,524287,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,234211,131071,11,13,223,307], 676147)] ?branches 55 _ _ 468505 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c37 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c37 C) coveredNil) 55 _ _ 468505 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c39 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,11,13,223,307] 117127 → False := by
-  refine chunk_sound C [([524287,466567,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,131071,11,13,223,307], 524287),([117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,234211,131071,11,13,223,307], 468505)] ?branches 55 _ _ 117127 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c36 C hs
-    · exact supply7c38 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c36 C) (coveredCons (supply7c38 C) coveredNil)) 55 _ _ 117127 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c40 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,468421,466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c41 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,468421,466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,11,13,223,307] 524287 → False := by
-  refine chunk_sound C [([676147,524287,468421,466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,11,13,223,307], 676147)] ?branches 55 _ _ 524287 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c40 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c40 C) coveredNil) 55 _ _ 524287 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c42 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,117127,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c43 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,117127,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c44 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,11,13,223,307] 466567 → False := by
-  refine chunk_sound C [([524287,468421,466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,11,13,223,307], 524287),([676147,524287,466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,117127,11,13,223,307], 676147),([524287,466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [676147,468421,117127,11,13,223,307], 524287)] ?branches 55 _ _ 466567 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c41 C hs
-    · exact supply7c42 C hs
-    · exact supply7c43 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c41 C) (coveredCons (supply7c42 C) (coveredCons (supply7c43 C) coveredNil))) 55 _ _ 466567 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c45 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,468421,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,117127,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c46 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,468421,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,117127,11,13,223,307] 524287 → False := by
-  refine chunk_sound C [([676147,524287,468421,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,117127,11,13,223,307], 676147)] ?branches 55 _ _ 524287 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c45 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c45 C) coveredNil) 55 _ _ 524287 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c47 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,466567,117127,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c48 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,466567,117127,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c49 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,117127,11,13,223,307] 468421 → False := by
-  refine chunk_sound C [([524287,468421,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,117127,11,13,223,307], 524287),([676147,524287,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,466567,117127,11,13,223,307], 676147),([524287,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [676147,468421,466567,117127,11,13,223,307], 524287)] ?branches 55 _ _ 468421 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c46 C hs
-    · exact supply7c47 C hs
-    · exact supply7c48 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c46 C) (coveredCons (supply7c47 C) (coveredCons (supply7c48 C) coveredNil))) 55 _ _ 468421 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c50 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,466567,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,117127,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c51 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,117127,11,13,223,307] 466567 → False := by
-  refine chunk_sound C [([676147,524287,466567,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,117127,11,13,223,307], 676147)] ?branches 55 _ _ 466567 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c50 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c50 C) coveredNil) 55 _ _ 466567 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c52 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,117127,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c53 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,11,13,223,307] 131071 → False := by
-  refine chunk_sound C [([466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,11,13,223,307], 466567),([234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,117127,11,13,223,307], 468421),([466567,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,117127,11,13,223,307], 466567),([524287,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,234211,117127,11,13,223,307], 524287)] ?branches 55 _ _ 131071 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c44 C hs
-    · exact supply7c49 C hs
-    · exact supply7c51 C hs
-    · exact supply7c52 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c44 C) (coveredCons (supply7c49 C) (coveredCons (supply7c51 C) (coveredCons (supply7c52 C) coveredNil)))) 55 _ _ 131071 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c54 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,466567,234211,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c55 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,131071,117127,11,13,223,307] 466567 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 466567 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c56 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,117127,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c57 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,466567,131071,117127,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c58 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,117127,11,13,223,307] 466567 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 466567 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c59 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,131071,117127,11,13,223,307] 466561 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 466561 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 466561 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c60 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 116641 → False := by
-  refine chunk_sound C [([466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [11,13,223,307], 466567),([234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,11,13,223,307], 468421),([131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,11,13,223,307], 262141),([466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,11,13,223,307], 466567),([234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,131071,11,13,223,307], 468421),([117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,131071,11,13,223,307], 117127),([131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,11,13,223,307], 131071),([468421,466567,234211,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,117127,11,13,223,307], 468421),([466567,234211,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,131071,117127,11,13,223,307], 466567),([468421,234211,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,131071,117127,11,13,223,307], 468421),([234211,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,466567,131071,117127,11,13,223,307], 468421),([466567,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,131071,117127,11,13,223,307], 466567),([58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,234211,131071,117127,11,13,223,307], 466561)] ?branches 55 _ _ 116641 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c9 C hs
-    · exact supply7c18 C hs
-    · exact supply7c24 C hs
-    · exact supply7c29 C hs
-    · exact supply7c34 C hs
-    · exact supply7c39 C hs
-    · exact supply7c53 C hs
-    · exact supply7c54 C hs
-    · exact supply7c55 C hs
-    · exact supply7c56 C hs
-    · exact supply7c57 C hs
-    · exact supply7c58 C hs
-    · exact supply7c59 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c9 C) (coveredCons (supply7c18 C) (coveredCons (supply7c24 C) (coveredCons (supply7c29 C) (coveredCons (supply7c34 C) (coveredCons (supply7c39 C) (coveredCons (supply7c53 C) (coveredCons (supply7c54 C) (coveredCons (supply7c55 C) (coveredCons (supply7c56 C) (coveredCons (supply7c57 C) (coveredCons (supply7c58 C) (coveredCons (supply7c59 C) coveredNil))))))))))))) 55 _ _ 116641 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c61 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,493567,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c62 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [493567,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,11,13,223,307] 493567 → False := by
-  refine chunk_sound C [([676147,524287,493567,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [58321,11,13,223,307], 676147)] ?branches 55 _ _ 493567 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c61 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c61 C) coveredNil) 55 _ _ 493567 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c63 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [720763,676147,524287,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,58321,11,13,223,307] 720763 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 720763 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c64 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,493567,58321,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c65 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [720763,524287,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,493567,58321,11,13,223,307] 720763 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 720763 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c66 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,58321,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c67 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,58321,11,13,223,307] 468421 → False := by
-  refine chunk_sound C [([720763,676147,524287,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [493567,58321,11,13,223,307], 720763),([676147,524287,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [720763,493567,58321,11,13,223,307], 676147),([720763,524287,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [676147,493567,58321,11,13,223,307], 720763),([676147,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [524287,493567,58321,11,13,223,307], 676147)] ?branches 55 _ _ 468421 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c63 C hs
-    · exact supply7c64 C hs
-    · exact supply7c65 C hs
-    · exact supply7c66 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c63 C) (coveredCons (supply7c64 C) (coveredCons (supply7c65 C) (coveredCons (supply7c66 C) coveredNil)))) 55 _ _ 468421 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c68 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,493567,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,58321,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c69 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,468421,58321,11,13,223,307] 676147 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 676147 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c70 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,493567,468421,58321,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c71 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,468421,58321,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c72 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,58321,11,13,223,307] 468421 → False := by
-  refine chunk_sound C [([524287,493567,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,58321,11,13,223,307], 524287),([676147,524287,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [493567,468421,58321,11,13,223,307], 676147),([524287,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [676147,493567,468421,58321,11,13,223,307], 524287),([234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [524287,493567,468421,58321,11,13,223,307], 468421)] ?branches 55 _ _ 468421 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c68 C hs
-    · exact supply7c69 C hs
-    · exact supply7c70 C hs
-    · exact supply7c71 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c68 C) (coveredCons (supply7c69 C) (coveredCons (supply7c70 C) (coveredCons (supply7c71 C) coveredNil)))) 55 _ _ 468421 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c73 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [493567,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,58321,11,13,223,307] 493567 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 493567 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c74 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,234211,58321,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c75 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,234211,58321,11,13,223,307] 524281 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524281 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524281 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c76 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [493567,468421,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,58321,11,13,223,307] 493567 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 493567 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c77 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,468421,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,131071,58321,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c78 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,131071,58321,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c79 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [493567,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,131071,58321,11,13,223,307] 493567 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 493567 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c80 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,468421,131071,58321,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c81 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,468421,131071,58321,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c82 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [493567,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,58321,11,13,223,307] 493567 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 493567 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c83 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,234211,131071,58321,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c84 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,58321,11,13,223,307] 117127 → False := by
-  refine chunk_sound C [([493567,468421,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,58321,11,13,223,307], 493567),([524287,468421,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [493567,131071,58321,11,13,223,307], 524287),([468421,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [524287,493567,131071,58321,11,13,223,307], 468421),([493567,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,131071,58321,11,13,223,307], 493567),([524287,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [493567,468421,131071,58321,11,13,223,307], 524287),([234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [524287,493567,468421,131071,58321,11,13,223,307], 468421),([493567,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,131071,58321,11,13,223,307], 493567),([524287,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [493567,234211,131071,58321,11,13,223,307], 524287)] ?branches 55 _ _ 117127 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c76 C hs
-    · exact supply7c77 C hs
-    · exact supply7c78 C hs
-    · exact supply7c79 C hs
-    · exact supply7c80 C hs
-    · exact supply7c81 C hs
-    · exact supply7c82 C hs
-    · exact supply7c83 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c76 C) (coveredCons (supply7c77 C) (coveredCons (supply7c78 C) (coveredCons (supply7c79 C) (coveredCons (supply7c80 C) (coveredCons (supply7c81 C) (coveredCons (supply7c82 C) (coveredCons (supply7c83 C) coveredNil)))))))) 55 _ _ 117127 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c85 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [493567,468421,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,11,13,223,307] 493567 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 493567 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c86 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,468421,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,117127,58321,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c87 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,117127,58321,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c88 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [493567,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,117127,58321,11,13,223,307] 493567 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 493567 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c89 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,468421,117127,58321,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c90 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,468421,117127,58321,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c91 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [493567,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,117127,58321,11,13,223,307] 493567 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 493567 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c92 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,234211,117127,58321,11,13,223,307] 524287 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524287 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c93 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,11,13,223,307] 131071 → False := by
-  refine chunk_sound C [([493567,468421,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,58321,11,13,223,307], 493567),([524287,468421,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [493567,117127,58321,11,13,223,307], 524287),([468421,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [524287,493567,117127,58321,11,13,223,307], 468421),([493567,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,117127,58321,11,13,223,307], 493567),([524287,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [493567,468421,117127,58321,11,13,223,307], 524287),([234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [524287,493567,468421,117127,58321,11,13,223,307], 468421),([493567,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,117127,58321,11,13,223,307], 493567),([524287,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [493567,234211,117127,58321,11,13,223,307], 524287)] ?branches 55 _ _ 131071 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c85 C hs
-    · exact supply7c86 C hs
-    · exact supply7c87 C hs
-    · exact supply7c88 C hs
-    · exact supply7c89 C hs
-    · exact supply7c90 C hs
-    · exact supply7c91 C hs
-    · exact supply7c92 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c85 C) (coveredCons (supply7c86 C) (coveredCons (supply7c87 C) (coveredCons (supply7c88 C) (coveredCons (supply7c89 C) (coveredCons (supply7c90 C) (coveredCons (supply7c91 C) (coveredCons (supply7c92 C) coveredNil)))))))) 55 _ _ 131071 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c94 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,58321,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c95 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,131071,117127,58321,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c96 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,117127,58321,11,13,223,307] 307441 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 307441 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 307441 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c97 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,11,13,223,307] 76861 → False := by
-  refine chunk_sound C [([493567,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [58321,11,13,223,307], 493567),([468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [493567,58321,11,13,223,307], 468421),([234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,58321,11,13,223,307], 468421),([493567,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,58321,11,13,223,307], 493567),([524287,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [493567,234211,58321,11,13,223,307], 524287),([131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [524287,493567,234211,58321,11,13,223,307], 524281),([117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,58321,11,13,223,307], 117127),([131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,58321,11,13,223,307], 131071),([468421,234211,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,117127,58321,11,13,223,307], 468421),([234211,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,131071,117127,58321,11,13,223,307], 468421),([38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,131071,117127,58321,11,13,223,307], 307441)] ?branches 55 _ _ 76861 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c62 C hs
-    · exact supply7c67 C hs
-    · exact supply7c72 C hs
-    · exact supply7c73 C hs
-    · exact supply7c74 C hs
-    · exact supply7c75 C hs
-    · exact supply7c84 C hs
-    · exact supply7c93 C hs
-    · exact supply7c94 C hs
-    · exact supply7c95 C hs
-    · exact supply7c96 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c62 C) (coveredCons (supply7c67 C) (coveredCons (supply7c72 C) (coveredCons (supply7c73 C) (coveredCons (supply7c74 C) (coveredCons (supply7c75 C) (coveredCons (supply7c84 C) (coveredCons (supply7c93 C) (coveredCons (supply7c94 C) (coveredCons (supply7c95 C) (coveredCons (supply7c96 C) coveredNil))))))))))) 55 _ _ 76861 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c98 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,466567,234211,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c99 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,38431,11,13,223,307] 466567 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 466567 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c100 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,38431,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c101 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,466567,38431,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c102 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,38431,11,13,223,307] 466567 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 466567 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c103 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,38431,11,13,223,307] 524281 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524281 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524281 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c104 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,466567,234211,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,38431,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c105 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,38431,11,13,223,307] 466567 → False := by
-  refine chunk_sound C [([468421,466567,234211,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,38431,11,13,223,307], 468421)] ?branches 55 _ _ 466567 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c104 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c104 C) coveredNil) 55 _ _ 466567 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c106 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,38431,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c107 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,38431,11,13,223,307] 234253 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 234253 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 234253 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c108 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,11,13,223,307] 117127 → False := by
-  refine chunk_sound C [([468421,466567,234211,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [38431,11,13,223,307], 468421),([466567,234211,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,38431,11,13,223,307], 466567),([468421,234211,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,38431,11,13,223,307], 468421),([234211,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,466567,38431,11,13,223,307], 468421),([466567,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,38431,11,13,223,307], 466567),([131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,234211,38431,11,13,223,307], 524281),([466567,234211,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,38431,11,13,223,307], 466567),([234211,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,131071,38431,11,13,223,307], 468421),([117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,131071,38431,11,13,223,307], 234253)] ?branches 55 _ _ 117127 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c98 C hs
-    · exact supply7c99 C hs
-    · exact supply7c100 C hs
-    · exact supply7c101 C hs
-    · exact supply7c102 C hs
-    · exact supply7c103 C hs
-    · exact supply7c105 C hs
-    · exact supply7c106 C hs
-    · exact supply7c107 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c98 C) (coveredCons (supply7c99 C) (coveredCons (supply7c100 C) (coveredCons (supply7c101 C) (coveredCons (supply7c102 C) (coveredCons (supply7c103 C) (coveredCons (supply7c105 C) (coveredCons (supply7c106 C) (coveredCons (supply7c107 C) coveredNil))))))))) 55 _ _ 117127 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c109 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,466567,234211,131071,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,38431,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c110 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,131071,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,38431,11,13,223,307] 466567 → False := by
-  refine chunk_sound C [([468421,466567,234211,131071,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,38431,11,13,223,307], 468421)] ?branches 55 _ _ 466567 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c109 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c109 C) coveredNil) 55 _ _ 466567 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c111 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,117127,38431,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c112 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,117127,38431,11,13,223,307] 262141 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 262141 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 262141 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c113 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,38431,11,13,223,307] 466567 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 466567 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c114 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,117127,38431,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c115 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,117127,38431,11,13,223,307] 466561 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 466561 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 466561 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c116 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,58321,38431,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c117 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,468421,58321,38431,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c118 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C [([468421,234211,131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [493567,58321,38431,11,13,223,307], 468421),([234211,131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [493567,468421,58321,38431,11,13,223,307], 468421)] ?branches 55 _ _ 468421 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c116 C hs
-    · exact supply7c117 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c116 C) (coveredCons (supply7c117 C) coveredNil)) 55 _ _ 468421 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c119 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,234211,58321,38431,11,13,223,307] 524281 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 524281 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 524281 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c120 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,11,13,223,307] 131071 → False := by
-  refine chunk_sound C [([234211,131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [58321,38431,11,13,223,307], 468421),([131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [493567,234211,58321,38431,11,13,223,307], 524281)] ?branches 55 _ _ 131071 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c118 C hs
-    · exact supply7c119 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c118 C) (coveredCons (supply7c119 C) coveredNil)) 55 _ _ 131071 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c121 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,131071,58321,38431,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c122 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,131071,58321,38431,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c123 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,58321,38431,11,13,223,307] 117127 → False := by
-  refine chunk_sound C [([468421,234211,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [493567,131071,58321,38431,11,13,223,307], 468421),([234211,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [468421,131071,58321,38431,11,13,223,307], 468421)] ?branches 55 _ _ 117127 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c121 C hs
-    · exact supply7c122 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c121 C) (coveredCons (supply7c122 C) coveredNil)) 55 _ _ 117127 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c124 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,131071,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,117127,58321,38431,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c125 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C [([468421,234211,131071,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [493567,117127,58321,38431,11,13,223,307], 468421)] ?branches 55 _ _ 468421 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c124 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c124 C) coveredNil) 55 _ _ 468421 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c126 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,11,13,223,307] 65521 → False := by
-  refine chunk_sound C [([131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [58321,38431,11,13,223,307], 131071),([117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,58321,38431,11,13,223,307], 117127),([234211,131071,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,58321,38431,11,13,223,307], 468421)] ?branches 55 _ _ 65521 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c120 C hs
-    · exact supply7c123 C hs
-    · exact supply7c125 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c120 C) (coveredCons (supply7c123 C) (coveredCons (supply7c125 C) coveredNil))) 55 _ _ 65521 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c127 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,11,13,223,307] 32761 → False := by
-  refine chunk_sound C [([117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [38431,11,13,223,307], 117127),([466567,234211,131071,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,38431,11,13,223,307], 466567),([234211,131071,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,117127,38431,11,13,223,307], 468421),([131071,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,117127,38431,11,13,223,307], 262141),([466567,234211,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,117127,38431,11,13,223,307], 466567),([234211,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,131071,117127,38431,11,13,223,307], 468421),([58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [234211,131071,117127,38431,11,13,223,307], 466561),([16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [58321,38431,11,13,223,307], 65521)] ?branches 55 _ _ 32761 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c108 C hs
-    · exact supply7c110 C hs
-    · exact supply7c111 C hs
-    · exact supply7c112 C hs
-    · exact supply7c113 C hs
-    · exact supply7c114 C hs
-    · exact supply7c115 C hs
-    · exact supply7c126 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c108 C) (coveredCons (supply7c110 C) (coveredCons (supply7c111 C) (coveredCons (supply7c112 C) (coveredCons (supply7c113 C) (coveredCons (supply7c114 C) (coveredCons (supply7c115 C) (coveredCons (supply7c126 C) coveredNil)))))))) 55 _ _ 32761 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c128 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,262111,234211,131071,117127,58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,11,13,223,307] 466567 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 466567 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c129 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,11,13,223,307] 131071 → False := by
-  refine chunk_sound C [([466567,262111,234211,131071,117127,58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [16381,11,13,223,307], 466567)] ?branches 55 _ _ 131071 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c128 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c128 C) coveredNil) 55 _ _ 131071 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c130 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,16381,11,13,223,307] 117127 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 117127 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 117127 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c131 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,16381,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c132 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,16381,11,13,223,307] 116641 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 116641 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 116641 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c133 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,16381,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c134 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,16381,11,13,223,307] 117127 → False := by
-  refine chunk_sound C [([131071,117127,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [58321,16381,11,13,223,307], 131071)] ?branches 55 _ _ 117127 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c133 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c133 C) coveredNil) 55 _ _ 117127 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c135 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,16381,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c136 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,16381,11,13,223,307] 76861 → False := by
-  refine chunk_sound C [([131071,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,58321,16381,11,13,223,307], 131071)] ?branches 55 _ _ 76861 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c135 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c135 C) coveredNil) 55 _ _ 76861 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c137 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,58321,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,16381,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c138 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,58321,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,38431,16381,11,13,223,307] 117127 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 117127 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 117127 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c139 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,58321,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,38431,16381,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c140 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,38431,16381,11,13,223,307] 116641 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 116641 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 116641 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c141 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,16381,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c142 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,16381,11,13,223,307] 117127 → False := by
-  refine chunk_sound C [([131071,117127,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [58321,38431,16381,11,13,223,307], 131071)] ?branches 55 _ _ 117127 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c141 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c141 C) coveredNil) 55 _ _ 117127 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c143 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,38431,16381,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c144 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,16381,11,13,223,307] 31165 → False := by
-  refine chunk_sound C [([131071,117127,58321,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [38431,16381,11,13,223,307], 131071),([117127,58321,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,38431,16381,11,13,223,307], 117127),([131071,58321,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,38431,16381,11,13,223,307], 131071),([58321,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,117127,38431,16381,11,13,223,307], 116641),([117127,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [58321,38431,16381,11,13,223,307], 117127),([131071,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,58321,38431,16381,11,13,223,307], 131071)] ?branches 55 _ _ 31165 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c137 C hs
-    · exact supply7c138 C hs
-    · exact supply7c139 C hs
-    · exact supply7c140 C hs
-    · exact supply7c142 C hs
-    · exact supply7c143 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c137 C) (coveredCons (supply7c138 C) (coveredCons (supply7c139 C) (coveredCons (supply7c140 C) (coveredCons (supply7c142 C) (coveredCons (supply7c143 C) coveredNil)))))) 55 _ _ 31165 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c145 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 15583 → False := by
-  refine chunk_sound C [([58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [11,13,223,307], 116641),([38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [58321,11,13,223,307], 76861),([16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [38431,11,13,223,307], 32761),([131071,117127,58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [16381,11,13,223,307], 131071),([117127,58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,16381,11,13,223,307], 117127),([131071,58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,16381,11,13,223,307], 131071),([58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,117127,16381,11,13,223,307], 116641),([117127,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [58321,16381,11,13,223,307], 117127),([38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,58321,16381,11,13,223,307], 76861),([15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [38431,16381,11,13,223,307], 31165)] ?branches 55 _ _ 15583 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c60 C hs
-    · exact supply7c97 C hs
-    · exact supply7c127 C hs
-    · exact supply7c129 C hs
-    · exact supply7c130 C hs
-    · exact supply7c131 C hs
-    · exact supply7c132 C hs
-    · exact supply7c134 C hs
-    · exact supply7c136 C hs
-    · exact supply7c144 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c60 C) (coveredCons (supply7c97 C) (coveredCons (supply7c127 C) (coveredCons (supply7c129 C) (coveredCons (supply7c130 C) (coveredCons (supply7c131 C) (coveredCons (supply7c132 C) (coveredCons (supply7c134 C) (coveredCons (supply7c136 C) (coveredCons (supply7c144 C) coveredNil)))))))))) 55 _ _ 15583 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c146 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,131071,117127,85711,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,11,13,223,307] 466567 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 466567 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c147 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,117127,85711,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,15583,11,13,223,307] 468421 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 468421 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c148 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,85711,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,11,13,223,307] 117127 → False := by
-  refine chunk_sound C [([466567,234211,131071,117127,85711,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [15583,11,13,223,307], 466567),([234211,131071,117127,85711,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [466567,15583,11,13,223,307], 468421)] ?branches 55 _ _ 117127 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c146 C hs
-    · exact supply7c147 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c146 C) (coveredCons (supply7c147 C) coveredNil)) 55 _ _ 117127 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c149 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [85711,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,15583,11,13,223,307] 85711 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 85711 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c150 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,15583,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c151 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,85711,15583,11,13,223,307] 117127 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 117127 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 117127 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c152 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,85711,15583,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c153 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,85711,15583,11,13,223,307] 233281 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 233281 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 233281 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c154 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [85711,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,15583,11,13,223,307] 85711 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 85711 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c155 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,15583,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c156 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,15583,11,13,223,307] 117127 → False := by
-  refine chunk_sound C [([131071,117127,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [85711,58321,15583,11,13,223,307], 131071)] ?branches 55 _ _ 117127 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c155 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c155 C) coveredNil) 55 _ _ 117127 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c157 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,85711,58321,15583,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c158 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,15583,11,13,223,307] 76861 → False := by
-  refine chunk_sound C [([117127,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [85711,58321,15583,11,13,223,307], 117127),([131071,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,85711,58321,15583,11,13,223,307], 131071)] ?branches 55 _ _ 76861 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c156 C hs
-    · exact supply7c157 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c156 C) (coveredCons (supply7c157 C) coveredNil)) 55 _ _ 76861 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c159 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,85711,58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,15583,11,13,223,307] 117127 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 117127 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 117127 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c160 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [85711,58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,15583,11,13,223,307] 85711 → False := by
-  refine chunk_sound C [([117127,85711,58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [38431,15583,11,13,223,307], 117127)] ?branches 55 _ _ 85711 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c159 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c159 C) coveredNil) 55 _ _ 85711 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c161 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,38431,15583,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c162 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,85711,38431,15583,11,13,223,307] 116641 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 116641 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 116641 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c163 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,15583,11,13,223,307] 58321 → False := by
-  refine chunk_sound C [([85711,58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [38431,15583,11,13,223,307], 85711),([131071,117127,58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [85711,38431,15583,11,13,223,307], 131071),([58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,85711,38431,15583,11,13,223,307], 116641)] ?branches 55 _ _ 58321 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c160 C hs
-    · exact supply7c161 C hs
-    · exact supply7c162 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c160 C) (coveredCons (supply7c161 C) (coveredCons (supply7c162 C) coveredNil))) 55 _ _ 58321 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c164 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [85711,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,15583,11,13,223,307] 85711 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 85711 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c165 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,38431,15583,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c166 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,38431,15583,11,13,223,307] 117127 → False := by
-  refine chunk_sound C [([131071,117127,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [85711,58321,38431,15583,11,13,223,307], 131071)] ?branches 55 _ _ 117127 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c165 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c165 C) coveredNil) 55 _ _ 117127 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c167 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,85711,58321,38431,15583,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c168 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,15583,11,13,223,307] 65521 → False := by
-  refine chunk_sound C [([85711,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [58321,38431,15583,11,13,223,307], 85711),([117127,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [85711,58321,38431,15583,11,13,223,307], 117127),([131071,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,85711,58321,38431,15583,11,13,223,307], 131071)] ?branches 55 _ _ 65521 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c164 C hs
-    · exact supply7c166 C hs
-    · exact supply7c167 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c164 C) (coveredCons (supply7c166 C) (coveredCons (supply7c167 C) coveredNil))) 55 _ _ 65521 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c169 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,11,13,223,307] 32761 → False := by
-  refine chunk_sound C [([117127,85711,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [15583,11,13,223,307], 117127),([85711,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,15583,11,13,223,307], 85711),([131071,117127,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [85711,15583,11,13,223,307], 131071),([117127,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,85711,15583,11,13,223,307], 117127),([131071,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,85711,15583,11,13,223,307], 131071),([58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [131071,117127,85711,15583,11,13,223,307], 233281),([85711,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [58321,15583,11,13,223,307], 85711),([38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [85711,58321,15583,11,13,223,307], 76861),([58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [38431,15583,11,13,223,307], 58321),([16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [58321,38431,15583,11,13,223,307], 65521)] ?branches 55 _ _ 32761 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c148 C hs
-    · exact supply7c149 C hs
-    · exact supply7c150 C hs
-    · exact supply7c151 C hs
-    · exact supply7c152 C hs
-    · exact supply7c153 C hs
-    · exact supply7c154 C hs
-    · exact supply7c158 C hs
-    · exact supply7c163 C hs
-    · exact supply7c168 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c148 C) (coveredCons (supply7c149 C) (coveredCons (supply7c150 C) (coveredCons (supply7c151 C) (coveredCons (supply7c152 C) (coveredCons (supply7c153 C) (coveredCons (supply7c154 C) (coveredCons (supply7c158 C) (coveredCons (supply7c163 C) (coveredCons (supply7c168 C) coveredNil)))))))))) 55 _ _ 32761 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c170 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,85711,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c171 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,85711,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,11,13,223,307] 117127 → False := by
-  refine chunk_sound C [([131071,117127,85711,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [16381,15583,11,13,223,307], 131071)] ?branches 55 _ _ 117127 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c170 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c170 C) coveredNil) 55 _ _ 117127 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c172 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [85711,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,16381,15583,11,13,223,307] 85711 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 85711 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c173 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,16381,15583,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c174 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,16381,15583,11,13,223,307] 117127 → False := by
-  refine chunk_sound C [([131071,117127,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [85711,16381,15583,11,13,223,307], 131071)] ?branches 55 _ _ 117127 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c173 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c173 C) coveredNil) 55 _ _ 117127 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c175 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,11,13,223,307] 58321 → False := by
-  refine chunk_sound C [([117127,85711,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [16381,15583,11,13,223,307], 117127),([85711,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [117127,16381,15583,11,13,223,307], 85711),([117127,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [85711,16381,15583,11,13,223,307], 117127)] ?branches 55 _ _ 58321 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c171 C hs
-    · exact supply7c172 C hs
-    · exact supply7c174 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c171 C) (coveredCons (supply7c172 C) (coveredCons (supply7c174 C) coveredNil))) 55 _ _ 58321 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c176 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,85711,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,16381,15583,11,13,223,307] 117127 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 117127 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 117127 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c177 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,16381,15583,11,13,223,307] 131071 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 131071 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c178 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,16381,15583,11,13,223,307] 76861 → False := by
-  refine chunk_sound C [([131071,117127,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [85711,58321,16381,15583,11,13,223,307], 131071)] ?branches 55 _ _ 76861 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c177 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c177 C) coveredNil) 55 _ _ 76861 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c179 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,11,13,223,307] 38431 → False := by
-  refine chunk_sound C [([58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [16381,15583,11,13,223,307], 58321),([117127,85711,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [58321,16381,15583,11,13,223,307], 117127),([38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [85711,58321,16381,15583,11,13,223,307], 76861)] ?branches 55 _ _ 38431 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c175 C hs
-    · exact supply7c176 C hs
-    · exact supply7c178 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c175 C) (coveredCons (supply7c176 C) (coveredCons (supply7c178 C) coveredNil))) 55 _ _ 38431 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c180 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [85711,58321,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,16381,15583,11,13,223,307] 85711 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 85711 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c181 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,38431,16381,15583,11,13,223,307] 116641 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 116641 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 116641 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c182 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [85711,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,16381,15583,11,13,223,307] 85711 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 85711 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c183 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,38431,16381,15583,11,13,223,307] 65521 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 65521 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 65521 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c184 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,15583,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [8191,11,13,223,307] 38431 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 38431 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 38431 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c185 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15583,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,8191,11,13,223,307] 31165 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 31165 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 31165 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c186 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,15583,8191,11,13,223,307] 76861 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 76861 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 76861 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c187 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,8191,11,13,223,307] 38431 → False := by
-  refine chunk_sound C [([38431,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [58321,15583,8191,11,13,223,307], 76861)] ?branches 55 _ _ 38431 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c186 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c186 C) coveredNil) 55 _ _ 38431 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c188 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,15583,8191,11,13,223,307] 42577 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 42577 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 42577 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c189 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 5323 → False := by
-  refine chunk_sound C [([15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [11,13,223,307], 15583),([16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [15583,11,13,223,307], 32761),([38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [16381,15583,11,13,223,307], 38431),([85711,58321,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [38431,16381,15583,11,13,223,307], 85711),([58321,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [85711,38431,16381,15583,11,13,223,307], 116641),([85711,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [58321,38431,16381,15583,11,13,223,307], 85711),([8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [85711,58321,38431,16381,15583,11,13,223,307], 65521),([38431,15583,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [8191,11,13,223,307], 38431),([15583,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [38431,8191,11,13,223,307], 31165),([38431,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [15583,8191,11,13,223,307], 38431),([5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [38431,15583,8191,11,13,223,307], 42577)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c145 C hs
-    · exact supply7c169 C hs
-    · exact supply7c179 C hs
-    · exact supply7c180 C hs
-    · exact supply7c181 C hs
-    · exact supply7c182 C hs
-    · exact supply7c183 C hs
-    · exact supply7c184 C hs
-    · exact supply7c185 C hs
-    · exact supply7c187 C hs
-    · exact supply7c188 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c145 C) (coveredCons (supply7c169 C) (coveredCons (supply7c179 C) (coveredCons (supply7c180 C) (coveredCons (supply7c181 C) (coveredCons (supply7c182 C) (coveredCons (supply7c183 C) (coveredCons (supply7c184 C) (coveredCons (supply7c185 C) (coveredCons (supply7c187 C) (coveredCons (supply7c188 C) coveredNil))))))))))) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c190 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,16381,15583,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [5323,11,13,223,307] 38431 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 38431 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 38431 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c191 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [16381,15583,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,5323,11,13,223,307] 32761 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 32761 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 32761 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c192 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15583,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,5323,11,13,223,307] 15583 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 15583 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 15583 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c193 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,16381,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,5323,11,13,223,307] 38431 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 38431 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 38431 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c194 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [16381,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,15583,5323,11,13,223,307] 32761 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 32761 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 32761 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c195 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,5323,11,13,223,307] 38431 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 38431 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 38431 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c196 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,5323,11,13,223,307] 16381 → False := by
-  refine chunk_sound C [([38431,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [16381,15583,5323,11,13,223,307], 38431)] ?branches 55 _ _ 16381 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c195 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c195 C) coveredNil) 55 _ _ 16381 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c197 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1201,967,601,487,3,5,7,31,43,61,127,241] [8191,5323,11,13,223,307] 15457 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 15457 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 15457 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c198 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 3865 → False := by
-  refine chunk_sound C [([5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [11,13,223,307], 5323),([38431,16381,15583,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [5323,11,13,223,307], 38431),([16381,15583,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [38431,5323,11,13,223,307], 32761),([15583,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [16381,5323,11,13,223,307], 15583),([38431,16381,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [15583,5323,11,13,223,307], 38431),([16381,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [38431,15583,5323,11,13,223,307], 32761),([8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241], [16381,15583,5323,11,13,223,307], 16381),([1933,1201,967,601,487,3,5,7,31,43,61,127,241], [8191,5323,11,13,223,307], 15457)] ?branches 55 _ _ 3865 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c189 C hs
-    · exact supply7c190 C hs
-    · exact supply7c191 C hs
-    · exact supply7c192 C hs
-    · exact supply7c193 C hs
-    · exact supply7c194 C hs
-    · exact supply7c196 C hs
-    · exact supply7c197 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c189 C) (coveredCons (supply7c190 C) (coveredCons (supply7c191 C) (coveredCons (supply7c192 C) (coveredCons (supply7c193 C) (coveredCons (supply7c194 C) (coveredCons (supply7c196 C) (coveredCons (supply7c197 C) coveredNil)))))))) 55 _ _ 3865 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c199 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15583,8191,5323,1201,967,601,487,3,5,7,31,43,61,127,241] [1933,11,13,223,307] 15583 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 15583 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 15583 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c200 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,1933,11,13,223,307] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c201 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1201,967,601,487,3,5,7,31,43,61,127,241] [8191,1933,11,13,223,307] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c202 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15583,8191,1201,967,601,487,3,5,7,31,43,61,127,241] [5323,1933,11,13,223,307] 15583 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 15583 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 15583 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c203 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1201,967,601,487,3,5,7,31,43,61,127,241] [5323,1933,11,13,223,307] 8191 → False := by
-  refine chunk_sound C [([15583,8191,1201,967,601,487,3,5,7,31,43,61,127,241], [5323,1933,11,13,223,307], 15583)] ?branches 55 _ _ 8191 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c202 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c202 C) coveredNil) 55 _ _ 8191 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c204 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 1201 → False := by
-  refine chunk_sound C [([1933,1201,967,601,487,3,5,7,31,43,61,127,241], [11,13,223,307], 3865),([15583,8191,5323,1201,967,601,487,3,5,7,31,43,61,127,241], [1933,11,13,223,307], 15583),([8191,5323,1201,967,601,487,3,5,7,31,43,61,127,241], [15583,1933,11,13,223,307], 16381),([5323,1201,967,601,487,3,5,7,31,43,61,127,241], [8191,1933,11,13,223,307], 5323),([8191,1201,967,601,487,3,5,7,31,43,61,127,241], [5323,1933,11,13,223,307], 8191)] ?branches 55 _ _ 1201 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c198 C hs
-    · exact supply7c199 C hs
-    · exact supply7c200 C hs
-    · exact supply7c201 C hs
-    · exact supply7c203 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c198 C) (coveredCons (supply7c199 C) (coveredCons (supply7c200 C) (coveredCons (supply7c201 C) (coveredCons (supply7c203 C) coveredNil))))) 55 _ _ 1201 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c205 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15583,8191,5323,1933,967,601,487,3,5,7,31,43,61,127,241] [1201,11,13,223,307] 15583 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 15583 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 15583 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c206 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1933,967,601,487,3,5,7,31,43,61,127,241] [1201,11,13,223,307] 8191 → False := by
-  refine chunk_sound C [([15583,8191,5323,1933,967,601,487,3,5,7,31,43,61,127,241], [1201,11,13,223,307], 15583)] ?branches 55 _ _ 8191 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c205 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c205 C) coveredNil) 55 _ _ 8191 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c207 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1933,967,601,487,3,5,7,31,43,61,127,241] [5323,1201,11,13,223,307] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c208 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,601,487,3,5,7,31,43,61,127,241] [1201,11,13,223,307] 3865 → False := by
-  refine chunk_sound C [([8191,5323,1933,967,601,487,3,5,7,31,43,61,127,241], [1201,11,13,223,307], 8191),([8191,1933,967,601,487,3,5,7,31,43,61,127,241], [5323,1201,11,13,223,307], 8191)] ?branches 55 _ _ 3865 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c206 C hs
-    · exact supply7c207 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c206 C) (coveredCons (supply7c207 C) coveredNil)) 55 _ _ 3865 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c209 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,967,601,487,3,5,7,31,43,61,127,241] [1933,1201,11,13,223,307] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c210 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,967,601,487,3,5,7,31,43,61,127,241] [5323,1933,1201,11,13,223,307] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c211 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,601,487,3,5,7,31,43,61,127,241] [1933,1201,11,13,223,307] 3865 → False := by
-  refine chunk_sound C [([8191,5323,967,601,487,3,5,7,31,43,61,127,241], [1933,1201,11,13,223,307], 8191),([8191,967,601,487,3,5,7,31,43,61,127,241], [5323,1933,1201,11,13,223,307], 8191)] ?branches 55 _ _ 3865 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c209 C hs
-    · exact supply7c210 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c209 C) (coveredCons (supply7c210 C) coveredNil)) 55 _ _ 3865 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c212 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1201,601,487,3,5,7,31,43,61,127,241] [967,11,13,223,307] 4801 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 4801 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 4801 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c213 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [601,487,3,5,7,31,43,61,127,241] [967,11,13,223,307] 1201 → False := by
-  refine chunk_sound C [([1201,601,487,3,5,7,31,43,61,127,241], [967,11,13,223,307], 4801)] ?branches 55 _ _ 1201 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c212 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c212 C) coveredNil) 55 _ _ 1201 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c214 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1933,1231,967,487,3,5,7,31,43,61,127,241] [5503,601,11,13,223,307] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c215 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,1231,967,487,3,5,7,31,43,61,127,241] [601,11,13,223,307] 5323 → False := by
-  refine chunk_sound C [([8191,5323,1933,1231,967,487,3,5,7,31,43,61,127,241], [5503,601,11,13,223,307], 8191)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c214 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c214 C) coveredNil) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c216 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1933,1231,967,487,3,5,7,31,43,61,127,241] [5503,5323,601,11,13,223,307] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c217 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1231,967,487,3,5,7,31,43,61,127,241] [5323,601,11,13,223,307] 3865 → False := by
-  refine chunk_sound C [([8191,1933,1231,967,487,3,5,7,31,43,61,127,241], [5503,5323,601,11,13,223,307], 8191)] ?branches 55 _ _ 3865 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c216 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c216 C) coveredNil) 55 _ _ 3865 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c218 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1231,967,487,3,5,7,31,43,61,127,241] [1933,601,11,13,223,307] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c219 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1231,967,487,3,5,7,31,43,61,127,241] [5323,1933,601,11,13,223,307] 4921 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 4921 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 4921 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c220 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1933,1693,967,487,3,5,7,31,43,61,127,241] [5503,1231,601,11,13,223,307] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c221 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,1693,967,487,3,5,7,31,43,61,127,241] [1231,601,11,13,223,307] 5323 → False := by
-  refine chunk_sound C [([8191,5323,1933,1693,967,487,3,5,7,31,43,61,127,241], [5503,1231,601,11,13,223,307], 8191)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c220 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c220 C) coveredNil) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c222 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1693,967,487,3,5,7,31,43,61,127,241] [5323,1231,601,11,13,223,307] 3865 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3865 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c223 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1693,967,487,3,5,7,31,43,61,127,241] [1933,1231,601,11,13,223,307] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c224 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1693,967,487,3,5,7,31,43,61,127,241] [1231,601,11,13,223,307] 1693 → False := by
-  refine chunk_sound C [([5323,1933,1693,967,487,3,5,7,31,43,61,127,241], [1231,601,11,13,223,307], 5323),([1933,1693,967,487,3,5,7,31,43,61,127,241], [5323,1231,601,11,13,223,307], 3865),([5323,1693,967,487,3,5,7,31,43,61,127,241], [1933,1231,601,11,13,223,307], 5323)] ?branches 55 _ _ 1693 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c221 C hs
-    · exact supply7c222 C hs
-    · exact supply7c223 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c221 C) (coveredCons (supply7c222 C) (coveredCons (supply7c223 C) coveredNil))) 55 _ _ 1693 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c225 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,1777,967,487,3,5,7,31,43,61,127,241] [1693,1231,601,11,13,223,307] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c226 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1777,967,487,3,5,7,31,43,61,127,241] [1693,1231,601,11,13,223,307] 3865 → False := by
-  refine chunk_sound C [([5323,1933,1777,967,487,3,5,7,31,43,61,127,241], [1693,1231,601,11,13,223,307], 5323)] ?branches 55 _ _ 3865 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c225 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c225 C) coveredNil) 55 _ _ 3865 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c227 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1777,967,487,3,5,7,31,43,61,127,241] [1933,1693,1231,601,11,13,223,307] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c228 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1777,967,487,3,5,7,31,43,61,127,241] [1693,1231,601,11,13,223,307] 1777 → False := by
-  refine chunk_sound C [([1933,1777,967,487,3,5,7,31,43,61,127,241], [1693,1231,601,11,13,223,307], 3865),([5323,1777,967,487,3,5,7,31,43,61,127,241], [1933,1693,1231,601,11,13,223,307], 5323)] ?branches 55 _ _ 1777 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c226 C hs
-    · exact supply7c227 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c226 C) (coveredCons (supply7c227 C) coveredNil)) 55 _ _ 1777 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c229 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,3373,1933,967,487,3,5,7,31,43,61,127,241] [1777,1693,1231,601,11,13,223,307] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c230 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3373,1933,967,487,3,5,7,31,43,61,127,241] [1777,1693,1231,601,11,13,223,307] 3373 → False := by
-  refine chunk_sound C [([5323,3373,1933,967,487,3,5,7,31,43,61,127,241], [1777,1693,1231,601,11,13,223,307], 5323)] ?branches 55 _ _ 3373 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c229 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c229 C) coveredNil) 55 _ _ 3373 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c231 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,3583,1933,967,487,3,5,7,31,43,61,127,241] [3373,1777,1693,1231,601,11,13,223,307] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c232 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3583,1933,967,487,3,5,7,31,43,61,127,241] [3373,1777,1693,1231,601,11,13,223,307] 3583 → False := by
-  refine chunk_sound C [([5323,3583,1933,967,487,3,5,7,31,43,61,127,241], [3373,1777,1693,1231,601,11,13,223,307], 5323)] ?branches 55 _ _ 3583 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c231 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c231 C) coveredNil) 55 _ _ 3583 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c233 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,967,487,3,5,7,31,43,61,127,241] [5503,3583,3373,1777,1693,1231,601,11,13,223,307] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c234 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,487,3,5,7,31,43,61,127,241] [5323,3583,3373,1777,1693,1231,601,11,13,223,307] 3865 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3865 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c235 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3373,967,487,3,5,7,31,43,61,127,241] [1933,1777,1693,1231,601,11,13,223,307] 3373 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3373 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3373 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c236 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3583,967,487,3,5,7,31,43,61,127,241] [3373,1933,1777,1693,1231,601,11,13,223,307] 3583 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3583 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3583 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c237 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,967,487,3,5,7,31,43,61,127,241] [3583,3373,1933,1777,1693,1231,601,11,13,223,307] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c238 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,3,5,7,31,43,61,127,241] [5323,3583,3373,1933,1777,1693,1231,601,11,13,223,307] 3865 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3865 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c239 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,3,5,7,31,43,61,127,241] [1777,1693,1231,601,11,13,223,307] 1933 → False := by
-  refine chunk_sound C [([3373,1933,967,487,3,5,7,31,43,61,127,241], [1777,1693,1231,601,11,13,223,307], 3373),([3583,1933,967,487,3,5,7,31,43,61,127,241], [3373,1777,1693,1231,601,11,13,223,307], 3583),([5323,1933,967,487,3,5,7,31,43,61,127,241], [5503,3583,3373,1777,1693,1231,601,11,13,223,307], 5323),([1933,967,487,3,5,7,31,43,61,127,241], [5323,3583,3373,1777,1693,1231,601,11,13,223,307], 3865),([3373,967,487,3,5,7,31,43,61,127,241], [1933,1777,1693,1231,601,11,13,223,307], 3373),([3583,967,487,3,5,7,31,43,61,127,241], [3373,1933,1777,1693,1231,601,11,13,223,307], 3583),([5323,967,487,3,5,7,31,43,61,127,241], [3583,3373,1933,1777,1693,1231,601,11,13,223,307], 5323),([967,487,3,5,7,31,43,61,127,241], [5323,3583,3373,1933,1777,1693,1231,601,11,13,223,307], 3865)] ?branches 55 _ _ 1933 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c230 C hs
-    · exact supply7c232 C hs
-    · exact supply7c233 C hs
-    · exact supply7c234 C hs
-    · exact supply7c235 C hs
-    · exact supply7c236 C hs
-    · exact supply7c237 C hs
-    · exact supply7c238 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c230 C) (coveredCons (supply7c232 C) (coveredCons (supply7c233 C) (coveredCons (supply7c234 C) (coveredCons (supply7c235 C) (coveredCons (supply7c236 C) (coveredCons (supply7c237 C) (coveredCons (supply7c238 C) coveredNil)))))))) 55 _ _ 1933 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c240 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1231,487,3,5,7,31,43,61,127,241] [967,601,11,13,223,307] 4921 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 4921 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 4921 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c241 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1693,487,3,5,7,31,43,61,127,241] [1231,967,601,11,13,223,307] 3385 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3385 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3385 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c242 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1777,487,3,5,7,31,43,61,127,241] [1693,1231,967,601,11,13,223,307] 3553 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3553 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3553 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c243 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3583,487,3,5,7,31,43,61,127,241] [3373,1777,1693,1231,967,601,11,13,223,307] 3583 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3583 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3583 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c244 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,3,5,7,31,43,61,127,241] [3583,3373,1777,1693,1231,967,601,11,13,223,307] 1945 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1945 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1945 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c245 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,3,5,7,31,43,61,127,241] [1777,1693,1231,967,601,11,13,223,307] 1945 → False := by
-  refine chunk_sound C [([3583,487,3,5,7,31,43,61,127,241], [3373,1777,1693,1231,967,601,11,13,223,307], 3583),([487,3,5,7,31,43,61,127,241], [3583,3373,1777,1693,1231,967,601,11,13,223,307], 1945)] ?branches 55 _ _ 1945 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c243 C hs
-    · exact supply7c244 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c243 C) (coveredCons (supply7c244 C) coveredNil)) 55 _ _ 1945 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c246 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,3,5,7,31,43,61,127,241] [601,11,13,223,307] 487 → False := by
-  refine chunk_sound C [([5323,1933,1231,967,487,3,5,7,31,43,61,127,241], [601,11,13,223,307], 5323),([1933,1231,967,487,3,5,7,31,43,61,127,241], [5323,601,11,13,223,307], 3865),([5323,1231,967,487,3,5,7,31,43,61,127,241], [1933,601,11,13,223,307], 5323),([1231,967,487,3,5,7,31,43,61,127,241], [5323,1933,601,11,13,223,307], 4921),([1693,967,487,3,5,7,31,43,61,127,241], [1231,601,11,13,223,307], 1693),([1777,967,487,3,5,7,31,43,61,127,241], [1693,1231,601,11,13,223,307], 1777),([967,487,3,5,7,31,43,61,127,241], [1777,1693,1231,601,11,13,223,307], 1933),([1231,487,3,5,7,31,43,61,127,241], [967,601,11,13,223,307], 4921),([1693,487,3,5,7,31,43,61,127,241], [1231,967,601,11,13,223,307], 3385),([1777,487,3,5,7,31,43,61,127,241], [1693,1231,967,601,11,13,223,307], 3553),([487,3,5,7,31,43,61,127,241], [1777,1693,1231,967,601,11,13,223,307], 1945)] ?branches 55 _ _ 487 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c215 C hs
-    · exact supply7c217 C hs
-    · exact supply7c218 C hs
-    · exact supply7c219 C hs
-    · exact supply7c224 C hs
-    · exact supply7c228 C hs
-    · exact supply7c239 C hs
-    · exact supply7c240 C hs
-    · exact supply7c241 C hs
-    · exact supply7c242 C hs
-    · exact supply7c245 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c215 C) (coveredCons (supply7c217 C) (coveredCons (supply7c218 C) (coveredCons (supply7c219 C) (coveredCons (supply7c224 C) (coveredCons (supply7c228 C) (coveredCons (supply7c239 C) (coveredCons (supply7c240 C) (coveredCons (supply7c241 C) (coveredCons (supply7c242 C) (coveredCons (supply7c245 C) coveredNil))))))))))) 55 _ _ 487 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c247 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,1201,967,601,3,5,7,31,43,61,127,241] [487,11,13,223,307] 3901 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3901 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c248 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1201,967,601,3,5,7,31,43,61,127,241] [2683,1951,487,11,13,223,307] 1933 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1933 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c249 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1201,967,601,3,5,7,31,43,61,127,241] [1951,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C [([1933,1201,967,601,3,5,7,31,43,61,127,241], [2683,1951,487,11,13,223,307], 1933)] ?branches 55 _ _ 1933 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c248 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c248 C) coveredNil) 55 _ _ 1933 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c250 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1201,967,601,3,5,7,31,43,61,127,241] [1933,487,11,13,223,307] 1951 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1951 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1951 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c251 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1201,967,601,3,5,7,31,43,61,127,241] [1951,1933,487,11,13,223,307] 2401 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2401 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2401 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c252 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,967,601,3,5,7,31,43,61,127,241] [1201,487,11,13,223,307] 3901 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3901 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c253 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,601,3,5,7,31,43,61,127,241] [1951,1201,487,11,13,223,307] 1933 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1933 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c254 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,601,3,5,7,31,43,61,127,241] [1951,1933,1201,487,11,13,223,307] 1933 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1933 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c255 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,601,3,5,7,31,43,61,127,241] [1201,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C [([1951,1933,967,601,3,5,7,31,43,61,127,241], [1201,487,11,13,223,307], 3901),([1933,967,601,3,5,7,31,43,61,127,241], [1951,1201,487,11,13,223,307], 1933),([967,601,3,5,7,31,43,61,127,241], [1951,1933,1201,487,11,13,223,307], 1933)] ?branches 55 _ _ 1933 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c252 C hs
-    · exact supply7c253 C hs
-    · exact supply7c254 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c252 C) (coveredCons (supply7c253 C) (coveredCons (supply7c254 C) coveredNil))) 55 _ _ 1933 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c256 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1201,601,3,5,7,31,43,61,127,241] [1951,967,487,11,13,223,307] 2401 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2401 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2401 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c257 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [601,3,5,7,31,43,61,127,241] [1951,1201,967,487,11,13,223,307] 2401 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2401 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2401 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c258 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [601,3,5,7,31,43,61,127,241] [967,487,11,13,223,307] 1201 → False := by
-  refine chunk_sound C [([1201,601,3,5,7,31,43,61,127,241], [1951,967,487,11,13,223,307], 2401),([601,3,5,7,31,43,61,127,241], [1951,1201,967,487,11,13,223,307], 2401)] ?branches 55 _ _ 1201 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c256 C hs
-    · exact supply7c257 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c256 C) (coveredCons (supply7c257 C) coveredNil)) 55 _ _ 1201 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c259 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,967,853,3,5,7,31,43,61,127,241] [601,487,11,13,223,307] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c260 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,853,3,5,7,31,43,61,127,241] [601,487,11,13,223,307] 3865 → False := by
-  refine chunk_sound C [([5323,1933,967,853,3,5,7,31,43,61,127,241], [601,487,11,13,223,307], 5323)] ?branches 55 _ _ 3865 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c259 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c259 C) coveredNil) 55 _ _ 3865 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c261 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,967,853,3,5,7,31,43,61,127,241] [1933,601,487,11,13,223,307] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c262 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [853,3,5,7,31,43,61,127,241] [601,487,11,13,223,307] 853 → False := by
-  refine chunk_sound C [([1933,967,853,3,5,7,31,43,61,127,241], [601,487,11,13,223,307], 3865),([5323,967,853,3,5,7,31,43,61,127,241], [1933,601,487,11,13,223,307], 5323)] ?branches 55 _ _ 853 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c260 C hs
-    · exact supply7c261 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c260 C) (coveredCons (supply7c261 C) coveredNil)) 55 _ _ 853 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c263 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,1231,967,3,5,7,31,43,61,127,241] [853,601,487,11,13,223,307] 3901 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3901 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c264 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,1231,967,3,5,7,31,43,61,127,241] [1951,853,601,487,11,13,223,307] 2683 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2683 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c265 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1231,967,3,5,7,31,43,61,127,241] [2683,1951,853,601,487,11,13,223,307] 3865 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3865 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c266 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1231,967,3,5,7,31,43,61,127,241] [1933,853,601,487,11,13,223,307] 3901 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3901 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c267 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1231,967,3,5,7,31,43,61,127,241] [1951,1933,853,601,487,11,13,223,307] 2683 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2683 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c268 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1231,967,3,5,7,31,43,61,127,241] [2683,1951,1933,853,601,487,11,13,223,307] 2461 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2461 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2461 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c269 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,1693,967,3,5,7,31,43,61,127,241] [1231,853,601,487,11,13,223,307] 3901 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3901 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c270 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,1693,967,3,5,7,31,43,61,127,241] [1951,1231,853,601,487,11,13,223,307] 2683 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2683 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c271 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1693,967,3,5,7,31,43,61,127,241] [2683,1951,1231,853,601,487,11,13,223,307] 3865 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3865 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c272 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1693,967,3,5,7,31,43,61,127,241] [1933,1231,853,601,487,11,13,223,307] 3901 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3901 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c273 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1693,967,3,5,7,31,43,61,127,241] [1951,1933,1231,853,601,487,11,13,223,307] 2683 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2683 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c274 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1693,967,3,5,7,31,43,61,127,241] [1951,1933,1231,853,601,487,11,13,223,307] 1693 → False := by
-  refine chunk_sound C [([2683,1693,967,3,5,7,31,43,61,127,241], [1951,1933,1231,853,601,487,11,13,223,307], 2683)] ?branches 55 _ _ 1693 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c273 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c273 C) coveredNil) 55 _ _ 1693 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c275 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,1777,967,3,5,7,31,43,61,127,241] [1693,1231,853,601,487,11,13,223,307] 3901 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3901 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c276 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,1777,967,3,5,7,31,43,61,127,241] [1951,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2683 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c277 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1777,967,3,5,7,31,43,61,127,241] [1951,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C [([2683,1933,1777,967,3,5,7,31,43,61,127,241], [1951,1693,1231,853,601,487,11,13,223,307], 2683)] ?branches 55 _ _ 1933 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c276 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c276 C) coveredNil) 55 _ _ 1933 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c278 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1777,967,3,5,7,31,43,61,127,241] [1951,1933,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2683 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c279 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1777,967,3,5,7,31,43,61,127,241] [1951,1933,1693,1231,853,601,487,11,13,223,307] 1777 → False := by
-  refine chunk_sound C [([2683,1777,967,3,5,7,31,43,61,127,241], [1951,1933,1693,1231,853,601,487,11,13,223,307], 2683)] ?branches 55 _ _ 1777 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c278 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c278 C) coveredNil) 55 _ _ 1777 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c280 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1777,967,3,5,7,31,43,61,127,241] [1933,1693,1231,853,601,487,11,13,223,307] 1777 → False := by
-  refine chunk_sound C [([1777,967,3,5,7,31,43,61,127,241], [1951,1933,1693,1231,853,601,487,11,13,223,307], 1777)] ?branches 55 _ _ 1777 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c279 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c279 C) coveredNil) 55 _ _ 1777 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c281 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3373,1951,1933,967,3,5,7,31,43,61,127,241] [1777,1693,1231,853,601,487,11,13,223,307] 3373 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3373 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3373 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c282 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3583,1951,1933,967,3,5,7,31,43,61,127,241] [3373,1777,1693,1231,853,601,487,11,13,223,307] 3583 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3583 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3583 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c283 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,967,3,5,7,31,43,61,127,241] [3583,3373,1777,1693,1231,853,601,487,11,13,223,307] 3901 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3901 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c284 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,967,3,5,7,31,43,61,127,241] [3583,3373,1951,1777,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2683 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c285 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,967,3,5,7,31,43,61,127,241] [3373,1951,1777,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
-  refine chunk_sound C [([2683,1933,967,3,5,7,31,43,61,127,241], [3583,3373,1951,1777,1693,1231,853,601,487,11,13,223,307], 2683)] ?branches 55 _ _ 2683 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c284 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c284 C) coveredNil) 55 _ _ 2683 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c286 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,3,5,7,31,43,61,127,241] [3583,3373,2683,1951,1777,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1933 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c287 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,3,5,7,31,43,61,127,241] [2683,1951,1777,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C [([1933,967,3,5,7,31,43,61,127,241], [3583,3373,2683,1951,1777,1693,1231,853,601,487,11,13,223,307], 1933)] ?branches 55 _ _ 1933 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c286 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c286 C) coveredNil) 55 _ _ 1933 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c288 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,3,5,7,31,43,61,127,241] [1951,1777,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C [([2683,1933,967,3,5,7,31,43,61,127,241], [3373,1951,1777,1693,1231,853,601,487,11,13,223,307], 2683),([1933,967,3,5,7,31,43,61,127,241], [2683,1951,1777,1693,1231,853,601,487,11,13,223,307], 1933)] ?branches 55 _ _ 1933 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c285 C hs
-    · exact supply7c287 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c285 C) (coveredCons (supply7c287 C) coveredNil)) 55 _ _ 1933 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c289 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,967,3,5,7,31,43,61,127,241] [3583,3373,1933,1777,1693,1231,853,601,487,11,13,223,307] 1951 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1951 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1951 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c290 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,967,3,5,7,31,43,61,127,241] [1933,1777,1693,1231,853,601,487,11,13,223,307] 1951 → False := by
-  refine chunk_sound C [([1951,967,3,5,7,31,43,61,127,241], [3583,3373,1933,1777,1693,1231,853,601,487,11,13,223,307], 1951)] ?branches 55 _ _ 1951 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c289 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c289 C) coveredNil) 55 _ _ 1951 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c291 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,967,3,5,7,31,43,61,127,241] [3583,3373,1951,1933,1777,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2683 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c292 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,967,3,5,7,31,43,61,127,241] [1951,1933,1777,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
-  refine chunk_sound C [([2683,967,3,5,7,31,43,61,127,241], [3583,3373,1951,1933,1777,1693,1231,853,601,487,11,13,223,307], 2683)] ?branches 55 _ _ 2683 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c291 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c291 C) coveredNil) 55 _ _ 2683 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c293 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,3,5,7,31,43,61,127,241] [3373,2683,1951,1933,1777,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1933 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c294 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,3,5,7,31,43,61,127,241] [1933,1777,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C [([1951,967,3,5,7,31,43,61,127,241], [1933,1777,1693,1231,853,601,487,11,13,223,307], 1951),([2683,967,3,5,7,31,43,61,127,241], [1951,1933,1777,1693,1231,853,601,487,11,13,223,307], 2683),([967,3,5,7,31,43,61,127,241], [3373,2683,1951,1933,1777,1693,1231,853,601,487,11,13,223,307], 1933)] ?branches 55 _ _ 1933 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c290 C hs
-    · exact supply7c292 C hs
-    · exact supply7c293 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c290 C) (coveredCons (supply7c292 C) (coveredCons (supply7c293 C) coveredNil))) 55 _ _ 1933 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c295 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,3,5,7,31,43,61,127,241] [1231,853,601,487,11,13,223,307] 967 → False := by
-  refine chunk_sound C [([1951,1933,1693,967,3,5,7,31,43,61,127,241], [1231,853,601,487,11,13,223,307], 3901),([2683,1933,1693,967,3,5,7,31,43,61,127,241], [1951,1231,853,601,487,11,13,223,307], 2683),([1933,1693,967,3,5,7,31,43,61,127,241], [2683,1951,1231,853,601,487,11,13,223,307], 3865),([1951,1693,967,3,5,7,31,43,61,127,241], [1933,1231,853,601,487,11,13,223,307], 3901),([1693,967,3,5,7,31,43,61,127,241], [1951,1933,1231,853,601,487,11,13,223,307], 1693),([1951,1933,1777,967,3,5,7,31,43,61,127,241], [1693,1231,853,601,487,11,13,223,307], 3901),([1933,1777,967,3,5,7,31,43,61,127,241], [1951,1693,1231,853,601,487,11,13,223,307], 1933),([1777,967,3,5,7,31,43,61,127,241], [1933,1693,1231,853,601,487,11,13,223,307], 1777),([3373,1951,1933,967,3,5,7,31,43,61,127,241], [1777,1693,1231,853,601,487,11,13,223,307], 3373),([3583,1951,1933,967,3,5,7,31,43,61,127,241], [3373,1777,1693,1231,853,601,487,11,13,223,307], 3583),([1951,1933,967,3,5,7,31,43,61,127,241], [3583,3373,1777,1693,1231,853,601,487,11,13,223,307], 3901),([1933,967,3,5,7,31,43,61,127,241], [1951,1777,1693,1231,853,601,487,11,13,223,307], 1933),([967,3,5,7,31,43,61,127,241], [1933,1777,1693,1231,853,601,487,11,13,223,307], 1933)] ?branches 55 _ _ 967 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c269 C hs
-    · exact supply7c270 C hs
-    · exact supply7c271 C hs
-    · exact supply7c272 C hs
-    · exact supply7c274 C hs
-    · exact supply7c275 C hs
-    · exact supply7c277 C hs
-    · exact supply7c280 C hs
-    · exact supply7c281 C hs
-    · exact supply7c282 C hs
-    · exact supply7c283 C hs
-    · exact supply7c288 C hs
-    · exact supply7c294 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c269 C) (coveredCons (supply7c270 C) (coveredCons (supply7c271 C) (coveredCons (supply7c272 C) (coveredCons (supply7c274 C) (coveredCons (supply7c275 C) (coveredCons (supply7c277 C) (coveredCons (supply7c280 C) (coveredCons (supply7c281 C) (coveredCons (supply7c282 C) (coveredCons (supply7c283 C) (coveredCons (supply7c288 C) (coveredCons (supply7c294 C) coveredNil))))))))))))) 55 _ _ 967 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c296 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1231,3,5,7,31,43,61,127,241] [967,853,601,487,11,13,223,307] 1231 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1231 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1231 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c297 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1693,3,5,7,31,43,61,127,241] [1231,967,853,601,487,11,13,223,307] 1693 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1693 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1693 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c298 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1777,3,5,7,31,43,61,127,241] [1693,1231,967,853,601,487,11,13,223,307] 1777 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1777 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1777 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c299 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,3,5,7,31,43,61,127,241] [1777,1693,1231,967,853,601,487,11,13,223,307] 1951 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 1951 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 1951 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c300 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241] [1951,1777,1693,1231,967,853,601,487,11,13,223,307] 2049 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2049 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2049 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c301 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241] [853,601,487,11,13,223,307] 513 → False := by
-  refine chunk_sound C [([1951,1933,1231,967,3,5,7,31,43,61,127,241], [853,601,487,11,13,223,307], 3901),([2683,1933,1231,967,3,5,7,31,43,61,127,241], [1951,853,601,487,11,13,223,307], 2683),([1933,1231,967,3,5,7,31,43,61,127,241], [2683,1951,853,601,487,11,13,223,307], 3865),([1951,1231,967,3,5,7,31,43,61,127,241], [1933,853,601,487,11,13,223,307], 3901),([2683,1231,967,3,5,7,31,43,61,127,241], [1951,1933,853,601,487,11,13,223,307], 2683),([1231,967,3,5,7,31,43,61,127,241], [2683,1951,1933,853,601,487,11,13,223,307], 2461),([967,3,5,7,31,43,61,127,241], [1231,853,601,487,11,13,223,307], 967),([1231,3,5,7,31,43,61,127,241], [967,853,601,487,11,13,223,307], 1231),([1693,3,5,7,31,43,61,127,241], [1231,967,853,601,487,11,13,223,307], 1693),([1777,3,5,7,31,43,61,127,241], [1693,1231,967,853,601,487,11,13,223,307], 1777),([1951,3,5,7,31,43,61,127,241], [1777,1693,1231,967,853,601,487,11,13,223,307], 1951),([3,5,7,31,43,61,127,241], [1951,1777,1693,1231,967,853,601,487,11,13,223,307], 2049)] ?branches 55 _ _ 513 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c263 C hs
-    · exact supply7c264 C hs
-    · exact supply7c265 C hs
-    · exact supply7c266 C hs
-    · exact supply7c267 C hs
-    · exact supply7c268 C hs
-    · exact supply7c295 C hs
-    · exact supply7c296 C hs
-    · exact supply7c297 C hs
-    · exact supply7c298 C hs
-    · exact supply7c299 C hs
-    · exact supply7c300 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c263 C) (coveredCons (supply7c264 C) (coveredCons (supply7c265 C) (coveredCons (supply7c266 C) (coveredCons (supply7c267 C) (coveredCons (supply7c268 C) (coveredCons (supply7c295 C) (coveredCons (supply7c296 C) (coveredCons (supply7c297 C) (coveredCons (supply7c298 C) (coveredCons (supply7c299 C) (coveredCons (supply7c300 C) coveredNil)))))))))))) 55 _ _ 513 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c302 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241] [487,11,13,223,307] 257 → False := by
-  refine chunk_sound C [([1951,1933,1201,967,601,3,5,7,31,43,61,127,241], [487,11,13,223,307], 3901),([1933,1201,967,601,3,5,7,31,43,61,127,241], [1951,487,11,13,223,307], 1933),([1951,1201,967,601,3,5,7,31,43,61,127,241], [1933,487,11,13,223,307], 1951),([1201,967,601,3,5,7,31,43,61,127,241], [1951,1933,487,11,13,223,307], 2401),([967,601,3,5,7,31,43,61,127,241], [1201,487,11,13,223,307], 1933),([601,3,5,7,31,43,61,127,241], [967,487,11,13,223,307], 1201),([853,3,5,7,31,43,61,127,241], [601,487,11,13,223,307], 853),([3,5,7,31,43,61,127,241], [853,601,487,11,13,223,307], 513)] ?branches 55 _ _ 257 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c247 C hs
-    · exact supply7c249 C hs
-    · exact supply7c250 C hs
-    · exact supply7c251 C hs
-    · exact supply7c255 C hs
-    · exact supply7c258 C hs
-    · exact supply7c262 C hs
-    · exact supply7c301 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c247 C) (coveredCons (supply7c249 C) (coveredCons (supply7c250 C) (coveredCons (supply7c251 C) (coveredCons (supply7c255 C) (coveredCons (supply7c258 C) (coveredCons (supply7c262 C) (coveredCons (supply7c301 C) coveredNil)))))))) 55 _ _ 257 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7c303 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241] [11,13,223,307] 9 → False := by
-  refine chunk_sound C [([1201,967,601,487,3,5,7,31,43,61,127,241], [11,13,223,307], 1201),([1933,967,601,487,3,5,7,31,43,61,127,241], [1201,11,13,223,307], 3865),([967,601,487,3,5,7,31,43,61,127,241], [1933,1201,11,13,223,307], 3865),([601,487,3,5,7,31,43,61,127,241], [967,11,13,223,307], 1201),([487,3,5,7,31,43,61,127,241], [601,11,13,223,307], 487),([3,5,7,31,43,61,127,241], [487,11,13,223,307], 257)] ?branches 55 _ _ 9 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact supply7c204 C hs
-    · exact supply7c208 C hs
-    · exact supply7c211 C hs
-    · exact supply7c213 C hs
-    · exact supply7c246 C hs
-    · exact supply7c302 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c204 C) (coveredCons (supply7c208 C) (coveredCons (supply7c211 C) (coveredCons (supply7c213 C) (coveredCons (supply7c246 C) (coveredCons (supply7c302 C) coveredNil)))))) 55 _ _ 9 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241] [11,13,223,307] 3 → False := by
-  refine chunk_sound C [([3,5,7,31,43,61,127,241], [11,13,223,307], 9)] ?branches 55 _ _ 3 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact supply7c303 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (supply7c303 C) coveredNil) 55 _ _ 3 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,1951,1783,3,5,7,31,43,61,127,241,223] [15607,11,13,487,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c1 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,1951,1783,3,5,7,31,43,61,127,241,223] [11,13,487,967] 8191 → False := by
-  refine chunk_sound C [([8191,5503,5323,1951,1783,3,5,7,31,43,61,127,241,223], [15607,11,13,487,967], 16381)] ?branches 55 _ _ 8191 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact with223c0 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c0 C) coveredNil) 55 _ _ 8191 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c2 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15607,8191,5323,1951,1783,3,5,7,31,43,61,127,241,223] [5503,11,13,487,967] 15607 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 15607 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c3 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1951,1783,3,5,7,31,43,61,127,241,223] [15607,5503,11,13,487,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c4 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1951,1783,3,5,7,31,43,61,127,241,223] [8191,5503,11,13,487,967] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c5 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1951,1783,3,5,7,31,43,61,127,241,223] [11,13,487,967] 5323 → False := by
-  refine chunk_sound C [([8191,5503,5323,1951,1783,3,5,7,31,43,61,127,241,223], [11,13,487,967], 8191),([15607,8191,5323,1951,1783,3,5,7,31,43,61,127,241,223], [5503,11,13,487,967], 15607),([8191,5323,1951,1783,3,5,7,31,43,61,127,241,223], [15607,5503,11,13,487,967], 16381),([5323,1951,1783,3,5,7,31,43,61,127,241,223], [8191,5503,11,13,487,967], 5323)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with223c1 C hs
-    · exact with223c2 C hs
-    · exact with223c3 C hs
-    · exact with223c4 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c1 C) (coveredCons (with223c2 C) (coveredCons (with223c3 C) (coveredCons (with223c4 C) coveredNil)))) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c6 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,1951,1783,3,5,7,31,43,61,127,241,223] [5323,11,13,487,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15607,8191,1951,1783,3,5,7,31,43,61,127,241,223] [5503,5323,11,13,487,967] 15607 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 15607 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c8 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1951,1783,3,5,7,31,43,61,127,241,223] [15607,5503,5323,11,13,487,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c9 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1783,3,5,7,31,43,61,127,241,223] [5323,11,13,487,967] 3901 → False := by
-  refine chunk_sound C [([8191,5503,1951,1783,3,5,7,31,43,61,127,241,223], [5323,11,13,487,967], 8191),([15607,8191,1951,1783,3,5,7,31,43,61,127,241,223], [5503,5323,11,13,487,967], 15607),([8191,1951,1783,3,5,7,31,43,61,127,241,223], [15607,5503,5323,11,13,487,967], 16381)] ?branches 55 _ _ 3901 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with223c6 C hs
-    · exact with223c7 C hs
-    · exact with223c8 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c6 C) (coveredCons (with223c7 C) (coveredCons (with223c8 C) coveredNil))) 55 _ _ 3901 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c10 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,2683,1783,3,5,7,31,43,61,127,241,223] [5503,1951,11,13,487,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c11 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,2683,1783,3,5,7,31,43,61,127,241,223] [1951,11,13,487,967] 5323 → False := by
-  refine chunk_sound C [([8191,5323,2683,1783,3,5,7,31,43,61,127,241,223], [5503,1951,11,13,487,967], 16381)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact with223c10 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c10 C) coveredNil) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c12 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1783,3,5,7,31,43,61,127,241,223] [5503,5323,1951,11,13,487,967] 5365 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5365 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5365 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c13 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1783,3,5,7,31,43,61,127,241,223] [5323,1951,11,13,487,967] 2683 → False := by
-  refine chunk_sound C [([2683,1783,3,5,7,31,43,61,127,241,223], [5503,5323,1951,11,13,487,967], 5365)] ?branches 55 _ _ 2683 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact with223c12 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c12 C) coveredNil) 55 _ _ 2683 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c14 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,1783,3,5,7,31,43,61,127,241,223] [15493,2683,1951,11,13,487,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c15 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5503,5323,1783,3,5,7,31,43,61,127,241,223] [2683,1951,11,13,487,967] 5503 → False := by
-  refine chunk_sound C [([8191,5503,5323,1783,3,5,7,31,43,61,127,241,223], [15493,2683,1951,11,13,487,967], 16381)] ?branches 55 _ _ 5503 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact with223c14 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c14 C) coveredNil) 55 _ _ 5503 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c16 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1783,3,5,7,31,43,61,127,241,223] [15493,5503,2683,1951,11,13,487,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c17 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1783,3,5,7,31,43,61,127,241,223] [5503,2683,1951,11,13,487,967] 5323 → False := by
-  refine chunk_sound C [([8191,5323,1783,3,5,7,31,43,61,127,241,223], [15493,5503,2683,1951,11,13,487,967], 16381)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact with223c16 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c16 C) coveredNil) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c18 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,1783,3,5,7,31,43,61,127,241,223] [5323,2683,1951,11,13,487,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c19 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1783,3,5,7,31,43,61,127,241,223] [15493,5503,5323,2683,1951,11,13,487,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c20 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1783,3,5,7,31,43,61,127,241,223] [5503,5323,2683,1951,11,13,487,967] 7129 → False := by
-  refine chunk_sound C [([8191,1783,3,5,7,31,43,61,127,241,223], [15493,5503,5323,2683,1951,11,13,487,967], 16381)] ?branches 55 _ _ 7129 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact with223c19 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c19 C) coveredNil) 55 _ _ 7129 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c21 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1783,3,5,7,31,43,61,127,241,223] [1951,11,13,487,967] 1783 → False := by
-  refine chunk_sound C [([5323,2683,1783,3,5,7,31,43,61,127,241,223], [1951,11,13,487,967], 5323),([2683,1783,3,5,7,31,43,61,127,241,223], [5323,1951,11,13,487,967], 2683),([5503,5323,1783,3,5,7,31,43,61,127,241,223], [2683,1951,11,13,487,967], 5503),([5323,1783,3,5,7,31,43,61,127,241,223], [5503,2683,1951,11,13,487,967], 5323),([8191,5503,1783,3,5,7,31,43,61,127,241,223], [5323,2683,1951,11,13,487,967], 8191),([1783,3,5,7,31,43,61,127,241,223], [5503,5323,2683,1951,11,13,487,967], 7129)] ?branches 55 _ _ 1783 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with223c11 C hs
-    · exact with223c13 C hs
-    · exact with223c15 C hs
-    · exact with223c17 C hs
-    · exact with223c18 C hs
-    · exact with223c20 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c11 C) (coveredCons (with223c13 C) (coveredCons (with223c15 C) (coveredCons (with223c17 C) (coveredCons (with223c18 C) (coveredCons (with223c20 C) coveredNil)))))) 55 _ _ 1783 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c22 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [9811,8191,5503,5323,1951,3,5,7,31,43,61,127,241,223] [1783,11,13,487,967] 9811 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 9811 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c23 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,1951,3,5,7,31,43,61,127,241,223] [1783,11,13,487,967] 8191 → False := by
-  refine chunk_sound C [([9811,8191,5503,5323,1951,3,5,7,31,43,61,127,241,223], [1783,11,13,487,967], 9811)] ?branches 55 _ _ 8191 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact with223c22 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c22 C) coveredNil) 55 _ _ 8191 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c24 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [9811,8191,5323,1951,3,5,7,31,43,61,127,241,223] [5503,1783,11,13,487,967] 9811 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 9811 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c25 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1951,3,5,7,31,43,61,127,241,223] [9811,5503,1783,11,13,487,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c26 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1951,3,5,7,31,43,61,127,241,223] [8191,5503,1783,11,13,487,967] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c27 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1951,3,5,7,31,43,61,127,241,223] [1783,11,13,487,967] 5323 → False := by
-  refine chunk_sound C [([8191,5503,5323,1951,3,5,7,31,43,61,127,241,223], [1783,11,13,487,967], 8191),([9811,8191,5323,1951,3,5,7,31,43,61,127,241,223], [5503,1783,11,13,487,967], 9811),([8191,5323,1951,3,5,7,31,43,61,127,241,223], [9811,5503,1783,11,13,487,967], 8191),([5323,1951,3,5,7,31,43,61,127,241,223], [8191,5503,1783,11,13,487,967], 5323)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with223c23 C hs
-    · exact with223c24 C hs
-    · exact with223c25 C hs
-    · exact with223c26 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c23 C) (coveredCons (with223c24 C) (coveredCons (with223c25 C) (coveredCons (with223c26 C) coveredNil)))) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c28 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,1951,3,5,7,31,43,61,127,241,223] [5323,1783,11,13,487,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c29 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [9811,8191,1951,3,5,7,31,43,61,127,241,223] [5503,5323,1783,11,13,487,967] 9811 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 9811 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c30 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1951,3,5,7,31,43,61,127,241,223] [9811,5503,5323,1783,11,13,487,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c31 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,3,5,7,31,43,61,127,241,223] [8191,5503,5323,1783,11,13,487,967] 7801 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 7801 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 7801 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c32 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,3,5,7,31,43,61,127,241,223] [5323,1783,11,13,487,967] 3901 → False := by
-  refine chunk_sound C [([8191,5503,1951,3,5,7,31,43,61,127,241,223], [5323,1783,11,13,487,967], 8191),([9811,8191,1951,3,5,7,31,43,61,127,241,223], [5503,5323,1783,11,13,487,967], 9811),([8191,1951,3,5,7,31,43,61,127,241,223], [9811,5503,5323,1783,11,13,487,967], 8191),([1951,3,5,7,31,43,61,127,241,223], [8191,5503,5323,1783,11,13,487,967], 7801)] ?branches 55 _ _ 3901 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with223c28 C hs
-    · exact with223c29 C hs
-    · exact with223c30 C hs
-    · exact with223c31 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c28 C) (coveredCons (with223c29 C) (coveredCons (with223c30 C) (coveredCons (with223c31 C) coveredNil)))) 55 _ _ 3901 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c33 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5503,5323,2683,3,5,7,31,43,61,127,241,223] [1951,1783,11,13,487,967] 5503 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5503 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5503 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c34 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,2683,3,5,7,31,43,61,127,241,223] [5503,1951,1783,11,13,487,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c35 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5503,2683,3,5,7,31,43,61,127,241,223] [5323,1951,1783,11,13,487,967] 5503 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5503 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5503 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c36 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,2683,3,5,7,31,43,61,127,241,223] [5503,5323,1951,1783,11,13,487,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c37 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,3,5,7,31,43,61,127,241,223] [1951,1783,11,13,487,967] 2683 → False := by
-  refine chunk_sound C [([5503,5323,2683,3,5,7,31,43,61,127,241,223], [1951,1783,11,13,487,967], 5503),([8191,5323,2683,3,5,7,31,43,61,127,241,223], [5503,1951,1783,11,13,487,967], 8191),([5503,2683,3,5,7,31,43,61,127,241,223], [5323,1951,1783,11,13,487,967], 5503),([8191,2683,3,5,7,31,43,61,127,241,223], [5503,5323,1951,1783,11,13,487,967], 8191)] ?branches 55 _ _ 2683 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with223c33 C hs
-    · exact with223c34 C hs
-    · exact with223c35 C hs
-    · exact with223c36 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c33 C) (coveredCons (with223c34 C) (coveredCons (with223c35 C) (coveredCons (with223c36 C) coveredNil)))) 55 _ _ 2683 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c38 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [9811,8191,5503,5323,3,5,7,31,43,61,127,241,223] [2683,1951,1783,11,13,487,967] 9811 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 9811 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c39 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,3,5,7,31,43,61,127,241,223] [9811,2683,1951,1783,11,13,487,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c40 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [9811,8191,5323,3,5,7,31,43,61,127,241,223] [15493,5503,2683,1951,1783,11,13,487,967] 9811 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 9811 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c41 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,3,5,7,31,43,61,127,241,223] [15493,9811,5503,2683,1951,1783,11,13,487,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c42 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,3,5,7,31,43,61,127,241,223] [5503,2683,1951,1783,11,13,487,967] 8191 → False := by
-  refine chunk_sound C [([9811,8191,5323,3,5,7,31,43,61,127,241,223], [15493,5503,2683,1951,1783,11,13,487,967], 9811),([8191,5323,3,5,7,31,43,61,127,241,223], [15493,9811,5503,2683,1951,1783,11,13,487,967], 16381)] ?branches 55 _ _ 8191 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with223c40 C hs
-    · exact with223c41 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c40 C) (coveredCons (with223c41 C) coveredNil)) 55 _ _ 8191 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c43 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,3,5,7,31,43,61,127,241,223] [5503,2683,1951,1783,11,13,487,967] 5323 → False := by
-  refine chunk_sound C [([8191,5323,3,5,7,31,43,61,127,241,223], [5503,2683,1951,1783,11,13,487,967], 8191)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact with223c42 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c42 C) coveredNil) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c44 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,3,5,7,31,43,61,127,241,223] [9811,5323,2683,1951,1783,11,13,487,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c45 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5503,3,5,7,31,43,61,127,241,223] [5323,2683,1951,1783,11,13,487,967] 5503 → False := by
-  refine chunk_sound C [([8191,5503,3,5,7,31,43,61,127,241,223], [9811,5323,2683,1951,1783,11,13,487,967], 8191)] ?branches 55 _ _ 5503 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact with223c44 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c44 C) coveredNil) 55 _ _ 5503 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c46 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [9811,8191,3,5,7,31,43,61,127,241,223] [5503,5323,2683,1951,1783,11,13,487,967] 9811 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 9811 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c47 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,223] [2683,1951,1783,11,13,487,967] 4097 → False := by
-  refine chunk_sound C [([9811,8191,5503,5323,3,5,7,31,43,61,127,241,223], [2683,1951,1783,11,13,487,967], 9811),([8191,5503,5323,3,5,7,31,43,61,127,241,223], [9811,2683,1951,1783,11,13,487,967], 8191),([5323,3,5,7,31,43,61,127,241,223], [5503,2683,1951,1783,11,13,487,967], 5323),([5503,3,5,7,31,43,61,127,241,223], [5323,2683,1951,1783,11,13,487,967], 5503),([9811,8191,3,5,7,31,43,61,127,241,223], [5503,5323,2683,1951,1783,11,13,487,967], 9811)] ?branches 55 _ _ 4097 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with223c38 C hs
-    · exact with223c39 C hs
-    · exact with223c43 C hs
-    · exact with223c45 C hs
-    · exact with223c46 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c38 C) (coveredCons (with223c39 C) (coveredCons (with223c43 C) (coveredCons (with223c45 C) (coveredCons (with223c46 C) coveredNil))))) 55 _ _ 4097 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223c48 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,223] [11,13,487,967] 129 → False := by
-  refine chunk_sound C [([5323,1951,1783,3,5,7,31,43,61,127,241,223], [11,13,487,967], 5323),([1951,1783,3,5,7,31,43,61,127,241,223], [5323,11,13,487,967], 3901),([1783,3,5,7,31,43,61,127,241,223], [1951,11,13,487,967], 1783),([5323,1951,3,5,7,31,43,61,127,241,223], [1783,11,13,487,967], 5323),([1951,3,5,7,31,43,61,127,241,223], [5323,1783,11,13,487,967], 3901),([2683,3,5,7,31,43,61,127,241,223], [1951,1783,11,13,487,967], 2683),([3,5,7,31,43,61,127,241,223], [2683,1951,1783,11,13,487,967], 4097)] ?branches 55 _ _ 129 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with223c5 C hs
-    · exact with223c9 C hs
-    · exact with223c21 C hs
-    · exact with223c27 C hs
-    · exact with223c32 C hs
-    · exact with223c37 C hs
-    · exact with223c47 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c5 C) (coveredCons (with223c9 C) (coveredCons (with223c21 C) (coveredCons (with223c27 C) (coveredCons (with223c32 C) (coveredCons (with223c37 C) (coveredCons (with223c47 C) coveredNil))))))) 55 _ _ 129 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,223] [11,13,487,967] 3 → False := by
-  refine chunk_sound C [([3,5,7,31,43,61,127,241,223], [11,13,487,967], 129)] ?branches 55 _ _ 3 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact with223c48 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with223c48 C) coveredNil) 55 _ _ 3 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,487,3,5,7,31,43,61,127,241,307] [613,11,13,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c1 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15583,8191,5323,487,3,5,7,31,43,61,127,241,307] [5503,613,11,13,967] 15583 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 15583 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 15583 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c2 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,487,3,5,7,31,43,61,127,241,307] [15583,5503,613,11,13,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c3 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,487,3,5,7,31,43,61,127,241,307] [613,11,13,967] 5323 → False := by
-  refine chunk_sound C [([8191,5503,5323,487,3,5,7,31,43,61,127,241,307], [613,11,13,967], 8191),([15583,8191,5323,487,3,5,7,31,43,61,127,241,307], [5503,613,11,13,967], 15583),([8191,5323,487,3,5,7,31,43,61,127,241,307], [15583,5503,613,11,13,967], 16381)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need967c0 C hs
-    · exact need967c1 C hs
-    · exact need967c2 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c0 C) (coveredCons (need967c1 C) (coveredCons (need967c2 C) coveredNil))) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c4 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,487,3,5,7,31,43,61,127,241,307] [5323,613,11,13,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c5 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,487,3,5,7,31,43,61,127,241,307] [5503,5323,613,11,13,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c6 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,3,5,7,31,43,61,127,241,307] [5323,613,11,13,967] 3889 → False := by
-  refine chunk_sound C [([8191,5503,487,3,5,7,31,43,61,127,241,307], [5323,613,11,13,967], 8191),([8191,487,3,5,7,31,43,61,127,241,307], [5503,5323,613,11,13,967], 8191)] ?branches 55 _ _ 3889 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need967c4 C hs
-    · exact need967c5 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c4 C) (coveredCons (need967c5 C) coveredNil)) 55 _ _ 3889 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [15607,487,11,13,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c8 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [487,11,13,967] 8191 → False := by
-  refine chunk_sound C [([8191,5503,5323,4903,1951,613,3,5,7,31,43,61,127,241,307], [15607,487,11,13,967], 16381)] ?branches 55 _ _ 8191 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need967c7 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c7 C) coveredNil) 55 _ _ 8191 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c9 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15607,8191,5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [5503,487,11,13,967] 15607 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 15607 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c10 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [15607,5503,487,11,13,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c11 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [8191,5503,487,11,13,967] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c12 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [487,11,13,967] 5323 → False := by
-  refine chunk_sound C [([8191,5503,5323,4903,1951,613,3,5,7,31,43,61,127,241,307], [487,11,13,967], 8191),([15607,8191,5323,4903,1951,613,3,5,7,31,43,61,127,241,307], [5503,487,11,13,967], 15607),([8191,5323,4903,1951,613,3,5,7,31,43,61,127,241,307], [15607,5503,487,11,13,967], 16381),([5323,4903,1951,613,3,5,7,31,43,61,127,241,307], [8191,5503,487,11,13,967], 5323)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need967c8 C hs
-    · exact need967c9 C hs
-    · exact need967c10 C hs
-    · exact need967c11 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c8 C) (coveredCons (need967c9 C) (coveredCons (need967c10 C) (coveredCons (need967c11 C) coveredNil)))) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c13 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,4903,1951,613,3,5,7,31,43,61,127,241,307] [5323,487,11,13,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c14 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15607,8191,4903,1951,613,3,5,7,31,43,61,127,241,307] [5503,5323,487,11,13,967] 15607 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 15607 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c15 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,4903,1951,613,3,5,7,31,43,61,127,241,307] [15607,5503,5323,487,11,13,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c16 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,1951,613,3,5,7,31,43,61,127,241,307] [8191,5503,5323,487,11,13,967] 4903 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 4903 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c17 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,1951,613,3,5,7,31,43,61,127,241,307] [487,11,13,967] 4903 → False := by
-  refine chunk_sound C [([5323,4903,1951,613,3,5,7,31,43,61,127,241,307], [487,11,13,967], 5323),([8191,5503,4903,1951,613,3,5,7,31,43,61,127,241,307], [5323,487,11,13,967], 8191),([15607,8191,4903,1951,613,3,5,7,31,43,61,127,241,307], [5503,5323,487,11,13,967], 15607),([8191,4903,1951,613,3,5,7,31,43,61,127,241,307], [15607,5503,5323,487,11,13,967], 16381),([4903,1951,613,3,5,7,31,43,61,127,241,307], [8191,5503,5323,487,11,13,967], 4903)] ?branches 55 _ _ 4903 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need967c12 C hs
-    · exact need967c13 C hs
-    · exact need967c14 C hs
-    · exact need967c15 C hs
-    · exact need967c16 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c12 C) (coveredCons (need967c13 C) (coveredCons (need967c14 C) (coveredCons (need967c15 C) (coveredCons (need967c16 C) coveredNil))))) 55 _ _ 4903 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c18 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,1951,613,3,5,7,31,43,61,127,241,307] [4903,487,11,13,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c19 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15607,8191,5323,1951,613,3,5,7,31,43,61,127,241,307] [5503,4903,487,11,13,967] 15607 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 15607 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c20 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1951,613,3,5,7,31,43,61,127,241,307] [15607,5503,4903,487,11,13,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c21 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1951,613,3,5,7,31,43,61,127,241,307] [8191,5503,4903,487,11,13,967] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c22 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,1951,613,3,5,7,31,43,61,127,241,307] [5323,4903,487,11,13,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c23 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1951,613,3,5,7,31,43,61,127,241,307] [5503,5323,4903,487,11,13,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c24 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,613,3,5,7,31,43,61,127,241,307] [5323,4903,487,11,13,967] 3901 → False := by
-  refine chunk_sound C [([8191,5503,1951,613,3,5,7,31,43,61,127,241,307], [5323,4903,487,11,13,967], 8191),([8191,1951,613,3,5,7,31,43,61,127,241,307], [5503,5323,4903,487,11,13,967], 8191)] ?branches 55 _ _ 3901 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need967c22 C hs
-    · exact need967c23 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c22 C) (coveredCons (need967c23 C) coveredNil)) 55 _ _ 3901 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c25 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,613,3,5,7,31,43,61,127,241,307] [4903,487,11,13,967] 3901 → False := by
-  refine chunk_sound C [([8191,5503,5323,1951,613,3,5,7,31,43,61,127,241,307], [4903,487,11,13,967], 8191),([15607,8191,5323,1951,613,3,5,7,31,43,61,127,241,307], [5503,4903,487,11,13,967], 15607),([8191,5323,1951,613,3,5,7,31,43,61,127,241,307], [15607,5503,4903,487,11,13,967], 16381),([5323,1951,613,3,5,7,31,43,61,127,241,307], [8191,5503,4903,487,11,13,967], 5323),([1951,613,3,5,7,31,43,61,127,241,307], [5323,4903,487,11,13,967], 3901)] ?branches 55 _ _ 3901 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need967c18 C hs
-    · exact need967c19 C hs
-    · exact need967c20 C hs
-    · exact need967c21 C hs
-    · exact need967c24 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c18 C) (coveredCons (need967c19 C) (coveredCons (need967c20 C) (coveredCons (need967c21 C) (coveredCons (need967c24 C) coveredNil))))) 55 _ _ 3901 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c26 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,4903,2683,613,3,5,7,31,43,61,127,241,307] [5503,1951,487,11,13,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c27 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,4903,2683,613,3,5,7,31,43,61,127,241,307] [1951,487,11,13,967] 5323 → False := by
-  refine chunk_sound C [([8191,5323,4903,2683,613,3,5,7,31,43,61,127,241,307], [5503,1951,487,11,13,967], 16381)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need967c26 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c26 C) coveredNil) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c28 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,2683,613,3,5,7,31,43,61,127,241,307] [5503,5323,1951,487,11,13,967] 4903 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 4903 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c29 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,2683,613,3,5,7,31,43,61,127,241,307] [1951,487,11,13,967] 4903 → False := by
-  refine chunk_sound C [([5323,4903,2683,613,3,5,7,31,43,61,127,241,307], [1951,487,11,13,967], 5323),([4903,2683,613,3,5,7,31,43,61,127,241,307], [5503,5323,1951,487,11,13,967], 4903)] ?branches 55 _ _ 4903 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need967c27 C hs
-    · exact need967c28 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c27 C) (coveredCons (need967c28 C) coveredNil)) 55 _ _ 4903 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c30 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,2683,613,3,5,7,31,43,61,127,241,307] [5503,4903,1951,487,11,13,967] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c31 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,613,3,5,7,31,43,61,127,241,307] [5323,4903,1951,487,11,13,967] 5365 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5365 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5365 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c32 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,613,3,5,7,31,43,61,127,241,307] [4903,1951,487,11,13,967] 2683 → False := by
-  refine chunk_sound C [([5323,2683,613,3,5,7,31,43,61,127,241,307], [5503,4903,1951,487,11,13,967], 5323),([2683,613,3,5,7,31,43,61,127,241,307], [5323,4903,1951,487,11,13,967], 5365)] ?branches 55 _ _ 2683 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need967c30 C hs
-    · exact need967c31 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c30 C) (coveredCons (need967c31 C) coveredNil)) 55 _ _ 2683 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c33 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,4903,613,3,5,7,31,43,61,127,241,307] [15493,2683,1951,487,11,13,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c34 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5503,5323,4903,613,3,5,7,31,43,61,127,241,307] [2683,1951,487,11,13,967] 5503 → False := by
-  refine chunk_sound C [([8191,5503,5323,4903,613,3,5,7,31,43,61,127,241,307], [15493,2683,1951,487,11,13,967], 16381)] ?branches 55 _ _ 5503 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need967c33 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c33 C) coveredNil) 55 _ _ 5503 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c35 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,4903,613,3,5,7,31,43,61,127,241,307] [15493,5503,2683,1951,487,11,13,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c36 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,4903,613,3,5,7,31,43,61,127,241,307] [5503,2683,1951,487,11,13,967] 5323 → False := by
-  refine chunk_sound C [([8191,5323,4903,613,3,5,7,31,43,61,127,241,307], [15493,5503,2683,1951,487,11,13,967], 16381)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need967c35 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c35 C) coveredNil) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c37 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,4903,613,3,5,7,31,43,61,127,241,307] [5323,2683,1951,487,11,13,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c38 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,4903,613,3,5,7,31,43,61,127,241,307] [15493,5503,5323,2683,1951,487,11,13,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c39 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,613,3,5,7,31,43,61,127,241,307] [5503,5323,2683,1951,487,11,13,967] 4903 → False := by
-  refine chunk_sound C [([8191,4903,613,3,5,7,31,43,61,127,241,307], [15493,5503,5323,2683,1951,487,11,13,967], 16381)] ?branches 55 _ _ 4903 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need967c38 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c38 C) coveredNil) 55 _ _ 4903 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c40 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,613,3,5,7,31,43,61,127,241,307] [2683,1951,487,11,13,967] 4903 → False := by
-  refine chunk_sound C [([5503,5323,4903,613,3,5,7,31,43,61,127,241,307], [2683,1951,487,11,13,967], 5503),([5323,4903,613,3,5,7,31,43,61,127,241,307], [5503,2683,1951,487,11,13,967], 5323),([8191,5503,4903,613,3,5,7,31,43,61,127,241,307], [5323,2683,1951,487,11,13,967], 8191),([4903,613,3,5,7,31,43,61,127,241,307], [5503,5323,2683,1951,487,11,13,967], 4903)] ?branches 55 _ _ 4903 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need967c34 C hs
-    · exact need967c36 C hs
-    · exact need967c37 C hs
-    · exact need967c39 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c34 C) (coveredCons (need967c36 C) (coveredCons (need967c37 C) (coveredCons (need967c39 C) coveredNil)))) 55 _ _ 4903 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c41 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,613,3,5,7,31,43,61,127,241,307] [4903,2683,1951,487,11,13,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c42 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,613,3,5,7,31,43,61,127,241,307] [15493,5503,4903,2683,1951,487,11,13,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c43 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,613,3,5,7,31,43,61,127,241,307] [5503,4903,2683,1951,487,11,13,967] 5323 → False := by
-  refine chunk_sound C [([8191,5323,613,3,5,7,31,43,61,127,241,307], [15493,5503,4903,2683,1951,487,11,13,967], 16381)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need967c42 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c42 C) coveredNil) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c44 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,613,3,5,7,31,43,61,127,241,307] [5323,4903,2683,1951,487,11,13,967] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c45 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,613,3,5,7,31,43,61,127,241,307] [15493,5503,5323,4903,2683,1951,487,11,13,967] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c46 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [613,3,5,7,31,43,61,127,241,307] [5503,5323,4903,2683,1951,487,11,13,967] 4897 → False := by
-  refine chunk_sound C [([8191,613,3,5,7,31,43,61,127,241,307], [15493,5503,5323,4903,2683,1951,487,11,13,967], 16381)] ?branches 55 _ _ 4897 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need967c45 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c45 C) coveredNil) 55 _ _ 4897 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c47 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [613,3,5,7,31,43,61,127,241,307] [4903,2683,1951,487,11,13,967] 4897 → False := by
-  refine chunk_sound C [([8191,5503,5323,613,3,5,7,31,43,61,127,241,307], [4903,2683,1951,487,11,13,967], 8191),([5323,613,3,5,7,31,43,61,127,241,307], [5503,4903,2683,1951,487,11,13,967], 5323),([8191,5503,613,3,5,7,31,43,61,127,241,307], [5323,4903,2683,1951,487,11,13,967], 8191),([613,3,5,7,31,43,61,127,241,307], [5503,5323,4903,2683,1951,487,11,13,967], 4897)] ?branches 55 _ _ 4897 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need967c41 C hs
-    · exact need967c43 C hs
-    · exact need967c44 C hs
-    · exact need967c46 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c41 C) (coveredCons (need967c43 C) (coveredCons (need967c44 C) (coveredCons (need967c46 C) coveredNil)))) 55 _ _ 4897 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c48 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1951,3,5,7,31,43,61,127,241,307] [613,487,11,13,967] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c49 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,3,5,7,31,43,61,127,241,307] [1951,613,487,11,13,967] 2683 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2683 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c50 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307] [2683,1951,613,487,11,13,967] 4097 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 4097 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 4097 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c51 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307] [613,487,11,13,967] 1025 → False := by
-  refine chunk_sound C [([5323,1951,3,5,7,31,43,61,127,241,307], [613,487,11,13,967], 5323),([2683,3,5,7,31,43,61,127,241,307], [1951,613,487,11,13,967], 2683),([3,5,7,31,43,61,127,241,307], [2683,1951,613,487,11,13,967], 4097)] ?branches 55 _ _ 1025 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need967c48 C hs
-    · exact need967c49 C hs
-    · exact need967c50 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c48 C) (coveredCons (need967c49 C) (coveredCons (need967c50 C) coveredNil))) 55 _ _ 1025 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967c52 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307] [11,13,967] 257 → False := by
-  refine chunk_sound C [([5323,487,3,5,7,31,43,61,127,241,307], [613,11,13,967], 5323),([487,3,5,7,31,43,61,127,241,307], [5323,613,11,13,967], 3889),([4903,1951,613,3,5,7,31,43,61,127,241,307], [487,11,13,967], 4903),([1951,613,3,5,7,31,43,61,127,241,307], [4903,487,11,13,967], 3901),([4903,2683,613,3,5,7,31,43,61,127,241,307], [1951,487,11,13,967], 4903),([2683,613,3,5,7,31,43,61,127,241,307], [4903,1951,487,11,13,967], 2683),([4903,613,3,5,7,31,43,61,127,241,307], [2683,1951,487,11,13,967], 4903),([613,3,5,7,31,43,61,127,241,307], [4903,2683,1951,487,11,13,967], 4897),([3,5,7,31,43,61,127,241,307], [613,487,11,13,967], 1025)] ?branches 55 _ _ 257 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact need967c3 C hs
-    · exact need967c6 C hs
-    · exact need967c17 C hs
-    · exact need967c25 C hs
-    · exact need967c29 C hs
-    · exact need967c32 C hs
-    · exact need967c40 C hs
-    · exact need967c47 C hs
-    · exact need967c51 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c3 C) (coveredCons (need967c6 C) (coveredCons (need967c17 C) (coveredCons (need967c25 C) (coveredCons (need967c29 C) (coveredCons (need967c32 C) (coveredCons (need967c40 C) (coveredCons (need967c47 C) (coveredCons (need967c51 C) coveredNil))))))))) 55 _ _ 257 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307] [11,13,967] 3 → False := by
-  refine chunk_sound C [([3,5,7,31,43,61,127,241,307], [11,13,967], 257)] ?branches 55 _ _ 3 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact need967c52 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (need967c52 C) coveredNil) 55 _ _ 3 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,1951,1933,967,3,5,7,31,43,61,127,241,307] [11,13,487,613] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c1 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15607,8191,5323,1951,1933,967,3,5,7,31,43,61,127,241,307] [5503,11,13,487,613] 15607 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 15607 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c2 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1951,1933,967,3,5,7,31,43,61,127,241,307] [15607,5503,11,13,487,613] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c3 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1951,1933,967,3,5,7,31,43,61,127,241,307] [8191,5503,11,13,487,613] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c4 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,1951,1933,967,3,5,7,31,43,61,127,241,307] [5323,11,13,487,613] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c5 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1951,1933,967,3,5,7,31,43,61,127,241,307] [5503,5323,11,13,487,613] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c6 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,967,3,5,7,31,43,61,127,241,307] [5323,11,13,487,613] 3901 → False := by
-  refine chunk_sound C [([8191,5503,1951,1933,967,3,5,7,31,43,61,127,241,307], [5323,11,13,487,613], 8191),([8191,1951,1933,967,3,5,7,31,43,61,127,241,307], [5503,5323,11,13,487,613], 8191)] ?branches 55 _ _ 3901 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with307c4 C hs
-    · exact with307c5 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with307c4 C) (coveredCons (with307c5 C) coveredNil)) 55 _ _ 3901 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,967,3,5,7,31,43,61,127,241,307] [11,13,487,613] 3901 → False := by
-  refine chunk_sound C [([8191,5503,5323,1951,1933,967,3,5,7,31,43,61,127,241,307], [11,13,487,613], 8191),([15607,8191,5323,1951,1933,967,3,5,7,31,43,61,127,241,307], [5503,11,13,487,613], 15607),([8191,5323,1951,1933,967,3,5,7,31,43,61,127,241,307], [15607,5503,11,13,487,613], 16381),([5323,1951,1933,967,3,5,7,31,43,61,127,241,307], [8191,5503,11,13,487,613], 5323),([1951,1933,967,3,5,7,31,43,61,127,241,307], [5323,11,13,487,613], 3901)] ?branches 55 _ _ 3901 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with307c0 C hs
-    · exact with307c1 C hs
-    · exact with307c2 C hs
-    · exact with307c3 C hs
-    · exact with307c6 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with307c0 C) (coveredCons (with307c1 C) (coveredCons (with307c2 C) (coveredCons (with307c3 C) (coveredCons (with307c6 C) coveredNil))))) 55 _ _ 3901 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c8 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,2683,1933,967,3,5,7,31,43,61,127,241,307] [5503,1951,11,13,487,613] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c9 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,967,3,5,7,31,43,61,127,241,307] [5323,1951,11,13,487,613] 5365 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5365 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5365 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c10 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,967,3,5,7,31,43,61,127,241,307] [1951,11,13,487,613] 2683 → False := by
-  refine chunk_sound C [([5323,2683,1933,967,3,5,7,31,43,61,127,241,307], [5503,1951,11,13,487,613], 5323),([2683,1933,967,3,5,7,31,43,61,127,241,307], [5323,1951,11,13,487,613], 5365)] ?branches 55 _ _ 2683 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with307c8 C hs
-    · exact with307c9 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with307c8 C) (coveredCons (with307c9 C) coveredNil)) 55 _ _ 2683 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c11 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,1933,967,3,5,7,31,43,61,127,241,307] [2683,1951,11,13,487,613] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c12 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1933,967,3,5,7,31,43,61,127,241,307] [15493,5503,2683,1951,11,13,487,613] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c13 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,967,3,5,7,31,43,61,127,241,307] [5503,2683,1951,11,13,487,613] 5323 → False := by
-  refine chunk_sound C [([8191,5323,1933,967,3,5,7,31,43,61,127,241,307], [15493,5503,2683,1951,11,13,487,613], 16381)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact with307c12 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with307c12 C) coveredNil) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c14 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,1933,967,3,5,7,31,43,61,127,241,307] [5323,2683,1951,11,13,487,613] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c15 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1933,967,3,5,7,31,43,61,127,241,307] [15493,5503,5323,2683,1951,11,13,487,613] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c16 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,3,5,7,31,43,61,127,241,307] [5503,5323,2683,1951,11,13,487,613] 7729 → False := by
-  refine chunk_sound C [([8191,1933,967,3,5,7,31,43,61,127,241,307], [15493,5503,5323,2683,1951,11,13,487,613], 16381)] ?branches 55 _ _ 7729 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact with307c15 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with307c15 C) coveredNil) 55 _ _ 7729 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c17 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,3,5,7,31,43,61,127,241,307] [2683,1951,11,13,487,613] 3865 → False := by
-  refine chunk_sound C [([8191,5503,5323,1933,967,3,5,7,31,43,61,127,241,307], [2683,1951,11,13,487,613], 8191),([5323,1933,967,3,5,7,31,43,61,127,241,307], [5503,2683,1951,11,13,487,613], 5323),([8191,5503,1933,967,3,5,7,31,43,61,127,241,307], [5323,2683,1951,11,13,487,613], 8191),([1933,967,3,5,7,31,43,61,127,241,307], [5503,5323,2683,1951,11,13,487,613], 7729)] ?branches 55 _ _ 3865 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with307c11 C hs
-    · exact with307c13 C hs
-    · exact with307c14 C hs
-    · exact with307c16 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with307c11 C) (coveredCons (with307c13 C) (coveredCons (with307c14 C) (coveredCons (with307c16 C) coveredNil)))) 55 _ _ 3865 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c18 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5503,5323,1951,967,3,5,7,31,43,61,127,241,307] [1933,11,13,487,613] 5503 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5503 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5503 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c19 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1951,967,3,5,7,31,43,61,127,241,307] [5503,1933,11,13,487,613] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c20 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1951,967,3,5,7,31,43,61,127,241,307] [5503,5323,1933,11,13,487,613] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c21 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,967,3,5,7,31,43,61,127,241,307] [5323,1933,11,13,487,613] 3901 → False := by
-  refine chunk_sound C [([8191,1951,967,3,5,7,31,43,61,127,241,307], [5503,5323,1933,11,13,487,613], 8191)] ?branches 55 _ _ 3901 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact with307c20 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with307c20 C) coveredNil) 55 _ _ 3901 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c22 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,2683,967,3,5,7,31,43,61,127,241,307] [1951,1933,11,13,487,613] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c23 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,967,3,5,7,31,43,61,127,241,307] [5323,1951,1933,11,13,487,613] 5365 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5365 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5365 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c24 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,967,3,5,7,31,43,61,127,241,307] [2683,1951,1933,11,13,487,613] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c25 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,967,3,5,7,31,43,61,127,241,307] [15493,5503,2683,1951,1933,11,13,487,613] 16381 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 16381 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c26 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,967,3,5,7,31,43,61,127,241,307] [5503,2683,1951,1933,11,13,487,613] 5323 → False := by
-  refine chunk_sound C [([8191,5323,967,3,5,7,31,43,61,127,241,307], [15493,5503,2683,1951,1933,11,13,487,613], 16381)] ?branches 55 _ _ 5323 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact with307c25 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with307c25 C) coveredNil) 55 _ _ 5323 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c27 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,967,3,5,7,31,43,61,127,241,307] [5323,2683,1951,1933,11,13,487,613] 8191 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 8191 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c28 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,3,5,7,31,43,61,127,241,307] [2683,1951,1933,11,13,487,613] 3865 → False := by
-  refine chunk_sound C [([8191,5503,5323,967,3,5,7,31,43,61,127,241,307], [2683,1951,1933,11,13,487,613], 8191),([5323,967,3,5,7,31,43,61,127,241,307], [5503,2683,1951,1933,11,13,487,613], 5323),([8191,5503,967,3,5,7,31,43,61,127,241,307], [5323,2683,1951,1933,11,13,487,613], 8191)] ?branches 55 _ _ 3865 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with307c24 C hs
-    · exact with307c26 C hs
-    · exact with307c27 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with307c24 C) (coveredCons (with307c26 C) (coveredCons (with307c27 C) coveredNil))) 55 _ _ 3865 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c29 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,3,5,7,31,43,61,127,241,307] [1933,11,13,487,613] 1933 → False := by
-  refine chunk_sound C [([5503,5323,1951,967,3,5,7,31,43,61,127,241,307], [1933,11,13,487,613], 5503),([8191,5323,1951,967,3,5,7,31,43,61,127,241,307], [5503,1933,11,13,487,613], 8191),([1951,967,3,5,7,31,43,61,127,241,307], [5323,1933,11,13,487,613], 3901),([5323,2683,967,3,5,7,31,43,61,127,241,307], [1951,1933,11,13,487,613], 5323),([2683,967,3,5,7,31,43,61,127,241,307], [5323,1951,1933,11,13,487,613], 5365),([967,3,5,7,31,43,61,127,241,307], [2683,1951,1933,11,13,487,613], 3865)] ?branches 55 _ _ 1933 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with307c18 C hs
-    · exact with307c19 C hs
-    · exact with307c21 C hs
-    · exact with307c22 C hs
-    · exact with307c23 C hs
-    · exact with307c28 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with307c18 C) (coveredCons (with307c19 C) (coveredCons (with307c21 C) (coveredCons (with307c22 C) (coveredCons (with307c23 C) (coveredCons (with307c28 C) coveredNil)))))) 55 _ _ 1933 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c30 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1951,3,5,7,31,43,61,127,241,307] [967,11,13,487,613] 5323 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 5323 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c31 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,3,5,7,31,43,61,127,241,307] [1951,967,11,13,487,613] 2683 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 2683 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c32 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307] [2683,1951,967,11,13,487,613] 4097 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 4097 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 4097 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c33 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307] [967,11,13,487,613] 1025 → False := by
-  refine chunk_sound C [([5323,1951,3,5,7,31,43,61,127,241,307], [967,11,13,487,613], 5323),([2683,3,5,7,31,43,61,127,241,307], [1951,967,11,13,487,613], 2683),([3,5,7,31,43,61,127,241,307], [2683,1951,967,11,13,487,613], 4097)] ?branches 55 _ _ 1025 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with307c30 C hs
-    · exact with307c31 C hs
-    · exact with307c32 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with307c30 C) (coveredCons (with307c31 C) (coveredCons (with307c32 C) coveredNil))) 55 _ _ 1025 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307c34 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307] [11,13,487,613] 5 → False := by
-  refine chunk_sound C [([1951,1933,967,3,5,7,31,43,61,127,241,307], [11,13,487,613], 3901),([2683,1933,967,3,5,7,31,43,61,127,241,307], [1951,11,13,487,613], 2683),([1933,967,3,5,7,31,43,61,127,241,307], [2683,1951,11,13,487,613], 3865),([967,3,5,7,31,43,61,127,241,307], [1933,11,13,487,613], 1933),([3,5,7,31,43,61,127,241,307], [967,11,13,487,613], 1025)] ?branches 55 _ _ 5 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · exact with307c7 C hs
-    · exact with307c10 C hs
-    · exact with307c17 C hs
-    · exact with307c29 C hs
-    · exact with307c33 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with307c7 C) (coveredCons (with307c10 C) (coveredCons (with307c17 C) (coveredCons (with307c29 C) (coveredCons (with307c33 C) coveredNil))))) 55 _ _ 5 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307] [11,13,487,613] 3 → False := by
-  refine chunk_sound C [([3,5,7,31,43,61,127,241,307], [11,13,487,613], 5)] ?branches 55 _ _ 3 (by decide) ?calculation
-  case branches =>
-    intro A B t h hs
-    simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
-    rcases h with ⟨rfl,rfl,rfl⟩
-    exact with307c34 C hs
-  case calculation => decide +kernel
+  refine chunk_sound C _ (coveredCons (with307c34 C) coveredNil) 55 _ _ 3 (by decide) ?_
+  decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem over223 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,223,487,967] [11,13] 3 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem over307 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307,487,613,967] [11,13] 3 → False := by
-  apply chunk_sound C [] (fun _ _ _ h => absurd h List.not_mem_nil) 55 _ _ 3 (by decide)
+  refine chunk_sound C _ coveredNil 55 _ _ 3 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 12000 in
