@@ -867,3560 +867,1808 @@ private theorem coveredCons {P : Finset ℕ} {X Y : List ℕ} {N : ℕ}
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
-private theorem need43c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,127,61,31,3,5,7] [11,13,43] 223 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 223 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need43c1 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,241,127,61,31,3,5,7] [223,11,13,43] 307 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 307 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need43c2 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,127,61,31,3,5,7] [241,223,11,13,43] 307 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 307 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need43c3 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [127,61,31,3,5,7] [223,11,13,43] 127 → False := by
-  refine chunk_sound C _ (coveredCons (need43c1 C) (coveredCons (need43c2 C) coveredNil)) 55 _ _ 127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need43c4 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [241,61,31,3,5,7] [223,127,11,13,43] 241 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 241 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need43c5 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [61,31,3,5,7] [127,11,13,43] 121 → False := by
-  refine chunk_sound C _ (coveredCons (need43c4 C) coveredNil) 55 _ _ 121 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need43c6 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [127,31,3,5,7] [61,11,13,43] 127 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need43c7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [31,3,5,7] [127,61,11,13,43] 121 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 121 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need43c8 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7] [11,13,43] 17 → False := by
-  refine chunk_sound C _ (coveredCons (need43c0 C) (coveredCons (need43c3 C) (coveredCons (need43c5 C) (coveredCons (need43c6 C) (coveredCons (need43c7 C) coveredNil))))) 55 _ _ 17 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
 private theorem need43 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7] [11,13,43] 3 → False := by
-  refine chunk_sound C _ (coveredCons (need43c8 C) coveredNil) 55 _ _ 3 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need31c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,43] [11,13,31] 65 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 65 (by decide) ?_
+  have cut8 : St P [3,5,7] [11,13,43] 17 → False := by
+    have cut0 : St P [223,127,61,31,3,5,7] [11,13,43] 223 → False := by
+      refine chunk_sound C _ coveredNil 55 _ _ 223 (by decide) ?_
+      decide +kernel
+    have cut3 : St P [127,61,31,3,5,7] [223,11,13,43] 127 → False := by
+      have cut1 : St P [307,241,127,61,31,3,5,7] [223,11,13,43] 307 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 307 (by decide) ?_
+        decide +kernel
+      have cut2 : St P [307,127,61,31,3,5,7] [241,223,11,13,43] 307 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 307 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut1 (coveredCons cut2 coveredNil)) 55 _ _ 127 (by decide) ?_
+      decide +kernel
+    have cut5 : St P [61,31,3,5,7] [127,11,13,43] 121 → False := by
+      have cut4 : St P [241,61,31,3,5,7] [223,127,11,13,43] 241 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 241 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut4 coveredNil) 55 _ _ 121 (by decide) ?_
+      decide +kernel
+    have cut6 : St P [127,31,3,5,7] [61,11,13,43] 127 → False := by
+      refine chunk_sound C _ coveredNil 55 _ _ 127 (by decide) ?_
+      decide +kernel
+    have cut7 : St P [31,3,5,7] [127,61,11,13,43] 121 → False := by
+      refine chunk_sound C _ coveredNil 55 _ _ 121 (by decide) ?_
+      decide +kernel
+    refine chunk_sound C _ (coveredCons cut0 (coveredCons cut3 (coveredCons cut5 (coveredCons cut6 (coveredCons cut7 coveredNil))))) 55 _ _ 17 (by decide) ?_
+    decide +kernel
+  refine chunk_sound C _ (coveredCons cut8 coveredNil) 55 _ _ 3 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need31 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,43] [11,13,31] 3 → False := by
-  refine chunk_sound C _ (coveredCons (need31c0 C) coveredNil) 55 _ _ 3 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need61c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [241,223,127,31,3,5,7,43] [11,13,61] 961 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 961 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need61c1 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,127,31,3,5,7,43] [241,11,13,61] 445 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 445 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need61c2 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,241,127,31,3,5,7,43] [223,11,13,61] 613 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 613 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need61c3 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [601,241,127,31,3,5,7,43] [433,307,223,11,13,61] 601 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 601 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need61c4 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,241,127,31,3,5,7,43] [601,433,307,223,11,13,61] 967 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need61c5 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [241,127,31,3,5,7,43] [601,433,307,223,11,13,61] 481 → False := by
-  refine chunk_sound C _ (coveredCons (need61c4 C) coveredNil) 55 _ _ 481 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need61c6 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,127,31,3,5,7,43] [241,223,11,13,61] 613 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 613 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need61c7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [127,31,3,5,7,43] [241,223,11,13,61] 253 → False := by
-  refine chunk_sound C _ (coveredCons (need61c6 C) coveredNil) 55 _ _ 253 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need61c8 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [127,31,3,5,7,43] [11,13,61] 127 → False := by
-  refine chunk_sound C _ (coveredCons (need61c0 C) (coveredCons (need61c1 C) (coveredCons (need61c2 C) (coveredCons (need61c3 C) (coveredCons (need61c5 C) (coveredCons (need61c7 C) coveredNil)))))) 55 _ _ 127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need61c9 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,241,31,3,5,7,43] [223,127,11,13,61] 307 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 307 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need61c10 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [31,3,5,7,43] [241,223,127,11,13,61] 241 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 241 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need61c11 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [31,3,5,7,43] [127,11,13,61] 121 → False := by
-  refine chunk_sound C _ (coveredCons (need61c9 C) (coveredCons (need61c10 C) coveredNil)) 55 _ _ 121 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need61c12 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,43] [31,11,13,61] 65 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 65 (by decide) ?_
+  have cut0 : St P [3,5,7,43] [11,13,31] 65 → False := by
+    refine chunk_sound C _ coveredNil 55 _ _ 65 (by decide) ?_
+    decide +kernel
+  refine chunk_sound C _ (coveredCons cut0 coveredNil) 55 _ _ 3 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need61 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,43] [11,13,61] 3 → False := by
-  refine chunk_sound C _ (coveredCons (need61c8 C) (coveredCons (need61c11 C) (coveredCons (need61c12 C) coveredNil))) 55 _ _ 3 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,241,223,61,31,3,5,7,43] [11,13,127] 967 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c1 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1783,967,241,223,61,31,3,5,7,43] [487,11,13,127] 1783 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1783 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c2 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,241,223,61,31,3,5,7,43] [1783,487,11,13,127] 1933 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c3 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [241,223,61,31,3,5,7,43] [487,11,13,127] 961 → False := by
-  refine chunk_sound C _ (coveredCons (need127c1 C) (coveredCons (need127c2 C) coveredNil)) 55 _ _ 961 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c4 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,61,31,3,5,7,43] [487,241,11,13,127] 889 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 889 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c5 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,61,31,3,5,7,43] [241,11,13,127] 445 → False := by
-  refine chunk_sound C _ (coveredCons (need127c4 C) coveredNil) 55 _ _ 445 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c6 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,613,487,307,241,61,31,3,5,7,43] [223,11,13,127] 967 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,613,307,241,61,31,3,5,7,43] [487,223,11,13,127] 1933 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c8 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,307,241,61,31,3,5,7,43] [613,487,223,11,13,127] 1933 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c9 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,241,61,31,3,5,7,43] [487,223,11,13,127] 613 → False := by
-  refine chunk_sound C _ (coveredCons (need127c7 C) (coveredCons (need127c8 C) coveredNil)) 55 _ _ 613 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c10 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,241,61,31,3,5,7,43] [223,11,13,127] 307 → False := by
-  refine chunk_sound C _ (coveredCons (need127c6 C) (coveredCons (need127c9 C) coveredNil)) 55 _ _ 307 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c11 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [601,487,241,61,31,3,5,7,43] [307,223,11,13,127] 601 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 601 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c12 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,241,61,31,3,5,7,43] [1231,601,307,223,11,13,127] 967 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c13 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,241,61,31,3,5,7,43] [601,307,223,11,13,127] 487 → False := by
-  refine chunk_sound C _ (coveredCons (need127c12 C) coveredNil) 55 _ _ 487 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c14 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,601,241,61,31,3,5,7,43] [487,307,223,11,13,127] 967 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c15 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,241,61,31,3,5,7,43] [1693,1231,853,601,487,307,223,11,13,127] 1933 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c16 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,241,61,31,3,5,7,43] [853,601,487,307,223,11,13,127] 967 → False := by
-  refine chunk_sound C _ (coveredCons (need127c15 C) coveredNil) 55 _ _ 967 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c17 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [241,61,31,3,5,7,43] [601,487,307,223,11,13,127] 481 → False := by
-  refine chunk_sound C _ (coveredCons (need127c16 C) coveredNil) 55 _ _ 481 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c18 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [241,61,31,3,5,7,43] [307,223,11,13,127] 241 → False := by
-  refine chunk_sound C _ (coveredCons (need127c11 C) (coveredCons (need127c13 C) (coveredCons (need127c14 C) (coveredCons (need127c17 C) coveredNil)))) 55 _ _ 241 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c19 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,307,61,31,3,5,7,43] [241,223,11,13,127] 487 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 487 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c20 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,61,31,3,5,7,43] [241,223,11,13,127] 307 → False := by
-  refine chunk_sound C _ (coveredCons (need127c19 C) coveredNil) 55 _ _ 307 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c21 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,61,31,3,5,7,43] [307,241,223,11,13,127] 487 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 487 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c22 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [61,31,3,5,7,43] [601,487,307,241,223,11,13,127] 481 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 481 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c23 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [61,31,3,5,7,43] [223,11,13,127] 241 → False := by
-  refine chunk_sound C _ (coveredCons (need127c10 C) (coveredCons (need127c18 C) (coveredCons (need127c20 C) (coveredCons (need127c21 C) (coveredCons (need127c22 C) coveredNil))))) 55 _ _ 241 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c24 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [61,31,3,5,7,43] [11,13,127] 61 → False := by
-  refine chunk_sound C _ (coveredCons (need127c0 C) (coveredCons (need127c3 C) (coveredCons (need127c5 C) (coveredCons (need127c23 C) coveredNil)))) 55 _ _ 61 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c25 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,241,31,3,5,7,43] [223,61,11,13,127] 307 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 307 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c26 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [31,3,5,7,43] [241,223,61,11,13,127] 241 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 241 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c27 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [31,3,5,7,43] [61,11,13,127] 121 → False := by
-  refine chunk_sound C _ (coveredCons (need127c25 C) (coveredCons (need127c26 C) coveredNil)) 55 _ _ 121 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need127c28 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,43] [11,13,127] 17 → False := by
-  refine chunk_sound C _ (coveredCons (need127c24 C) (coveredCons (need127c27 C) coveredNil)) 55 _ _ 17 (by decide) ?_
+  have cut8 : St P [127,31,3,5,7,43] [11,13,61] 127 → False := by
+    have cut0 : St P [241,223,127,31,3,5,7,43] [11,13,61] 961 → False := by
+      refine chunk_sound C _ coveredNil 55 _ _ 961 (by decide) ?_
+      decide +kernel
+    have cut1 : St P [223,127,31,3,5,7,43] [241,11,13,61] 445 → False := by
+      refine chunk_sound C _ coveredNil 55 _ _ 445 (by decide) ?_
+      decide +kernel
+    have cut2 : St P [307,241,127,31,3,5,7,43] [223,11,13,61] 613 → False := by
+      refine chunk_sound C _ coveredNil 55 _ _ 613 (by decide) ?_
+      decide +kernel
+    have cut3 : St P [601,241,127,31,3,5,7,43] [433,307,223,11,13,61] 601 → False := by
+      refine chunk_sound C _ coveredNil 55 _ _ 601 (by decide) ?_
+      decide +kernel
+    have cut5 : St P [241,127,31,3,5,7,43] [601,433,307,223,11,13,61] 481 → False := by
+      have cut4 : St P [967,241,127,31,3,5,7,43] [601,433,307,223,11,13,61] 967 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut4 coveredNil) 55 _ _ 481 (by decide) ?_
+      decide +kernel
+    have cut7 : St P [127,31,3,5,7,43] [241,223,11,13,61] 253 → False := by
+      have cut6 : St P [307,127,31,3,5,7,43] [241,223,11,13,61] 613 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 613 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut6 coveredNil) 55 _ _ 253 (by decide) ?_
+      decide +kernel
+    refine chunk_sound C _ (coveredCons cut0 (coveredCons cut1 (coveredCons cut2 (coveredCons cut3 (coveredCons cut5 (coveredCons cut7 coveredNil)))))) 55 _ _ 127 (by decide) ?_
+    decide +kernel
+  have cut11 : St P [31,3,5,7,43] [127,11,13,61] 121 → False := by
+    have cut9 : St P [307,241,31,3,5,7,43] [223,127,11,13,61] 307 → False := by
+      refine chunk_sound C _ coveredNil 55 _ _ 307 (by decide) ?_
+      decide +kernel
+    have cut10 : St P [31,3,5,7,43] [241,223,127,11,13,61] 241 → False := by
+      refine chunk_sound C _ coveredNil 55 _ _ 241 (by decide) ?_
+      decide +kernel
+    refine chunk_sound C _ (coveredCons cut9 (coveredCons cut10 coveredNil)) 55 _ _ 121 (by decide) ?_
+    decide +kernel
+  have cut12 : St P [3,5,7,43] [31,11,13,61] 65 → False := by
+    refine chunk_sound C _ coveredNil 55 _ _ 65 (by decide) ?_
+    decide +kernel
+  refine chunk_sound C _ (coveredCons cut8 (coveredCons cut11 (coveredCons cut12 coveredNil))) 55 _ _ 3 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need127 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,43] [11,13,127] 3 → False := by
-  refine chunk_sound C _ (coveredCons (need127c28 C) coveredNil) 55 _ _ 3 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1933,1783,967,487,223,127,61,31,3,5,7,43] [5503,11,13,241] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c1 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,1783,967,487,223,127,61,31,3,5,7,43] [11,13,241] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (need241c0 C) coveredNil) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c2 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1783,967,487,223,127,61,31,3,5,7,43] [5323,11,13,241] 3865 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c3 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1783,967,487,223,127,61,31,3,5,7,43] [1933,11,13,241] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c4 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1783,967,487,223,127,61,31,3,5,7,43] [1933,11,13,241] 3565 → False := by
-  refine chunk_sound C _ (coveredCons (need241c3 C) coveredNil) 55 _ _ 3565 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c5 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,1933,967,487,223,127,61,31,3,5,7,43] [1783,11,13,241] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c6 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,967,487,223,127,61,31,3,5,7,43] [5503,1783,11,13,241] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5503,1933,967,487,223,127,61,31,3,5,7,43] [5323,1783,11,13,241] 5503 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5503 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c8 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,487,223,127,61,31,3,5,7,43] [5503,5323,1783,11,13,241] 3865 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c9 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,967,487,223,127,61,31,3,5,7,43] [1933,1783,11,13,241] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c10 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,223,127,61,31,3,5,7,43] [5323,1933,1783,11,13,241] 3865 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c11 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,223,127,61,31,3,5,7,43] [1783,11,13,241] 1933 → False := by
-  refine chunk_sound C _ (coveredCons (need241c5 C) (coveredCons (need241c6 C) (coveredCons (need241c7 C) (coveredCons (need241c8 C) (coveredCons (need241c9 C) (coveredCons (need241c10 C) coveredNil)))))) 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c12 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1783,487,223,127,61,31,3,5,7,43] [967,11,13,241] 3565 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3565 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c13 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,223,127,61,31,3,5,7,43] [1783,967,11,13,241] 3889 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3889 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c14 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,1783,967,223,127,61,31,3,5,7,43] [487,11,13,241] 3901 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c15 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,1783,967,223,127,61,31,3,5,7,43] [1951,487,11,13,241] 2683 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c16 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1783,967,223,127,61,31,3,5,7,43] [2683,1951,487,11,13,241] 3865 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c17 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1783,967,223,127,61,31,3,5,7,43] [1933,487,11,13,241] 3901 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c18 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1783,967,223,127,61,31,3,5,7,43] [1951,1933,487,11,13,241] 2683 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c19 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1783,967,223,127,61,31,3,5,7,43] [1951,1933,487,11,13,241] 1783 → False := by
-  refine chunk_sound C _ (coveredCons (need241c18 C) coveredNil) 55 _ _ 1783 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c20 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,967,223,127,61,31,3,5,7,43] [1783,487,11,13,241] 3901 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c21 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,967,223,127,61,31,3,5,7,43] [1951,1783,487,11,13,241] 2683 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c22 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,223,127,61,31,3,5,7,43] [2683,1951,1783,487,11,13,241] 3865 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c23 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,967,223,127,61,31,3,5,7,43] [1933,1783,487,11,13,241] 3901 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c24 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,967,223,127,61,31,3,5,7,43] [1951,1933,1783,487,11,13,241] 2683 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c25 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,223,127,61,31,3,5,7,43] [1951,1933,1783,487,11,13,241] 1933 → False := by
-  refine chunk_sound C _ (coveredCons (need241c24 C) coveredNil) 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c26 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,223,127,61,31,3,5,7,43] [487,11,13,241] 967 → False := by
-  refine chunk_sound C _ (coveredCons (need241c14 C) (coveredCons (need241c15 C) (coveredCons (need241c16 C) (coveredCons (need241c17 C) (coveredCons (need241c19 C) (coveredCons (need241c20 C) (coveredCons (need241c21 C) (coveredCons (need241c22 C) (coveredCons (need241c23 C) (coveredCons (need241c25 C) coveredNil)))))))))) 55 _ _ 967 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c27 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1783,223,127,61,31,3,5,7,43] [967,487,11,13,241] 1783 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1783 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c28 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,127,61,31,3,5,7,43] [1783,967,487,11,13,241] 1777 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1777 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c29 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,127,61,31,3,5,7,43] [11,13,241] 445 → False := by
-  refine chunk_sound C _ (coveredCons (need241c1 C) (coveredCons (need241c2 C) (coveredCons (need241c4 C) (coveredCons (need241c11 C) (coveredCons (need241c12 C) (coveredCons (need241c13 C) (coveredCons (need241c26 C) (coveredCons (need241c27 C) (coveredCons (need241c28 C) coveredNil))))))))) 55 _ _ 445 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c30 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,4903,1933,967,613,487,307,127,61,31,3,5,7,43] [5503,223,11,13,241] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c31 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,4903,1933,967,613,487,307,127,61,31,3,5,7,43] [223,11,13,241] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (need241c30 C) coveredNil) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c32 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,4903,1933,967,613,487,307,127,61,31,3,5,7,43] [5503,5323,223,11,13,241] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c33 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,1933,967,613,487,307,127,61,31,3,5,7,43] [5323,223,11,13,241] 4903 → False := by
-  refine chunk_sound C _ (coveredCons (need241c32 C) coveredNil) 55 _ _ 4903 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c34 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1933,967,613,487,307,127,61,31,3,5,7,43] [5503,4903,223,11,13,241] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c35 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,967,613,487,307,127,61,31,3,5,7,43] [4903,223,11,13,241] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (need241c34 C) coveredNil) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c36 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,613,487,307,127,61,31,3,5,7,43] [5323,4903,223,11,13,241] 3865 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c37 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,4903,967,613,487,307,127,61,31,3,5,7,43] [1933,223,11,13,241] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c38 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,967,613,487,307,127,61,31,3,5,7,43] [5323,1933,223,11,13,241] 4903 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c39 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,967,613,487,307,127,61,31,3,5,7,43] [4903,1933,223,11,13,241] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c40 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,613,487,307,127,61,31,3,5,7,43] [1933,223,11,13,241] 3865 → False := by
-  refine chunk_sound C _ (coveredCons (need241c37 C) (coveredCons (need241c38 C) (coveredCons (need241c39 C) coveredNil))) 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c41 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,613,487,307,127,61,31,3,5,7,43] [967,223,11,13,241] 4903 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c42 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [613,487,307,127,61,31,3,5,7,43] [4903,967,223,11,13,241] 4897 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 4897 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c43 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,487,307,127,61,31,3,5,7,43] [613,223,11,13,241] 3865 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c44 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,307,127,61,31,3,5,7,43] [613,223,11,13,241] 1933 → False := by
-  refine chunk_sound C _ (coveredCons (need241c43 C) coveredNil) 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c45 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,307,127,61,31,3,5,7,43] [223,11,13,241] 487 → False := by
-  refine chunk_sound C _ (coveredCons (need241c31 C) (coveredCons (need241c33 C) (coveredCons (need241c35 C) (coveredCons (need241c36 C) (coveredCons (need241c40 C) (coveredCons (need241c41 C) (coveredCons (need241c42 C) (coveredCons (need241c44 C) coveredNil)))))))) 55 _ _ 487 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c46 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,1951,1933,967,613,307,127,61,31,3,5,7,43] [487,223,11,13,241] 4903 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c47 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,967,613,307,127,61,31,3,5,7,43] [4903,487,223,11,13,241] 3901 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c48 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,2683,1933,967,613,307,127,61,31,3,5,7,43] [1951,487,223,11,13,241] 4903 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c49 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,967,613,307,127,61,31,3,5,7,43] [4903,1951,487,223,11,13,241] 2683 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c50 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,1933,967,613,307,127,61,31,3,5,7,43] [2683,1951,487,223,11,13,241] 4903 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c51 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,613,307,127,61,31,3,5,7,43] [4903,2683,1951,487,223,11,13,241] 3865 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c52 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,1951,967,613,307,127,61,31,3,5,7,43] [1933,487,223,11,13,241] 4903 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c53 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,967,613,307,127,61,31,3,5,7,43] [4903,1933,487,223,11,13,241] 3901 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c54 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,2683,967,613,307,127,61,31,3,5,7,43] [1951,1933,487,223,11,13,241] 4903 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c55 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,967,613,307,127,61,31,3,5,7,43] [4903,1951,1933,487,223,11,13,241] 2683 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c56 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,613,307,127,61,31,3,5,7,43] [2683,1951,1933,487,223,11,13,241] 3865 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c57 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,613,307,127,61,31,3,5,7,43] [487,223,11,13,241] 1933 → False := by
-  refine chunk_sound C _ (coveredCons (need241c46 C) (coveredCons (need241c47 C) (coveredCons (need241c48 C) (coveredCons (need241c49 C) (coveredCons (need241c50 C) (coveredCons (need241c51 C) (coveredCons (need241c52 C) (coveredCons (need241c53 C) (coveredCons (need241c54 C) (coveredCons (need241c55 C) (coveredCons (need241c56 C) coveredNil))))))))))) 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c58 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [613,307,127,61,31,3,5,7,43] [967,487,223,11,13,241] 1225 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1225 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c59 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,307,127,61,31,3,5,7,43] [1951,613,487,223,11,13,241] 1933 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c60 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,307,127,61,31,3,5,7,43] [1933,613,487,223,11,13,241] 1933 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c61 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,307,127,61,31,3,5,7,43] [613,487,223,11,13,241] 967 → False := by
-  refine chunk_sound C _ (coveredCons (need241c59 C) (coveredCons (need241c60 C) coveredNil)) 55 _ _ 967 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c62 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,127,61,31,3,5,7,43] [487,223,11,13,241] 613 → False := by
-  refine chunk_sound C _ (coveredCons (need241c57 C) (coveredCons (need241c58 C) (coveredCons (need241c61 C) coveredNil))) 55 _ _ 613 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c63 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1201,967,601,487,127,61,31,3,5,7,43] [307,223,11,13,241] 1201 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1201 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c64 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [601,487,127,61,31,3,5,7,43] [307,223,11,13,241] 601 → False := by
-  refine chunk_sound C _ (coveredCons (need241c63 C) coveredNil) 55 _ _ 601 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c65 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,127,61,31,3,5,7,43] [1777,1693,1231,601,307,223,11,13,241] 967 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c66 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,127,61,31,3,5,7,43] [1231,601,307,223,11,13,241] 967 → False := by
-  refine chunk_sound C _ (coveredCons (need241c65 C) coveredNil) 55 _ _ 967 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c67 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,127,61,31,3,5,7,43] [601,307,223,11,13,241] 487 → False := by
-  refine chunk_sound C _ (coveredCons (need241c66 C) coveredNil) 55 _ _ 487 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c68 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1201,967,601,127,61,31,3,5,7,43] [487,307,223,11,13,241] 1201 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1201 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c69 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,601,127,61,31,3,5,7,43] [1201,487,307,223,11,13,241] 1933 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c70 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [601,127,61,31,3,5,7,43] [967,487,307,223,11,13,241] 1201 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1201 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c71 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1231,967,127,61,31,3,5,7,43] [853,601,487,307,223,11,13,241] 1231 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1231 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c72 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1693,967,127,61,31,3,5,7,43] [1231,853,601,487,307,223,11,13,241] 1693 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1693 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c73 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1777,967,127,61,31,3,5,7,43] [1693,1231,853,601,487,307,223,11,13,241] 1777 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1777 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c74 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,127,61,31,3,5,7,43] [1777,1693,1231,853,601,487,307,223,11,13,241] 1933 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c75 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [127,61,31,3,5,7,43] [1693,1231,967,853,601,487,307,223,11,13,241] 1009 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1009 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c76 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [127,61,31,3,5,7,43] [853,601,487,307,223,11,13,241] 505 → False := by
-  refine chunk_sound C _ (coveredCons (need241c71 C) (coveredCons (need241c72 C) (coveredCons (need241c73 C) (coveredCons (need241c74 C) (coveredCons (need241c75 C) coveredNil))))) 55 _ _ 505 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c77 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [127,61,31,3,5,7,43] [487,307,223,11,13,241] 505 → False := by
-  refine chunk_sound C _ (coveredCons (need241c68 C) (coveredCons (need241c69 C) (coveredCons (need241c70 C) (coveredCons (need241c76 C) coveredNil)))) 55 _ _ 505 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c78 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,61,31,3,5,7,43] [487,127,11,13,241] 889 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 889 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c79 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,61,31,3,5,7,43] [127,11,13,241] 445 → False := by
-  refine chunk_sound C _ (coveredCons (need241c78 C) coveredNil) 55 _ _ 445 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c80 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,307,61,31,3,5,7,43] [223,127,11,13,241] 487 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 487 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c81 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,61,31,3,5,7,43] [223,127,11,13,241] 307 → False := by
-  refine chunk_sound C _ (coveredCons (need241c80 C) coveredNil) 55 _ _ 307 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c82 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,61,31,3,5,7,43] [307,223,127,11,13,241] 487 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 487 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c83 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [61,31,3,5,7,43] [601,487,307,223,127,11,13,241] 481 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 481 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c84 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [61,31,3,5,7,43] [223,127,11,13,241] 121 → False := by
-  refine chunk_sound C _ (coveredCons (need241c81 C) (coveredCons (need241c82 C) (coveredCons (need241c83 C) coveredNil))) 55 _ _ 121 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c85 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [61,31,3,5,7,43] [11,13,241] 121 → False := by
-  refine chunk_sound C _ (coveredCons (need241c29 C) (coveredCons (need241c45 C) (coveredCons (need241c62 C) (coveredCons (need241c64 C) (coveredCons (need241c67 C) (coveredCons (need241c77 C) (coveredCons (need241c79 C) (coveredCons (need241c84 C) coveredNil)))))))) 55 _ _ 121 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c86 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [223,127,31,3,5,7,43] [61,11,13,241] 445 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 445 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c87 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [307,127,31,3,5,7,43] [223,61,11,13,241] 613 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 613 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c88 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [127,31,3,5,7,43] [223,61,11,13,241] 253 → False := by
-  refine chunk_sound C _ (coveredCons (need241c87 C) coveredNil) 55 _ _ 253 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c89 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [31,3,5,7,43] [223,127,61,11,13,241] 241 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 241 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need241c90 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,43] [11,13,241] 17 → False := by
-  refine chunk_sound C _ (coveredCons (need241c85 C) (coveredCons (need241c86 C) (coveredCons (need241c88 C) (coveredCons (need241c89 C) coveredNil)))) 55 _ _ 17 (by decide) ?_
+  have cut28 : St P [3,5,7,43] [11,13,127] 17 → False := by
+    have cut24 : St P [61,31,3,5,7,43] [11,13,127] 61 → False := by
+      have cut0 : St P [967,487,241,223,61,31,3,5,7,43] [11,13,127] 967 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
+        decide +kernel
+      have cut3 : St P [241,223,61,31,3,5,7,43] [487,11,13,127] 961 → False := by
+        have cut1 : St P [1783,967,241,223,61,31,3,5,7,43] [487,11,13,127] 1783 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1783 (by decide) ?_
+          decide +kernel
+        have cut2 : St P [967,241,223,61,31,3,5,7,43] [1783,487,11,13,127] 1933 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut1 (coveredCons cut2 coveredNil)) 55 _ _ 961 (by decide) ?_
+        decide +kernel
+      have cut5 : St P [223,61,31,3,5,7,43] [241,11,13,127] 445 → False := by
+        have cut4 : St P [223,61,31,3,5,7,43] [487,241,11,13,127] 889 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 889 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut4 coveredNil) 55 _ _ 445 (by decide) ?_
+        decide +kernel
+      have cut23 : St P [61,31,3,5,7,43] [223,11,13,127] 241 → False := by
+        have cut10 : St P [307,241,61,31,3,5,7,43] [223,11,13,127] 307 → False := by
+          have cut6 : St P [967,613,487,307,241,61,31,3,5,7,43] [223,11,13,127] 967 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
+            decide +kernel
+          have cut9 : St P [307,241,61,31,3,5,7,43] [487,223,11,13,127] 613 → False := by
+            have cut7 : St P [967,613,307,241,61,31,3,5,7,43] [487,223,11,13,127] 1933 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
+              decide +kernel
+            have cut8 : St P [967,307,241,61,31,3,5,7,43] [613,487,223,11,13,127] 1933 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
+              decide +kernel
+            refine chunk_sound C _ (coveredCons cut7 (coveredCons cut8 coveredNil)) 55 _ _ 613 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut6 (coveredCons cut9 coveredNil)) 55 _ _ 307 (by decide) ?_
+          decide +kernel
+        have cut18 : St P [241,61,31,3,5,7,43] [307,223,11,13,127] 241 → False := by
+          have cut11 : St P [601,487,241,61,31,3,5,7,43] [307,223,11,13,127] 601 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 601 (by decide) ?_
+            decide +kernel
+          have cut13 : St P [487,241,61,31,3,5,7,43] [601,307,223,11,13,127] 487 → False := by
+            have cut12 : St P [967,487,241,61,31,3,5,7,43] [1231,601,307,223,11,13,127] 967 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
+              decide +kernel
+            refine chunk_sound C _ (coveredCons cut12 coveredNil) 55 _ _ 487 (by decide) ?_
+            decide +kernel
+          have cut14 : St P [967,601,241,61,31,3,5,7,43] [487,307,223,11,13,127] 967 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
+            decide +kernel
+          have cut17 : St P [241,61,31,3,5,7,43] [601,487,307,223,11,13,127] 481 → False := by
+            have cut16 : St P [967,241,61,31,3,5,7,43] [853,601,487,307,223,11,13,127] 967 → False := by
+              have cut15 : St P [967,241,61,31,3,5,7,43] [1693,1231,853,601,487,307,223,11,13,127] 1933 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut15 coveredNil) 55 _ _ 967 (by decide) ?_
+              decide +kernel
+            refine chunk_sound C _ (coveredCons cut16 coveredNil) 55 _ _ 481 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut11 (coveredCons cut13 (coveredCons cut14 (coveredCons cut17 coveredNil)))) 55 _ _ 241 (by decide) ?_
+          decide +kernel
+        have cut20 : St P [307,61,31,3,5,7,43] [241,223,11,13,127] 307 → False := by
+          have cut19 : St P [487,307,61,31,3,5,7,43] [241,223,11,13,127] 487 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 487 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut19 coveredNil) 55 _ _ 307 (by decide) ?_
+          decide +kernel
+        have cut21 : St P [487,61,31,3,5,7,43] [307,241,223,11,13,127] 487 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 487 (by decide) ?_
+          decide +kernel
+        have cut22 : St P [61,31,3,5,7,43] [601,487,307,241,223,11,13,127] 481 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 481 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut10 (coveredCons cut18 (coveredCons cut20 (coveredCons cut21 (coveredCons cut22 coveredNil))))) 55 _ _ 241 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut0 (coveredCons cut3 (coveredCons cut5 (coveredCons cut23 coveredNil)))) 55 _ _ 61 (by decide) ?_
+      decide +kernel
+    have cut27 : St P [31,3,5,7,43] [61,11,13,127] 121 → False := by
+      have cut25 : St P [307,241,31,3,5,7,43] [223,61,11,13,127] 307 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 307 (by decide) ?_
+        decide +kernel
+      have cut26 : St P [31,3,5,7,43] [241,223,61,11,13,127] 241 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 241 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut25 (coveredCons cut26 coveredNil)) 55 _ _ 121 (by decide) ?_
+      decide +kernel
+    refine chunk_sound C _ (coveredCons cut24 (coveredCons cut27 coveredNil)) 55 _ _ 17 (by decide) ?_
+    decide +kernel
+  refine chunk_sound C _ (coveredCons cut28 coveredNil) 55 _ _ 3 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need241 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,43] [11,13,241] 3 → False := by
-  refine chunk_sound C _ (coveredCons (need241c90 C) coveredNil) 55 _ _ 3 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [720763,676147,524287,468421,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 720763 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c1 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,468421,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c2 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,468421,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c3 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,468421,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c4 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1048573,720763,676147,524287,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,11,13,223,307] 1048573 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1048573 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c5 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,468421,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c6 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c4 C) (coveredCons (supply7c5 C) coveredNil)) 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c8 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,468421,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c9 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 466567 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c0 C) (coveredCons (supply7c1 C) (coveredCons (supply7c2 C) (coveredCons (supply7c3 C) (coveredCons (supply7c6 C) (coveredCons (supply7c7 C) (coveredCons (supply7c8 C) coveredNil))))))) 55 _ _ 466567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c10 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [720763,676147,524287,468421,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,11,13,223,307] 720763 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c11 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,468421,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,466567,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c12 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,468421,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,466567,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c13 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,468421,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,466567,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c14 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [720763,676147,524287,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,466567,11,13,223,307] 720763 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c15 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,468421,466567,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c16 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,466567,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c17 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,468421,466567,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c18 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c10 C) (coveredCons (supply7c11 C) (coveredCons (supply7c12 C) (coveredCons (supply7c13 C) (coveredCons (supply7c14 C) (coveredCons (supply7c15 C) (coveredCons (supply7c16 C) (coveredCons (supply7c17 C) coveredNil)))))))) 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c19 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [720763,676147,524287,466567,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,11,13,223,307] 720763 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c20 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,466567,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,234211,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c21 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,466567,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c19 C) (coveredCons (supply7c20 C) coveredNil)) 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c22 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c23 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c22 C) coveredNil) 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c24 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,11,13,223,307] 262141 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c21 C) (coveredCons (supply7c23 C) coveredNil)) 55 _ _ 262141 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c25 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,468421,466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c26 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,468421,466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c25 C) coveredNil) 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c27 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,131071,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c28 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,131071,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c29 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,11,13,223,307] 466567 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c26 C) (coveredCons (supply7c27 C) (coveredCons (supply7c28 C) coveredNil))) 55 _ _ 466567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c30 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,468421,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c31 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,468421,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c30 C) coveredNil) 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c32 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,466567,131071,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c33 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,466567,131071,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c34 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c31 C) (coveredCons (supply7c32 C) (coveredCons (supply7c33 C) coveredNil))) 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c35 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,466567,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c36 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,466567,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c35 C) coveredNil) 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c37 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,131071,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c38 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,131071,11,13,223,307] 468505 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c37 C) coveredNil) 55 _ _ 468505 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c39 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,11,13,223,307] 117127 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c36 C) (coveredCons (supply7c38 C) coveredNil)) 55 _ _ 117127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c40 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,468421,466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c41 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,468421,466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c40 C) coveredNil) 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c42 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,117127,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c43 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,117127,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c44 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,11,13,223,307] 466567 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c41 C) (coveredCons (supply7c42 C) (coveredCons (supply7c43 C) coveredNil))) 55 _ _ 466567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c45 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,468421,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,117127,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c46 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,468421,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,117127,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c45 C) coveredNil) 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c47 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,466567,117127,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c48 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,466567,117127,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c49 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,117127,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c46 C) (coveredCons (supply7c47 C) (coveredCons (supply7c48 C) coveredNil))) 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c50 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,466567,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,117127,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c51 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,117127,11,13,223,307] 466567 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c50 C) coveredNil) 55 _ _ 466567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c52 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,117127,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c53 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c44 C) (coveredCons (supply7c49 C) (coveredCons (supply7c51 C) (coveredCons (supply7c52 C) coveredNil)))) 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c54 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,466567,234211,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c55 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,131071,117127,11,13,223,307] 466567 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c56 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,117127,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c57 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,466567,131071,117127,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c58 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,117127,11,13,223,307] 466567 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c59 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,131071,117127,11,13,223,307] 466561 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 466561 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c60 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 116641 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c9 C) (coveredCons (supply7c18 C) (coveredCons (supply7c24 C) (coveredCons (supply7c29 C) (coveredCons (supply7c34 C) (coveredCons (supply7c39 C) (coveredCons (supply7c53 C) (coveredCons (supply7c54 C) (coveredCons (supply7c55 C) (coveredCons (supply7c56 C) (coveredCons (supply7c57 C) (coveredCons (supply7c58 C) (coveredCons (supply7c59 C) coveredNil))))))))))))) 55 _ _ 116641 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c61 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,493567,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c62 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [493567,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,11,13,223,307] 493567 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c61 C) coveredNil) 55 _ _ 493567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c63 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [720763,676147,524287,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,58321,11,13,223,307] 720763 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c64 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,493567,58321,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c65 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [720763,524287,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,493567,58321,11,13,223,307] 720763 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c66 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,58321,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c67 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,58321,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c63 C) (coveredCons (supply7c64 C) (coveredCons (supply7c65 C) (coveredCons (supply7c66 C) coveredNil)))) 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c68 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,493567,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,58321,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c69 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [676147,524287,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,468421,58321,11,13,223,307] 676147 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c70 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,493567,468421,58321,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c71 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,468421,58321,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c72 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,58321,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c68 C) (coveredCons (supply7c69 C) (coveredCons (supply7c70 C) (coveredCons (supply7c71 C) coveredNil)))) 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c73 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [493567,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,58321,11,13,223,307] 493567 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c74 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,234211,58321,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c75 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,234211,58321,11,13,223,307] 524281 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524281 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c76 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [493567,468421,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,58321,11,13,223,307] 493567 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c77 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,468421,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,131071,58321,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c78 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,131071,58321,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c79 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [493567,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,131071,58321,11,13,223,307] 493567 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c80 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,468421,131071,58321,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c81 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,468421,131071,58321,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c82 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [493567,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,58321,11,13,223,307] 493567 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c83 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,234211,131071,58321,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c84 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,58321,11,13,223,307] 117127 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c76 C) (coveredCons (supply7c77 C) (coveredCons (supply7c78 C) (coveredCons (supply7c79 C) (coveredCons (supply7c80 C) (coveredCons (supply7c81 C) (coveredCons (supply7c82 C) (coveredCons (supply7c83 C) coveredNil)))))))) 55 _ _ 117127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c85 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [493567,468421,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,11,13,223,307] 493567 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c86 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,468421,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,117127,58321,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c87 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,117127,58321,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c88 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [493567,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,117127,58321,11,13,223,307] 493567 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c89 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,468421,117127,58321,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c90 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,468421,117127,58321,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c91 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [493567,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,117127,58321,11,13,223,307] 493567 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c92 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [524287,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,234211,117127,58321,11,13,223,307] 524287 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c93 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c85 C) (coveredCons (supply7c86 C) (coveredCons (supply7c87 C) (coveredCons (supply7c88 C) (coveredCons (supply7c89 C) (coveredCons (supply7c90 C) (coveredCons (supply7c91 C) (coveredCons (supply7c92 C) coveredNil)))))))) 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c94 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,58321,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c95 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,131071,117127,58321,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c96 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,117127,58321,11,13,223,307] 307441 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 307441 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c97 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,11,13,223,307] 76861 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c62 C) (coveredCons (supply7c67 C) (coveredCons (supply7c72 C) (coveredCons (supply7c73 C) (coveredCons (supply7c74 C) (coveredCons (supply7c75 C) (coveredCons (supply7c84 C) (coveredCons (supply7c93 C) (coveredCons (supply7c94 C) (coveredCons (supply7c95 C) (coveredCons (supply7c96 C) coveredNil))))))))))) 55 _ _ 76861 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c98 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,466567,234211,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c99 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,38431,11,13,223,307] 466567 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c100 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c101 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,466567,38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c102 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,38431,11,13,223,307] 466567 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c103 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,38431,11,13,223,307] 524281 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524281 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c104 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,466567,234211,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c105 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,38431,11,13,223,307] 466567 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c104 C) coveredNil) 55 _ _ 466567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c106 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c107 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,38431,11,13,223,307] 234253 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 234253 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c108 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,11,13,223,307] 117127 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c98 C) (coveredCons (supply7c99 C) (coveredCons (supply7c100 C) (coveredCons (supply7c101 C) (coveredCons (supply7c102 C) (coveredCons (supply7c103 C) (coveredCons (supply7c105 C) (coveredCons (supply7c106 C) (coveredCons (supply7c107 C) coveredNil))))))))) 55 _ _ 117127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c109 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,466567,234211,131071,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c110 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,131071,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,38431,11,13,223,307] 466567 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c109 C) coveredNil) 55 _ _ 466567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c111 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,117127,38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c112 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,117127,38431,11,13,223,307] 262141 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 262141 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c113 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,38431,11,13,223,307] 466567 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c114 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,117127,38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c115 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,117127,38431,11,13,223,307] 466561 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 466561 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c116 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,58321,38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c117 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,468421,58321,38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c118 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c116 C) (coveredCons (supply7c117 C) coveredNil)) 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c119 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,234211,58321,38431,11,13,223,307] 524281 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 524281 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c120 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c118 C) (coveredCons (supply7c119 C) coveredNil)) 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c121 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,131071,58321,38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c122 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,131071,58321,38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c123 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,58321,38431,11,13,223,307] 117127 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c121 C) (coveredCons (supply7c122 C) coveredNil)) 55 _ _ 117127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c124 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [468421,234211,131071,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,117127,58321,38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c125 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,38431,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c124 C) coveredNil) 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c126 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,11,13,223,307] 65521 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c120 C) (coveredCons (supply7c123 C) (coveredCons (supply7c125 C) coveredNil))) 55 _ _ 65521 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c127 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,11,13,223,307] 32761 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c108 C) (coveredCons (supply7c110 C) (coveredCons (supply7c111 C) (coveredCons (supply7c112 C) (coveredCons (supply7c113 C) (coveredCons (supply7c114 C) (coveredCons (supply7c115 C) (coveredCons (supply7c126 C) coveredNil)))))))) 55 _ _ 32761 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c128 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,262111,234211,131071,117127,58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,11,13,223,307] 466567 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c129 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c128 C) coveredNil) 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c130 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,16381,11,13,223,307] 117127 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 117127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c131 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,16381,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c132 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,16381,11,13,223,307] 116641 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 116641 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c133 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,16381,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c134 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,16381,11,13,223,307] 117127 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c133 C) coveredNil) 55 _ _ 117127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c135 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,16381,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c136 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,16381,11,13,223,307] 76861 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c135 C) coveredNil) 55 _ _ 76861 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c137 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,58321,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,16381,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c138 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,58321,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,38431,16381,11,13,223,307] 117127 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 117127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c139 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,58321,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,38431,16381,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c140 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,38431,16381,11,13,223,307] 116641 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 116641 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c141 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,16381,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c142 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,16381,11,13,223,307] 117127 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c141 C) coveredNil) 55 _ _ 117127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c143 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,38431,16381,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c144 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,16381,11,13,223,307] 31165 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c137 C) (coveredCons (supply7c138 C) (coveredCons (supply7c139 C) (coveredCons (supply7c140 C) (coveredCons (supply7c142 C) (coveredCons (supply7c143 C) coveredNil)))))) 55 _ _ 31165 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c145 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 15583 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c60 C) (coveredCons (supply7c97 C) (coveredCons (supply7c127 C) (coveredCons (supply7c129 C) (coveredCons (supply7c130 C) (coveredCons (supply7c131 C) (coveredCons (supply7c132 C) (coveredCons (supply7c134 C) (coveredCons (supply7c136 C) (coveredCons (supply7c144 C) coveredNil)))))))))) 55 _ _ 15583 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c146 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [466567,234211,131071,117127,85711,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,11,13,223,307] 466567 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c147 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [234211,131071,117127,85711,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,15583,11,13,223,307] 468421 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c148 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,85711,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,11,13,223,307] 117127 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c146 C) (coveredCons (supply7c147 C) coveredNil)) 55 _ _ 117127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c149 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [85711,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,15583,11,13,223,307] 85711 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c150 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,15583,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c151 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,85711,15583,11,13,223,307] 117127 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 117127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c152 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,85711,15583,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c153 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,85711,15583,11,13,223,307] 233281 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 233281 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c154 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [85711,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,15583,11,13,223,307] 85711 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c155 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,15583,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c156 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,15583,11,13,223,307] 117127 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c155 C) coveredNil) 55 _ _ 117127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c157 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,85711,58321,15583,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c158 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,15583,11,13,223,307] 76861 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c156 C) (coveredCons (supply7c157 C) coveredNil)) 55 _ _ 76861 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c159 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,85711,58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,15583,11,13,223,307] 117127 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 117127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c160 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [85711,58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,15583,11,13,223,307] 85711 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c159 C) coveredNil) 55 _ _ 85711 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c161 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,38431,15583,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c162 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,85711,38431,15583,11,13,223,307] 116641 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 116641 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c163 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,15583,11,13,223,307] 58321 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c160 C) (coveredCons (supply7c161 C) (coveredCons (supply7c162 C) coveredNil))) 55 _ _ 58321 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c164 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [85711,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,15583,11,13,223,307] 85711 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c165 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,38431,15583,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c166 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,38431,15583,11,13,223,307] 117127 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c165 C) coveredNil) 55 _ _ 117127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c167 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,85711,58321,38431,15583,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c168 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,15583,11,13,223,307] 65521 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c164 C) (coveredCons (supply7c166 C) (coveredCons (supply7c167 C) coveredNil))) 55 _ _ 65521 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c169 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,11,13,223,307] 32761 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c148 C) (coveredCons (supply7c149 C) (coveredCons (supply7c150 C) (coveredCons (supply7c151 C) (coveredCons (supply7c152 C) (coveredCons (supply7c153 C) (coveredCons (supply7c154 C) (coveredCons (supply7c158 C) (coveredCons (supply7c163 C) (coveredCons (supply7c168 C) coveredNil)))))))))) 55 _ _ 32761 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c170 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,85711,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c171 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,85711,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,11,13,223,307] 117127 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c170 C) coveredNil) 55 _ _ 117127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c172 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [85711,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,16381,15583,11,13,223,307] 85711 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c173 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,16381,15583,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c174 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,16381,15583,11,13,223,307] 117127 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c173 C) coveredNil) 55 _ _ 117127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c175 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,11,13,223,307] 58321 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c171 C) (coveredCons (supply7c172 C) (coveredCons (supply7c174 C) coveredNil))) 55 _ _ 58321 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c176 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [117127,85711,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,16381,15583,11,13,223,307] 117127 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 117127 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c177 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [131071,117127,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,16381,15583,11,13,223,307] 131071 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c178 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,16381,15583,11,13,223,307] 76861 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c177 C) coveredNil) 55 _ _ 76861 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c179 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,11,13,223,307] 38431 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c175 C) (coveredCons (supply7c176 C) (coveredCons (supply7c178 C) coveredNil))) 55 _ _ 38431 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c180 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [85711,58321,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,16381,15583,11,13,223,307] 85711 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c181 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [58321,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,38431,16381,15583,11,13,223,307] 116641 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 116641 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c182 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [85711,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,16381,15583,11,13,223,307] 85711 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c183 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,38431,16381,15583,11,13,223,307] 65521 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 65521 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c184 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,15583,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [8191,11,13,223,307] 38431 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 38431 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c185 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15583,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,8191,11,13,223,307] 31165 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 31165 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c186 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,15583,8191,11,13,223,307] 76861 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 76861 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c187 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,8191,11,13,223,307] 38431 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c186 C) coveredNil) 55 _ _ 38431 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c188 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,15583,8191,11,13,223,307] 42577 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 42577 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c189 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c145 C) (coveredCons (supply7c169 C) (coveredCons (supply7c179 C) (coveredCons (supply7c180 C) (coveredCons (supply7c181 C) (coveredCons (supply7c182 C) (coveredCons (supply7c183 C) (coveredCons (supply7c184 C) (coveredCons (supply7c185 C) (coveredCons (supply7c187 C) (coveredCons (supply7c188 C) coveredNil))))))))))) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c190 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,16381,15583,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [5323,11,13,223,307] 38431 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 38431 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c191 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [16381,15583,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,5323,11,13,223,307] 32761 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 32761 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c192 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15583,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,5323,11,13,223,307] 15583 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 15583 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c193 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,16381,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,5323,11,13,223,307] 38431 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 38431 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c194 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [16381,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,15583,5323,11,13,223,307] 32761 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 32761 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c195 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [38431,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,5323,11,13,223,307] 38431 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 38431 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c196 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,5323,11,13,223,307] 16381 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c195 C) coveredNil) 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c197 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1201,967,601,487,3,5,7,31,43,61,127,241] [8191,5323,11,13,223,307] 15457 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 15457 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c198 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 3865 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c189 C) (coveredCons (supply7c190 C) (coveredCons (supply7c191 C) (coveredCons (supply7c192 C) (coveredCons (supply7c193 C) (coveredCons (supply7c194 C) (coveredCons (supply7c196 C) (coveredCons (supply7c197 C) coveredNil)))))))) 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c199 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15583,8191,5323,1201,967,601,487,3,5,7,31,43,61,127,241] [1933,11,13,223,307] 15583 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 15583 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c200 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,1933,11,13,223,307] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c201 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1201,967,601,487,3,5,7,31,43,61,127,241] [8191,1933,11,13,223,307] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c202 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15583,8191,1201,967,601,487,3,5,7,31,43,61,127,241] [5323,1933,11,13,223,307] 15583 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 15583 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c203 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1201,967,601,487,3,5,7,31,43,61,127,241] [5323,1933,11,13,223,307] 8191 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c202 C) coveredNil) 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c204 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 1201 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c198 C) (coveredCons (supply7c199 C) (coveredCons (supply7c200 C) (coveredCons (supply7c201 C) (coveredCons (supply7c203 C) coveredNil))))) 55 _ _ 1201 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c205 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15583,8191,5323,1933,967,601,487,3,5,7,31,43,61,127,241] [1201,11,13,223,307] 15583 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 15583 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c206 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1933,967,601,487,3,5,7,31,43,61,127,241] [1201,11,13,223,307] 8191 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c205 C) coveredNil) 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c207 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1933,967,601,487,3,5,7,31,43,61,127,241] [5323,1201,11,13,223,307] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c208 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,601,487,3,5,7,31,43,61,127,241] [1201,11,13,223,307] 3865 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c206 C) (coveredCons (supply7c207 C) coveredNil)) 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c209 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,967,601,487,3,5,7,31,43,61,127,241] [1933,1201,11,13,223,307] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c210 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,967,601,487,3,5,7,31,43,61,127,241] [5323,1933,1201,11,13,223,307] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c211 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,601,487,3,5,7,31,43,61,127,241] [1933,1201,11,13,223,307] 3865 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c209 C) (coveredCons (supply7c210 C) coveredNil)) 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c212 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1201,601,487,3,5,7,31,43,61,127,241] [967,11,13,223,307] 4801 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 4801 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c213 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [601,487,3,5,7,31,43,61,127,241] [967,11,13,223,307] 1201 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c212 C) coveredNil) 55 _ _ 1201 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c214 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1933,1231,967,487,3,5,7,31,43,61,127,241] [5503,601,11,13,223,307] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c215 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,1231,967,487,3,5,7,31,43,61,127,241] [601,11,13,223,307] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c214 C) coveredNil) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c216 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1933,1231,967,487,3,5,7,31,43,61,127,241] [5503,5323,601,11,13,223,307] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c217 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1231,967,487,3,5,7,31,43,61,127,241] [5323,601,11,13,223,307] 3865 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c216 C) coveredNil) 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c218 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1231,967,487,3,5,7,31,43,61,127,241] [1933,601,11,13,223,307] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c219 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1231,967,487,3,5,7,31,43,61,127,241] [5323,1933,601,11,13,223,307] 4921 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 4921 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c220 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1933,1693,967,487,3,5,7,31,43,61,127,241] [5503,1231,601,11,13,223,307] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c221 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,1693,967,487,3,5,7,31,43,61,127,241] [1231,601,11,13,223,307] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c220 C) coveredNil) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c222 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1693,967,487,3,5,7,31,43,61,127,241] [5323,1231,601,11,13,223,307] 3865 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c223 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1693,967,487,3,5,7,31,43,61,127,241] [1933,1231,601,11,13,223,307] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c224 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1693,967,487,3,5,7,31,43,61,127,241] [1231,601,11,13,223,307] 1693 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c221 C) (coveredCons (supply7c222 C) (coveredCons (supply7c223 C) coveredNil))) 55 _ _ 1693 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c225 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,1777,967,487,3,5,7,31,43,61,127,241] [1693,1231,601,11,13,223,307] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c226 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1777,967,487,3,5,7,31,43,61,127,241] [1693,1231,601,11,13,223,307] 3865 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c225 C) coveredNil) 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c227 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1777,967,487,3,5,7,31,43,61,127,241] [1933,1693,1231,601,11,13,223,307] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c228 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1777,967,487,3,5,7,31,43,61,127,241] [1693,1231,601,11,13,223,307] 1777 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c226 C) (coveredCons (supply7c227 C) coveredNil)) 55 _ _ 1777 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c229 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,3373,1933,967,487,3,5,7,31,43,61,127,241] [1777,1693,1231,601,11,13,223,307] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c230 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3373,1933,967,487,3,5,7,31,43,61,127,241] [1777,1693,1231,601,11,13,223,307] 3373 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c229 C) coveredNil) 55 _ _ 3373 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c231 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,3583,1933,967,487,3,5,7,31,43,61,127,241] [3373,1777,1693,1231,601,11,13,223,307] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c232 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3583,1933,967,487,3,5,7,31,43,61,127,241] [3373,1777,1693,1231,601,11,13,223,307] 3583 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c231 C) coveredNil) 55 _ _ 3583 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c233 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,967,487,3,5,7,31,43,61,127,241] [5503,3583,3373,1777,1693,1231,601,11,13,223,307] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c234 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,487,3,5,7,31,43,61,127,241] [5323,3583,3373,1777,1693,1231,601,11,13,223,307] 3865 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c235 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3373,967,487,3,5,7,31,43,61,127,241] [1933,1777,1693,1231,601,11,13,223,307] 3373 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3373 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c236 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3583,967,487,3,5,7,31,43,61,127,241] [3373,1933,1777,1693,1231,601,11,13,223,307] 3583 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3583 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c237 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,967,487,3,5,7,31,43,61,127,241] [3583,3373,1933,1777,1693,1231,601,11,13,223,307] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c238 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,3,5,7,31,43,61,127,241] [5323,3583,3373,1933,1777,1693,1231,601,11,13,223,307] 3865 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c239 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,487,3,5,7,31,43,61,127,241] [1777,1693,1231,601,11,13,223,307] 1933 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c230 C) (coveredCons (supply7c232 C) (coveredCons (supply7c233 C) (coveredCons (supply7c234 C) (coveredCons (supply7c235 C) (coveredCons (supply7c236 C) (coveredCons (supply7c237 C) (coveredCons (supply7c238 C) coveredNil)))))))) 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c240 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1231,487,3,5,7,31,43,61,127,241] [967,601,11,13,223,307] 4921 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 4921 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c241 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1693,487,3,5,7,31,43,61,127,241] [1231,967,601,11,13,223,307] 3385 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3385 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c242 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1777,487,3,5,7,31,43,61,127,241] [1693,1231,967,601,11,13,223,307] 3553 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3553 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c243 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3583,487,3,5,7,31,43,61,127,241] [3373,1777,1693,1231,967,601,11,13,223,307] 3583 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3583 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c244 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,3,5,7,31,43,61,127,241] [3583,3373,1777,1693,1231,967,601,11,13,223,307] 1945 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1945 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c245 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,3,5,7,31,43,61,127,241] [1777,1693,1231,967,601,11,13,223,307] 1945 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c243 C) (coveredCons (supply7c244 C) coveredNil)) 55 _ _ 1945 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c246 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,3,5,7,31,43,61,127,241] [601,11,13,223,307] 487 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c215 C) (coveredCons (supply7c217 C) (coveredCons (supply7c218 C) (coveredCons (supply7c219 C) (coveredCons (supply7c224 C) (coveredCons (supply7c228 C) (coveredCons (supply7c239 C) (coveredCons (supply7c240 C) (coveredCons (supply7c241 C) (coveredCons (supply7c242 C) (coveredCons (supply7c245 C) coveredNil))))))))))) 55 _ _ 487 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c247 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,1201,967,601,3,5,7,31,43,61,127,241] [487,11,13,223,307] 3901 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c248 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1201,967,601,3,5,7,31,43,61,127,241] [2683,1951,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c249 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1201,967,601,3,5,7,31,43,61,127,241] [1951,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c248 C) coveredNil) 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c250 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1201,967,601,3,5,7,31,43,61,127,241] [1933,487,11,13,223,307] 1951 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1951 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c251 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1201,967,601,3,5,7,31,43,61,127,241] [1951,1933,487,11,13,223,307] 2401 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2401 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c252 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,967,601,3,5,7,31,43,61,127,241] [1201,487,11,13,223,307] 3901 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c253 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,601,3,5,7,31,43,61,127,241] [1951,1201,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c254 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,601,3,5,7,31,43,61,127,241] [1951,1933,1201,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c255 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,601,3,5,7,31,43,61,127,241] [1201,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c252 C) (coveredCons (supply7c253 C) (coveredCons (supply7c254 C) coveredNil))) 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c256 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1201,601,3,5,7,31,43,61,127,241] [1951,967,487,11,13,223,307] 2401 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2401 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c257 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [601,3,5,7,31,43,61,127,241] [1951,1201,967,487,11,13,223,307] 2401 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2401 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c258 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [601,3,5,7,31,43,61,127,241] [967,487,11,13,223,307] 1201 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c256 C) (coveredCons (supply7c257 C) coveredNil)) 55 _ _ 1201 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c259 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,967,853,3,5,7,31,43,61,127,241] [601,487,11,13,223,307] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c260 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,853,3,5,7,31,43,61,127,241] [601,487,11,13,223,307] 3865 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c259 C) coveredNil) 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c261 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,967,853,3,5,7,31,43,61,127,241] [1933,601,487,11,13,223,307] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c262 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [853,3,5,7,31,43,61,127,241] [601,487,11,13,223,307] 853 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c260 C) (coveredCons (supply7c261 C) coveredNil)) 55 _ _ 853 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c263 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,1231,967,3,5,7,31,43,61,127,241] [853,601,487,11,13,223,307] 3901 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c264 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,1231,967,3,5,7,31,43,61,127,241] [1951,853,601,487,11,13,223,307] 2683 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c265 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1231,967,3,5,7,31,43,61,127,241] [2683,1951,853,601,487,11,13,223,307] 3865 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c266 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1231,967,3,5,7,31,43,61,127,241] [1933,853,601,487,11,13,223,307] 3901 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c267 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1231,967,3,5,7,31,43,61,127,241] [1951,1933,853,601,487,11,13,223,307] 2683 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c268 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1231,967,3,5,7,31,43,61,127,241] [2683,1951,1933,853,601,487,11,13,223,307] 2461 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2461 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c269 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,1693,967,3,5,7,31,43,61,127,241] [1231,853,601,487,11,13,223,307] 3901 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c270 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,1693,967,3,5,7,31,43,61,127,241] [1951,1231,853,601,487,11,13,223,307] 2683 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c271 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1693,967,3,5,7,31,43,61,127,241] [2683,1951,1231,853,601,487,11,13,223,307] 3865 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c272 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1693,967,3,5,7,31,43,61,127,241] [1933,1231,853,601,487,11,13,223,307] 3901 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c273 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1693,967,3,5,7,31,43,61,127,241] [1951,1933,1231,853,601,487,11,13,223,307] 2683 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c274 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1693,967,3,5,7,31,43,61,127,241] [1951,1933,1231,853,601,487,11,13,223,307] 1693 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c273 C) coveredNil) 55 _ _ 1693 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c275 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,1777,967,3,5,7,31,43,61,127,241] [1693,1231,853,601,487,11,13,223,307] 3901 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c276 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,1777,967,3,5,7,31,43,61,127,241] [1951,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c277 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,1777,967,3,5,7,31,43,61,127,241] [1951,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c276 C) coveredNil) 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c278 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1777,967,3,5,7,31,43,61,127,241] [1951,1933,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c279 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1777,967,3,5,7,31,43,61,127,241] [1951,1933,1693,1231,853,601,487,11,13,223,307] 1777 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c278 C) coveredNil) 55 _ _ 1777 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c280 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1777,967,3,5,7,31,43,61,127,241] [1933,1693,1231,853,601,487,11,13,223,307] 1777 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c279 C) coveredNil) 55 _ _ 1777 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c281 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3373,1951,1933,967,3,5,7,31,43,61,127,241] [1777,1693,1231,853,601,487,11,13,223,307] 3373 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3373 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c282 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3583,1951,1933,967,3,5,7,31,43,61,127,241] [3373,1777,1693,1231,853,601,487,11,13,223,307] 3583 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3583 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c283 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,967,3,5,7,31,43,61,127,241] [3583,3373,1777,1693,1231,853,601,487,11,13,223,307] 3901 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c284 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,967,3,5,7,31,43,61,127,241] [3583,3373,1951,1777,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c285 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,967,3,5,7,31,43,61,127,241] [3373,1951,1777,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c284 C) coveredNil) 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c286 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,3,5,7,31,43,61,127,241] [3583,3373,2683,1951,1777,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c287 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,3,5,7,31,43,61,127,241] [2683,1951,1777,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c286 C) coveredNil) 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c288 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,3,5,7,31,43,61,127,241] [1951,1777,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c285 C) (coveredCons (supply7c287 C) coveredNil)) 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c289 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,967,3,5,7,31,43,61,127,241] [3583,3373,1933,1777,1693,1231,853,601,487,11,13,223,307] 1951 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1951 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c290 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,967,3,5,7,31,43,61,127,241] [1933,1777,1693,1231,853,601,487,11,13,223,307] 1951 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c289 C) coveredNil) 55 _ _ 1951 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c291 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,967,3,5,7,31,43,61,127,241] [3583,3373,1951,1933,1777,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c292 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,967,3,5,7,31,43,61,127,241] [1951,1933,1777,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c291 C) coveredNil) 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c293 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,3,5,7,31,43,61,127,241] [3373,2683,1951,1933,1777,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c294 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,3,5,7,31,43,61,127,241] [1933,1777,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c290 C) (coveredCons (supply7c292 C) (coveredCons (supply7c293 C) coveredNil))) 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c295 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,3,5,7,31,43,61,127,241] [1231,853,601,487,11,13,223,307] 967 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c269 C) (coveredCons (supply7c270 C) (coveredCons (supply7c271 C) (coveredCons (supply7c272 C) (coveredCons (supply7c274 C) (coveredCons (supply7c275 C) (coveredCons (supply7c277 C) (coveredCons (supply7c280 C) (coveredCons (supply7c281 C) (coveredCons (supply7c282 C) (coveredCons (supply7c283 C) (coveredCons (supply7c288 C) (coveredCons (supply7c294 C) coveredNil))))))))))))) 55 _ _ 967 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c296 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1231,3,5,7,31,43,61,127,241] [967,853,601,487,11,13,223,307] 1231 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1231 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c297 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1693,3,5,7,31,43,61,127,241] [1231,967,853,601,487,11,13,223,307] 1693 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1693 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c298 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1777,3,5,7,31,43,61,127,241] [1693,1231,967,853,601,487,11,13,223,307] 1777 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1777 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c299 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,3,5,7,31,43,61,127,241] [1777,1693,1231,967,853,601,487,11,13,223,307] 1951 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 1951 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c300 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241] [1951,1777,1693,1231,967,853,601,487,11,13,223,307] 2049 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2049 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c301 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241] [853,601,487,11,13,223,307] 513 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c263 C) (coveredCons (supply7c264 C) (coveredCons (supply7c265 C) (coveredCons (supply7c266 C) (coveredCons (supply7c267 C) (coveredCons (supply7c268 C) (coveredCons (supply7c295 C) (coveredCons (supply7c296 C) (coveredCons (supply7c297 C) (coveredCons (supply7c298 C) (coveredCons (supply7c299 C) (coveredCons (supply7c300 C) coveredNil)))))))))))) 55 _ _ 513 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c302 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241] [487,11,13,223,307] 257 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c247 C) (coveredCons (supply7c249 C) (coveredCons (supply7c250 C) (coveredCons (supply7c251 C) (coveredCons (supply7c255 C) (coveredCons (supply7c258 C) (coveredCons (supply7c262 C) (coveredCons (supply7c301 C) coveredNil)))))))) 55 _ _ 257 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem supply7c303 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241] [11,13,223,307] 9 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c204 C) (coveredCons (supply7c208 C) (coveredCons (supply7c211 C) (coveredCons (supply7c213 C) (coveredCons (supply7c246 C) (coveredCons (supply7c302 C) coveredNil)))))) 55 _ _ 9 (by decide) ?_
+  have cut90 : St P [3,5,7,43] [11,13,241] 17 → False := by
+    have cut85 : St P [61,31,3,5,7,43] [11,13,241] 121 → False := by
+      have cut29 : St P [223,127,61,31,3,5,7,43] [11,13,241] 445 → False := by
+        have cut1 : St P [5323,1933,1783,967,487,223,127,61,31,3,5,7,43] [11,13,241] 5323 → False := by
+          have cut0 : St P [8191,5323,1933,1783,967,487,223,127,61,31,3,5,7,43] [5503,11,13,241] 8191 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut0 coveredNil) 55 _ _ 5323 (by decide) ?_
+          decide +kernel
+        have cut2 : St P [1933,1783,967,487,223,127,61,31,3,5,7,43] [5323,11,13,241] 3865 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
+          decide +kernel
+        have cut4 : St P [1783,967,487,223,127,61,31,3,5,7,43] [1933,11,13,241] 3565 → False := by
+          have cut3 : St P [5323,1783,967,487,223,127,61,31,3,5,7,43] [1933,11,13,241] 5323 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut3 coveredNil) 55 _ _ 3565 (by decide) ?_
+          decide +kernel
+        have cut11 : St P [967,487,223,127,61,31,3,5,7,43] [1783,11,13,241] 1933 → False := by
+          have cut5 : St P [8191,5503,5323,1933,967,487,223,127,61,31,3,5,7,43] [1783,11,13,241] 8191 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+            decide +kernel
+          have cut6 : St P [5323,1933,967,487,223,127,61,31,3,5,7,43] [5503,1783,11,13,241] 5323 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+            decide +kernel
+          have cut7 : St P [5503,1933,967,487,223,127,61,31,3,5,7,43] [5323,1783,11,13,241] 5503 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 5503 (by decide) ?_
+            decide +kernel
+          have cut8 : St P [1933,967,487,223,127,61,31,3,5,7,43] [5503,5323,1783,11,13,241] 3865 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
+            decide +kernel
+          have cut9 : St P [5323,967,487,223,127,61,31,3,5,7,43] [1933,1783,11,13,241] 5323 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+            decide +kernel
+          have cut10 : St P [967,487,223,127,61,31,3,5,7,43] [5323,1933,1783,11,13,241] 3865 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut5 (coveredCons cut6 (coveredCons cut7 (coveredCons cut8 (coveredCons cut9 (coveredCons cut10 coveredNil)))))) 55 _ _ 1933 (by decide) ?_
+          decide +kernel
+        have cut12 : St P [1783,487,223,127,61,31,3,5,7,43] [967,11,13,241] 3565 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 3565 (by decide) ?_
+          decide +kernel
+        have cut13 : St P [487,223,127,61,31,3,5,7,43] [1783,967,11,13,241] 3889 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 3889 (by decide) ?_
+          decide +kernel
+        have cut26 : St P [967,223,127,61,31,3,5,7,43] [487,11,13,241] 967 → False := by
+          have cut14 : St P [1951,1933,1783,967,223,127,61,31,3,5,7,43] [487,11,13,241] 3901 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
+            decide +kernel
+          have cut15 : St P [2683,1933,1783,967,223,127,61,31,3,5,7,43] [1951,487,11,13,241] 2683 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
+            decide +kernel
+          have cut16 : St P [1933,1783,967,223,127,61,31,3,5,7,43] [2683,1951,487,11,13,241] 3865 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
+            decide +kernel
+          have cut17 : St P [1951,1783,967,223,127,61,31,3,5,7,43] [1933,487,11,13,241] 3901 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
+            decide +kernel
+          have cut19 : St P [1783,967,223,127,61,31,3,5,7,43] [1951,1933,487,11,13,241] 1783 → False := by
+            have cut18 : St P [2683,1783,967,223,127,61,31,3,5,7,43] [1951,1933,487,11,13,241] 2683 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
+              decide +kernel
+            refine chunk_sound C _ (coveredCons cut18 coveredNil) 55 _ _ 1783 (by decide) ?_
+            decide +kernel
+          have cut20 : St P [1951,1933,967,223,127,61,31,3,5,7,43] [1783,487,11,13,241] 3901 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
+            decide +kernel
+          have cut21 : St P [2683,1933,967,223,127,61,31,3,5,7,43] [1951,1783,487,11,13,241] 2683 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
+            decide +kernel
+          have cut22 : St P [1933,967,223,127,61,31,3,5,7,43] [2683,1951,1783,487,11,13,241] 3865 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
+            decide +kernel
+          have cut23 : St P [1951,967,223,127,61,31,3,5,7,43] [1933,1783,487,11,13,241] 3901 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
+            decide +kernel
+          have cut25 : St P [967,223,127,61,31,3,5,7,43] [1951,1933,1783,487,11,13,241] 1933 → False := by
+            have cut24 : St P [2683,967,223,127,61,31,3,5,7,43] [1951,1933,1783,487,11,13,241] 2683 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
+              decide +kernel
+            refine chunk_sound C _ (coveredCons cut24 coveredNil) 55 _ _ 1933 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut14 (coveredCons cut15 (coveredCons cut16 (coveredCons cut17 (coveredCons cut19 (coveredCons cut20 (coveredCons cut21 (coveredCons cut22 (coveredCons cut23 (coveredCons cut25 coveredNil)))))))))) 55 _ _ 967 (by decide) ?_
+          decide +kernel
+        have cut27 : St P [1783,223,127,61,31,3,5,7,43] [967,487,11,13,241] 1783 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1783 (by decide) ?_
+          decide +kernel
+        have cut28 : St P [223,127,61,31,3,5,7,43] [1783,967,487,11,13,241] 1777 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1777 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut1 (coveredCons cut2 (coveredCons cut4 (coveredCons cut11 (coveredCons cut12 (coveredCons cut13 (coveredCons cut26 (coveredCons cut27 (coveredCons cut28 coveredNil))))))))) 55 _ _ 445 (by decide) ?_
+        decide +kernel
+      have cut45 : St P [487,307,127,61,31,3,5,7,43] [223,11,13,241] 487 → False := by
+        have cut31 : St P [5323,4903,1933,967,613,487,307,127,61,31,3,5,7,43] [223,11,13,241] 5323 → False := by
+          have cut30 : St P [8191,5323,4903,1933,967,613,487,307,127,61,31,3,5,7,43] [5503,223,11,13,241] 8191 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut30 coveredNil) 55 _ _ 5323 (by decide) ?_
+          decide +kernel
+        have cut33 : St P [4903,1933,967,613,487,307,127,61,31,3,5,7,43] [5323,223,11,13,241] 4903 → False := by
+          have cut32 : St P [8191,4903,1933,967,613,487,307,127,61,31,3,5,7,43] [5503,5323,223,11,13,241] 8191 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut32 coveredNil) 55 _ _ 4903 (by decide) ?_
+          decide +kernel
+        have cut35 : St P [5323,1933,967,613,487,307,127,61,31,3,5,7,43] [4903,223,11,13,241] 5323 → False := by
+          have cut34 : St P [8191,5323,1933,967,613,487,307,127,61,31,3,5,7,43] [5503,4903,223,11,13,241] 8191 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut34 coveredNil) 55 _ _ 5323 (by decide) ?_
+          decide +kernel
+        have cut36 : St P [1933,967,613,487,307,127,61,31,3,5,7,43] [5323,4903,223,11,13,241] 3865 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
+          decide +kernel
+        have cut40 : St P [967,613,487,307,127,61,31,3,5,7,43] [1933,223,11,13,241] 3865 → False := by
+          have cut37 : St P [5323,4903,967,613,487,307,127,61,31,3,5,7,43] [1933,223,11,13,241] 5323 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+            decide +kernel
+          have cut38 : St P [4903,967,613,487,307,127,61,31,3,5,7,43] [5323,1933,223,11,13,241] 4903 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
+            decide +kernel
+          have cut39 : St P [5323,967,613,487,307,127,61,31,3,5,7,43] [4903,1933,223,11,13,241] 5323 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut37 (coveredCons cut38 (coveredCons cut39 coveredNil))) 55 _ _ 3865 (by decide) ?_
+          decide +kernel
+        have cut41 : St P [4903,613,487,307,127,61,31,3,5,7,43] [967,223,11,13,241] 4903 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
+          decide +kernel
+        have cut42 : St P [613,487,307,127,61,31,3,5,7,43] [4903,967,223,11,13,241] 4897 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 4897 (by decide) ?_
+          decide +kernel
+        have cut44 : St P [967,487,307,127,61,31,3,5,7,43] [613,223,11,13,241] 1933 → False := by
+          have cut43 : St P [1933,967,487,307,127,61,31,3,5,7,43] [613,223,11,13,241] 3865 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut43 coveredNil) 55 _ _ 1933 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut31 (coveredCons cut33 (coveredCons cut35 (coveredCons cut36 (coveredCons cut40 (coveredCons cut41 (coveredCons cut42 (coveredCons cut44 coveredNil)))))))) 55 _ _ 487 (by decide) ?_
+        decide +kernel
+      have cut62 : St P [307,127,61,31,3,5,7,43] [487,223,11,13,241] 613 → False := by
+        have cut57 : St P [967,613,307,127,61,31,3,5,7,43] [487,223,11,13,241] 1933 → False := by
+          have cut46 : St P [4903,1951,1933,967,613,307,127,61,31,3,5,7,43] [487,223,11,13,241] 4903 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
+            decide +kernel
+          have cut47 : St P [1951,1933,967,613,307,127,61,31,3,5,7,43] [4903,487,223,11,13,241] 3901 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
+            decide +kernel
+          have cut48 : St P [4903,2683,1933,967,613,307,127,61,31,3,5,7,43] [1951,487,223,11,13,241] 4903 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
+            decide +kernel
+          have cut49 : St P [2683,1933,967,613,307,127,61,31,3,5,7,43] [4903,1951,487,223,11,13,241] 2683 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
+            decide +kernel
+          have cut50 : St P [4903,1933,967,613,307,127,61,31,3,5,7,43] [2683,1951,487,223,11,13,241] 4903 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
+            decide +kernel
+          have cut51 : St P [1933,967,613,307,127,61,31,3,5,7,43] [4903,2683,1951,487,223,11,13,241] 3865 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
+            decide +kernel
+          have cut52 : St P [4903,1951,967,613,307,127,61,31,3,5,7,43] [1933,487,223,11,13,241] 4903 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
+            decide +kernel
+          have cut53 : St P [1951,967,613,307,127,61,31,3,5,7,43] [4903,1933,487,223,11,13,241] 3901 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
+            decide +kernel
+          have cut54 : St P [4903,2683,967,613,307,127,61,31,3,5,7,43] [1951,1933,487,223,11,13,241] 4903 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
+            decide +kernel
+          have cut55 : St P [2683,967,613,307,127,61,31,3,5,7,43] [4903,1951,1933,487,223,11,13,241] 2683 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
+            decide +kernel
+          have cut56 : St P [967,613,307,127,61,31,3,5,7,43] [2683,1951,1933,487,223,11,13,241] 3865 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut46 (coveredCons cut47 (coveredCons cut48 (coveredCons cut49 (coveredCons cut50 (coveredCons cut51 (coveredCons cut52 (coveredCons cut53 (coveredCons cut54 (coveredCons cut55 (coveredCons cut56 coveredNil))))))))))) 55 _ _ 1933 (by decide) ?_
+          decide +kernel
+        have cut58 : St P [613,307,127,61,31,3,5,7,43] [967,487,223,11,13,241] 1225 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1225 (by decide) ?_
+          decide +kernel
+        have cut61 : St P [967,307,127,61,31,3,5,7,43] [613,487,223,11,13,241] 967 → False := by
+          have cut59 : St P [1933,967,307,127,61,31,3,5,7,43] [1951,613,487,223,11,13,241] 1933 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
+            decide +kernel
+          have cut60 : St P [967,307,127,61,31,3,5,7,43] [1933,613,487,223,11,13,241] 1933 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut59 (coveredCons cut60 coveredNil)) 55 _ _ 967 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut57 (coveredCons cut58 (coveredCons cut61 coveredNil))) 55 _ _ 613 (by decide) ?_
+        decide +kernel
+      have cut64 : St P [601,487,127,61,31,3,5,7,43] [307,223,11,13,241] 601 → False := by
+        have cut63 : St P [1201,967,601,487,127,61,31,3,5,7,43] [307,223,11,13,241] 1201 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1201 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut63 coveredNil) 55 _ _ 601 (by decide) ?_
+        decide +kernel
+      have cut67 : St P [487,127,61,31,3,5,7,43] [601,307,223,11,13,241] 487 → False := by
+        have cut66 : St P [967,487,127,61,31,3,5,7,43] [1231,601,307,223,11,13,241] 967 → False := by
+          have cut65 : St P [967,487,127,61,31,3,5,7,43] [1777,1693,1231,601,307,223,11,13,241] 967 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 967 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut65 coveredNil) 55 _ _ 967 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut66 coveredNil) 55 _ _ 487 (by decide) ?_
+        decide +kernel
+      have cut77 : St P [127,61,31,3,5,7,43] [487,307,223,11,13,241] 505 → False := by
+        have cut68 : St P [1201,967,601,127,61,31,3,5,7,43] [487,307,223,11,13,241] 1201 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1201 (by decide) ?_
+          decide +kernel
+        have cut69 : St P [967,601,127,61,31,3,5,7,43] [1201,487,307,223,11,13,241] 1933 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
+          decide +kernel
+        have cut70 : St P [601,127,61,31,3,5,7,43] [967,487,307,223,11,13,241] 1201 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1201 (by decide) ?_
+          decide +kernel
+        have cut76 : St P [127,61,31,3,5,7,43] [853,601,487,307,223,11,13,241] 505 → False := by
+          have cut71 : St P [1231,967,127,61,31,3,5,7,43] [853,601,487,307,223,11,13,241] 1231 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 1231 (by decide) ?_
+            decide +kernel
+          have cut72 : St P [1693,967,127,61,31,3,5,7,43] [1231,853,601,487,307,223,11,13,241] 1693 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 1693 (by decide) ?_
+            decide +kernel
+          have cut73 : St P [1777,967,127,61,31,3,5,7,43] [1693,1231,853,601,487,307,223,11,13,241] 1777 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 1777 (by decide) ?_
+            decide +kernel
+          have cut74 : St P [967,127,61,31,3,5,7,43] [1777,1693,1231,853,601,487,307,223,11,13,241] 1933 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
+            decide +kernel
+          have cut75 : St P [127,61,31,3,5,7,43] [1693,1231,967,853,601,487,307,223,11,13,241] 1009 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 1009 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut71 (coveredCons cut72 (coveredCons cut73 (coveredCons cut74 (coveredCons cut75 coveredNil))))) 55 _ _ 505 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut68 (coveredCons cut69 (coveredCons cut70 (coveredCons cut76 coveredNil)))) 55 _ _ 505 (by decide) ?_
+        decide +kernel
+      have cut79 : St P [223,61,31,3,5,7,43] [127,11,13,241] 445 → False := by
+        have cut78 : St P [223,61,31,3,5,7,43] [487,127,11,13,241] 889 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 889 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut78 coveredNil) 55 _ _ 445 (by decide) ?_
+        decide +kernel
+      have cut84 : St P [61,31,3,5,7,43] [223,127,11,13,241] 121 → False := by
+        have cut81 : St P [307,61,31,3,5,7,43] [223,127,11,13,241] 307 → False := by
+          have cut80 : St P [487,307,61,31,3,5,7,43] [223,127,11,13,241] 487 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 487 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut80 coveredNil) 55 _ _ 307 (by decide) ?_
+          decide +kernel
+        have cut82 : St P [487,61,31,3,5,7,43] [307,223,127,11,13,241] 487 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 487 (by decide) ?_
+          decide +kernel
+        have cut83 : St P [61,31,3,5,7,43] [601,487,307,223,127,11,13,241] 481 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 481 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut81 (coveredCons cut82 (coveredCons cut83 coveredNil))) 55 _ _ 121 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut29 (coveredCons cut45 (coveredCons cut62 (coveredCons cut64 (coveredCons cut67 (coveredCons cut77 (coveredCons cut79 (coveredCons cut84 coveredNil)))))))) 55 _ _ 121 (by decide) ?_
+      decide +kernel
+    have cut86 : St P [223,127,31,3,5,7,43] [61,11,13,241] 445 → False := by
+      refine chunk_sound C _ coveredNil 55 _ _ 445 (by decide) ?_
+      decide +kernel
+    have cut88 : St P [127,31,3,5,7,43] [223,61,11,13,241] 253 → False := by
+      have cut87 : St P [307,127,31,3,5,7,43] [223,61,11,13,241] 613 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 613 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut87 coveredNil) 55 _ _ 253 (by decide) ?_
+      decide +kernel
+    have cut89 : St P [31,3,5,7,43] [223,127,61,11,13,241] 241 → False := by
+      refine chunk_sound C _ coveredNil 55 _ _ 241 (by decide) ?_
+      decide +kernel
+    refine chunk_sound C _ (coveredCons cut85 (coveredCons cut86 (coveredCons cut88 (coveredCons cut89 coveredNil)))) 55 _ _ 17 (by decide) ?_
+    decide +kernel
+  refine chunk_sound C _ (coveredCons cut90 coveredNil) 55 _ _ 3 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem supply7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241] [11,13,223,307] 3 → False := by
-  refine chunk_sound C _ (coveredCons (supply7c303 C) coveredNil) 55 _ _ 3 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,1951,1783,3,5,7,31,43,61,127,241,223] [15607,11,13,487,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c1 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,1951,1783,3,5,7,31,43,61,127,241,223] [11,13,487,967] 8191 → False := by
-  refine chunk_sound C _ (coveredCons (with223c0 C) coveredNil) 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c2 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15607,8191,5323,1951,1783,3,5,7,31,43,61,127,241,223] [5503,11,13,487,967] 15607 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c3 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1951,1783,3,5,7,31,43,61,127,241,223] [15607,5503,11,13,487,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c4 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1951,1783,3,5,7,31,43,61,127,241,223] [8191,5503,11,13,487,967] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c5 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1951,1783,3,5,7,31,43,61,127,241,223] [11,13,487,967] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (with223c1 C) (coveredCons (with223c2 C) (coveredCons (with223c3 C) (coveredCons (with223c4 C) coveredNil)))) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c6 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,1951,1783,3,5,7,31,43,61,127,241,223] [5323,11,13,487,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15607,8191,1951,1783,3,5,7,31,43,61,127,241,223] [5503,5323,11,13,487,967] 15607 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c8 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1951,1783,3,5,7,31,43,61,127,241,223] [15607,5503,5323,11,13,487,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c9 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1783,3,5,7,31,43,61,127,241,223] [5323,11,13,487,967] 3901 → False := by
-  refine chunk_sound C _ (coveredCons (with223c6 C) (coveredCons (with223c7 C) (coveredCons (with223c8 C) coveredNil))) 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c10 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,2683,1783,3,5,7,31,43,61,127,241,223] [5503,1951,11,13,487,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c11 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,2683,1783,3,5,7,31,43,61,127,241,223] [1951,11,13,487,967] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (with223c10 C) coveredNil) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c12 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1783,3,5,7,31,43,61,127,241,223] [5503,5323,1951,11,13,487,967] 5365 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5365 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c13 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1783,3,5,7,31,43,61,127,241,223] [5323,1951,11,13,487,967] 2683 → False := by
-  refine chunk_sound C _ (coveredCons (with223c12 C) coveredNil) 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c14 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,1783,3,5,7,31,43,61,127,241,223] [15493,2683,1951,11,13,487,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c15 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5503,5323,1783,3,5,7,31,43,61,127,241,223] [2683,1951,11,13,487,967] 5503 → False := by
-  refine chunk_sound C _ (coveredCons (with223c14 C) coveredNil) 55 _ _ 5503 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c16 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1783,3,5,7,31,43,61,127,241,223] [15493,5503,2683,1951,11,13,487,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c17 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1783,3,5,7,31,43,61,127,241,223] [5503,2683,1951,11,13,487,967] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (with223c16 C) coveredNil) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c18 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,1783,3,5,7,31,43,61,127,241,223] [5323,2683,1951,11,13,487,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c19 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1783,3,5,7,31,43,61,127,241,223] [15493,5503,5323,2683,1951,11,13,487,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c20 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1783,3,5,7,31,43,61,127,241,223] [5503,5323,2683,1951,11,13,487,967] 7129 → False := by
-  refine chunk_sound C _ (coveredCons (with223c19 C) coveredNil) 55 _ _ 7129 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c21 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1783,3,5,7,31,43,61,127,241,223] [1951,11,13,487,967] 1783 → False := by
-  refine chunk_sound C _ (coveredCons (with223c11 C) (coveredCons (with223c13 C) (coveredCons (with223c15 C) (coveredCons (with223c17 C) (coveredCons (with223c18 C) (coveredCons (with223c20 C) coveredNil)))))) 55 _ _ 1783 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c22 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [9811,8191,5503,5323,1951,3,5,7,31,43,61,127,241,223] [1783,11,13,487,967] 9811 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c23 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,1951,3,5,7,31,43,61,127,241,223] [1783,11,13,487,967] 8191 → False := by
-  refine chunk_sound C _ (coveredCons (with223c22 C) coveredNil) 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c24 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [9811,8191,5323,1951,3,5,7,31,43,61,127,241,223] [5503,1783,11,13,487,967] 9811 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c25 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1951,3,5,7,31,43,61,127,241,223] [9811,5503,1783,11,13,487,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c26 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1951,3,5,7,31,43,61,127,241,223] [8191,5503,1783,11,13,487,967] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c27 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1951,3,5,7,31,43,61,127,241,223] [1783,11,13,487,967] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (with223c23 C) (coveredCons (with223c24 C) (coveredCons (with223c25 C) (coveredCons (with223c26 C) coveredNil)))) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c28 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,1951,3,5,7,31,43,61,127,241,223] [5323,1783,11,13,487,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c29 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [9811,8191,1951,3,5,7,31,43,61,127,241,223] [5503,5323,1783,11,13,487,967] 9811 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c30 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1951,3,5,7,31,43,61,127,241,223] [9811,5503,5323,1783,11,13,487,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c31 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,3,5,7,31,43,61,127,241,223] [8191,5503,5323,1783,11,13,487,967] 7801 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 7801 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c32 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,3,5,7,31,43,61,127,241,223] [5323,1783,11,13,487,967] 3901 → False := by
-  refine chunk_sound C _ (coveredCons (with223c28 C) (coveredCons (with223c29 C) (coveredCons (with223c30 C) (coveredCons (with223c31 C) coveredNil)))) 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c33 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5503,5323,2683,3,5,7,31,43,61,127,241,223] [1951,1783,11,13,487,967] 5503 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5503 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c34 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,2683,3,5,7,31,43,61,127,241,223] [5503,1951,1783,11,13,487,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c35 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5503,2683,3,5,7,31,43,61,127,241,223] [5323,1951,1783,11,13,487,967] 5503 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5503 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c36 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,2683,3,5,7,31,43,61,127,241,223] [5503,5323,1951,1783,11,13,487,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c37 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,3,5,7,31,43,61,127,241,223] [1951,1783,11,13,487,967] 2683 → False := by
-  refine chunk_sound C _ (coveredCons (with223c33 C) (coveredCons (with223c34 C) (coveredCons (with223c35 C) (coveredCons (with223c36 C) coveredNil)))) 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c38 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [9811,8191,5503,5323,3,5,7,31,43,61,127,241,223] [2683,1951,1783,11,13,487,967] 9811 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c39 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,3,5,7,31,43,61,127,241,223] [9811,2683,1951,1783,11,13,487,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c40 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [9811,8191,5323,3,5,7,31,43,61,127,241,223] [15493,5503,2683,1951,1783,11,13,487,967] 9811 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c41 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,3,5,7,31,43,61,127,241,223] [15493,9811,5503,2683,1951,1783,11,13,487,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c42 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,3,5,7,31,43,61,127,241,223] [5503,2683,1951,1783,11,13,487,967] 8191 → False := by
-  refine chunk_sound C _ (coveredCons (with223c40 C) (coveredCons (with223c41 C) coveredNil)) 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c43 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,3,5,7,31,43,61,127,241,223] [5503,2683,1951,1783,11,13,487,967] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (with223c42 C) coveredNil) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c44 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,3,5,7,31,43,61,127,241,223] [9811,5323,2683,1951,1783,11,13,487,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c45 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5503,3,5,7,31,43,61,127,241,223] [5323,2683,1951,1783,11,13,487,967] 5503 → False := by
-  refine chunk_sound C _ (coveredCons (with223c44 C) coveredNil) 55 _ _ 5503 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c46 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [9811,8191,3,5,7,31,43,61,127,241,223] [5503,5323,2683,1951,1783,11,13,487,967] 9811 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c47 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,223] [2683,1951,1783,11,13,487,967] 4097 → False := by
-  refine chunk_sound C _ (coveredCons (with223c38 C) (coveredCons (with223c39 C) (coveredCons (with223c43 C) (coveredCons (with223c45 C) (coveredCons (with223c46 C) coveredNil))))) 55 _ _ 4097 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with223c48 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,223] [11,13,487,967] 129 → False := by
-  refine chunk_sound C _ (coveredCons (with223c5 C) (coveredCons (with223c9 C) (coveredCons (with223c21 C) (coveredCons (with223c27 C) (coveredCons (with223c32 C) (coveredCons (with223c37 C) (coveredCons (with223c47 C) coveredNil))))))) 55 _ _ 129 (by decide) ?_
+  have cut303 : St P [3,5,7,31,43,61,127,241] [11,13,223,307] 9 → False := by
+    have cut204 : St P [1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 1201 → False := by
+      have cut198 : St P [1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 3865 → False := by
+        have cut189 : St P [5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 5323 → False := by
+          have cut145 : St P [15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 15583 → False := by
+            have cut60 : St P [58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 116641 → False := by
+              have cut9 : St P [466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 466567 → False := by
+                have cut0 : St P [720763,676147,524287,468421,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [11,13,223,307] 720763 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
+                  decide +kernel
+                have cut1 : St P [676147,524287,468421,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,11,13,223,307] 676147 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                  decide +kernel
+                have cut2 : St P [524287,468421,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,11,13,223,307] 524287 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                have cut3 : St P [676147,468421,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,11,13,223,307] 676147 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                  decide +kernel
+                have cut6 : St P [676147,524287,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,11,13,223,307] 676147 → False := by
+                  have cut4 : St P [1048573,720763,676147,524287,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,11,13,223,307] 1048573 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 1048573 (by decide) ?_
+                    decide +kernel
+                  have cut5 : St P [676147,524287,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,468421,11,13,223,307] 676147 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                    decide +kernel
+                  refine chunk_sound C _ (coveredCons cut4 (coveredCons cut5 coveredNil)) 55 _ _ 676147 (by decide) ?_
+                  decide +kernel
+                have cut7 : St P [524287,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,11,13,223,307] 524287 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                have cut8 : St P [676147,466567,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,468421,11,13,223,307] 676147 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut0 (coveredCons cut1 (coveredCons cut2 (coveredCons cut3 (coveredCons cut6 (coveredCons cut7 (coveredCons cut8 coveredNil))))))) 55 _ _ 466567 (by decide) ?_
+                decide +kernel
+              have cut18 : St P [234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,11,13,223,307] 468421 → False := by
+                have cut10 : St P [720763,676147,524287,468421,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,11,13,223,307] 720763 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
+                  decide +kernel
+                have cut11 : St P [676147,524287,468421,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,466567,11,13,223,307] 676147 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                  decide +kernel
+                have cut12 : St P [524287,468421,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,466567,11,13,223,307] 524287 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                have cut13 : St P [676147,468421,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,466567,11,13,223,307] 676147 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                  decide +kernel
+                have cut14 : St P [720763,676147,524287,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,466567,11,13,223,307] 720763 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
+                  decide +kernel
+                have cut15 : St P [676147,524287,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,468421,466567,11,13,223,307] 676147 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                  decide +kernel
+                have cut16 : St P [524287,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,466567,11,13,223,307] 524287 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                have cut17 : St P [676147,234211,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,468421,466567,11,13,223,307] 676147 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut10 (coveredCons cut11 (coveredCons cut12 (coveredCons cut13 (coveredCons cut14 (coveredCons cut15 (coveredCons cut16 (coveredCons cut17 coveredNil)))))))) 55 _ _ 468421 (by decide) ?_
+                decide +kernel
+              have cut24 : St P [131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,11,13,223,307] 262141 → False := by
+                have cut21 : St P [524287,466567,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,11,13,223,307] 524287 → False := by
+                  have cut19 : St P [720763,676147,524287,466567,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,11,13,223,307] 720763 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
+                    decide +kernel
+                  have cut20 : St P [676147,524287,466567,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,234211,11,13,223,307] 676147 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                    decide +kernel
+                  refine chunk_sound C _ (coveredCons cut19 (coveredCons cut20 coveredNil)) 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                have cut23 : St P [524287,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,11,13,223,307] 524287 → False := by
+                  have cut22 : St P [676147,524287,131071,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,11,13,223,307] 676147 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                    decide +kernel
+                  refine chunk_sound C _ (coveredCons cut22 coveredNil) 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut21 (coveredCons cut23 coveredNil)) 55 _ _ 262141 (by decide) ?_
+                decide +kernel
+              have cut29 : St P [466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,11,13,223,307] 466567 → False := by
+                have cut26 : St P [524287,468421,466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,11,13,223,307] 524287 → False := by
+                  have cut25 : St P [676147,524287,468421,466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,11,13,223,307] 676147 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                    decide +kernel
+                  refine chunk_sound C _ (coveredCons cut25 coveredNil) 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                have cut27 : St P [676147,524287,466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,131071,11,13,223,307] 676147 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                  decide +kernel
+                have cut28 : St P [524287,466567,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,131071,11,13,223,307] 524287 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut26 (coveredCons cut27 (coveredCons cut28 coveredNil))) 55 _ _ 466567 (by decide) ?_
+                decide +kernel
+              have cut34 : St P [234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,11,13,223,307] 468421 → False := by
+                have cut31 : St P [524287,468421,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,11,13,223,307] 524287 → False := by
+                  have cut30 : St P [676147,524287,468421,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,11,13,223,307] 676147 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                    decide +kernel
+                  refine chunk_sound C _ (coveredCons cut30 coveredNil) 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                have cut32 : St P [676147,524287,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,466567,131071,11,13,223,307] 676147 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                  decide +kernel
+                have cut33 : St P [524287,234211,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,466567,131071,11,13,223,307] 524287 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut31 (coveredCons cut32 (coveredCons cut33 coveredNil))) 55 _ _ 468421 (by decide) ?_
+                decide +kernel
+              have cut39 : St P [117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,11,13,223,307] 117127 → False := by
+                have cut36 : St P [524287,466567,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,11,13,223,307] 524287 → False := by
+                  have cut35 : St P [676147,524287,466567,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,11,13,223,307] 676147 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                    decide +kernel
+                  refine chunk_sound C _ (coveredCons cut35 coveredNil) 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                have cut38 : St P [117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,131071,11,13,223,307] 468505 → False := by
+                  have cut37 : St P [676147,524287,117127,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,131071,11,13,223,307] 676147 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                    decide +kernel
+                  refine chunk_sound C _ (coveredCons cut37 coveredNil) 55 _ _ 468505 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut36 (coveredCons cut38 coveredNil)) 55 _ _ 117127 (by decide) ?_
+                decide +kernel
+              have cut53 : St P [131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,11,13,223,307] 131071 → False := by
+                have cut44 : St P [466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,11,13,223,307] 466567 → False := by
+                  have cut41 : St P [524287,468421,466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,11,13,223,307] 524287 → False := by
+                    have cut40 : St P [676147,524287,468421,466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,11,13,223,307] 676147 → False := by
+                      refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                      decide +kernel
+                    refine chunk_sound C _ (coveredCons cut40 coveredNil) 55 _ _ 524287 (by decide) ?_
+                    decide +kernel
+                  have cut42 : St P [676147,524287,466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,117127,11,13,223,307] 676147 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                    decide +kernel
+                  have cut43 : St P [524287,466567,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,117127,11,13,223,307] 524287 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                    decide +kernel
+                  refine chunk_sound C _ (coveredCons cut41 (coveredCons cut42 (coveredCons cut43 coveredNil))) 55 _ _ 466567 (by decide) ?_
+                  decide +kernel
+                have cut49 : St P [234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,117127,11,13,223,307] 468421 → False := by
+                  have cut46 : St P [524287,468421,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,117127,11,13,223,307] 524287 → False := by
+                    have cut45 : St P [676147,524287,468421,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,117127,11,13,223,307] 676147 → False := by
+                      refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                      decide +kernel
+                    refine chunk_sound C _ (coveredCons cut45 coveredNil) 55 _ _ 524287 (by decide) ?_
+                    decide +kernel
+                  have cut47 : St P [676147,524287,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,466567,117127,11,13,223,307] 676147 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                    decide +kernel
+                  have cut48 : St P [524287,234211,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,468421,466567,117127,11,13,223,307] 524287 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                    decide +kernel
+                  refine chunk_sound C _ (coveredCons cut46 (coveredCons cut47 (coveredCons cut48 coveredNil))) 55 _ _ 468421 (by decide) ?_
+                  decide +kernel
+                have cut51 : St P [466567,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,117127,11,13,223,307] 466567 → False := by
+                  have cut50 : St P [676147,524287,466567,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,117127,11,13,223,307] 676147 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                    decide +kernel
+                  refine chunk_sound C _ (coveredCons cut50 coveredNil) 55 _ _ 466567 (by decide) ?_
+                  decide +kernel
+                have cut52 : St P [524287,131071,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,117127,11,13,223,307] 524287 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut44 (coveredCons cut49 (coveredCons cut51 (coveredCons cut52 coveredNil)))) 55 _ _ 131071 (by decide) ?_
+                decide +kernel
+              have cut54 : St P [468421,466567,234211,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,11,13,223,307] 468421 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                decide +kernel
+              have cut55 : St P [466567,234211,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,131071,117127,11,13,223,307] 466567 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
+                decide +kernel
+              have cut56 : St P [468421,234211,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,117127,11,13,223,307] 468421 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                decide +kernel
+              have cut57 : St P [234211,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,466567,131071,117127,11,13,223,307] 468421 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                decide +kernel
+              have cut58 : St P [466567,58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,117127,11,13,223,307] 466567 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
+                decide +kernel
+              have cut59 : St P [58321,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,131071,117127,11,13,223,307] 466561 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 466561 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut9 (coveredCons cut18 (coveredCons cut24 (coveredCons cut29 (coveredCons cut34 (coveredCons cut39 (coveredCons cut53 (coveredCons cut54 (coveredCons cut55 (coveredCons cut56 (coveredCons cut57 (coveredCons cut58 (coveredCons cut59 coveredNil))))))))))))) 55 _ _ 116641 (by decide) ?_
+              decide +kernel
+            have cut97 : St P [38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,11,13,223,307] 76861 → False := by
+              have cut62 : St P [493567,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,11,13,223,307] 493567 → False := by
+                have cut61 : St P [676147,524287,493567,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,11,13,223,307] 676147 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut61 coveredNil) 55 _ _ 493567 (by decide) ?_
+                decide +kernel
+              have cut67 : St P [468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,58321,11,13,223,307] 468421 → False := by
+                have cut63 : St P [720763,676147,524287,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,58321,11,13,223,307] 720763 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
+                  decide +kernel
+                have cut64 : St P [676147,524287,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [720763,493567,58321,11,13,223,307] 676147 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                  decide +kernel
+                have cut65 : St P [720763,524287,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,493567,58321,11,13,223,307] 720763 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 720763 (by decide) ?_
+                  decide +kernel
+                have cut66 : St P [676147,468421,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,58321,11,13,223,307] 676147 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut63 (coveredCons cut64 (coveredCons cut65 (coveredCons cut66 coveredNil)))) 55 _ _ 468421 (by decide) ?_
+                decide +kernel
+              have cut72 : St P [234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,58321,11,13,223,307] 468421 → False := by
+                have cut68 : St P [524287,493567,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,58321,11,13,223,307] 524287 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                have cut69 : St P [676147,524287,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,468421,58321,11,13,223,307] 676147 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 676147 (by decide) ?_
+                  decide +kernel
+                have cut70 : St P [524287,234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [676147,493567,468421,58321,11,13,223,307] 524287 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                have cut71 : St P [234211,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,468421,58321,11,13,223,307] 468421 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut68 (coveredCons cut69 (coveredCons cut70 (coveredCons cut71 coveredNil)))) 55 _ _ 468421 (by decide) ?_
+                decide +kernel
+              have cut73 : St P [493567,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,58321,11,13,223,307] 493567 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
+                decide +kernel
+              have cut74 : St P [524287,131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,234211,58321,11,13,223,307] 524287 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                decide +kernel
+              have cut75 : St P [131071,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,234211,58321,11,13,223,307] 524281 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 524281 (by decide) ?_
+                decide +kernel
+              have cut84 : St P [117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,58321,11,13,223,307] 117127 → False := by
+                have cut76 : St P [493567,468421,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,58321,11,13,223,307] 493567 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
+                  decide +kernel
+                have cut77 : St P [524287,468421,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,131071,58321,11,13,223,307] 524287 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                have cut78 : St P [468421,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,131071,58321,11,13,223,307] 468421 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                  decide +kernel
+                have cut79 : St P [493567,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,131071,58321,11,13,223,307] 493567 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
+                  decide +kernel
+                have cut80 : St P [524287,234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,468421,131071,58321,11,13,223,307] 524287 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                have cut81 : St P [234211,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,468421,131071,58321,11,13,223,307] 468421 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                  decide +kernel
+                have cut82 : St P [493567,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,58321,11,13,223,307] 493567 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
+                  decide +kernel
+                have cut83 : St P [524287,117127,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,234211,131071,58321,11,13,223,307] 524287 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut76 (coveredCons cut77 (coveredCons cut78 (coveredCons cut79 (coveredCons cut80 (coveredCons cut81 (coveredCons cut82 (coveredCons cut83 coveredNil)))))))) 55 _ _ 117127 (by decide) ?_
+                decide +kernel
+              have cut93 : St P [131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,11,13,223,307] 131071 → False := by
+                have cut85 : St P [493567,468421,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,11,13,223,307] 493567 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
+                  decide +kernel
+                have cut86 : St P [524287,468421,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,117127,58321,11,13,223,307] 524287 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                have cut87 : St P [468421,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,117127,58321,11,13,223,307] 468421 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                  decide +kernel
+                have cut88 : St P [493567,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,117127,58321,11,13,223,307] 493567 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
+                  decide +kernel
+                have cut89 : St P [524287,234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,468421,117127,58321,11,13,223,307] 524287 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                have cut90 : St P [234211,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [524287,493567,468421,117127,58321,11,13,223,307] 468421 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                  decide +kernel
+                have cut91 : St P [493567,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,117127,58321,11,13,223,307] 493567 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 493567 (by decide) ?_
+                  decide +kernel
+                have cut92 : St P [524287,131071,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,234211,117127,58321,11,13,223,307] 524287 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 524287 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut85 (coveredCons cut86 (coveredCons cut87 (coveredCons cut88 (coveredCons cut89 (coveredCons cut90 (coveredCons cut91 (coveredCons cut92 coveredNil)))))))) 55 _ _ 131071 (by decide) ?_
+                decide +kernel
+              have cut94 : St P [468421,234211,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,58321,11,13,223,307] 468421 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                decide +kernel
+              have cut95 : St P [234211,38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,131071,117127,58321,11,13,223,307] 468421 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                decide +kernel
+              have cut96 : St P [38431,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,117127,58321,11,13,223,307] 307441 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 307441 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut62 (coveredCons cut67 (coveredCons cut72 (coveredCons cut73 (coveredCons cut74 (coveredCons cut75 (coveredCons cut84 (coveredCons cut93 (coveredCons cut94 (coveredCons cut95 (coveredCons cut96 coveredNil))))))))))) 55 _ _ 76861 (by decide) ?_
+              decide +kernel
+            have cut127 : St P [16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,11,13,223,307] 32761 → False := by
+              have cut108 : St P [117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,11,13,223,307] 117127 → False := by
+                have cut98 : St P [468421,466567,234211,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,11,13,223,307] 468421 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                  decide +kernel
+                have cut99 : St P [466567,234211,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,38431,11,13,223,307] 466567 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
+                  decide +kernel
+                have cut100 : St P [468421,234211,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,38431,11,13,223,307] 468421 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                  decide +kernel
+                have cut101 : St P [234211,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,466567,38431,11,13,223,307] 468421 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                  decide +kernel
+                have cut102 : St P [466567,131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,38431,11,13,223,307] 466567 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
+                  decide +kernel
+                have cut103 : St P [131071,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,234211,38431,11,13,223,307] 524281 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 524281 (by decide) ?_
+                  decide +kernel
+                have cut105 : St P [466567,234211,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,38431,11,13,223,307] 466567 → False := by
+                  have cut104 : St P [468421,466567,234211,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,38431,11,13,223,307] 468421 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                    decide +kernel
+                  refine chunk_sound C _ (coveredCons cut104 coveredNil) 55 _ _ 466567 (by decide) ?_
+                  decide +kernel
+                have cut106 : St P [234211,117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,38431,11,13,223,307] 468421 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                  decide +kernel
+                have cut107 : St P [117127,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,38431,11,13,223,307] 234253 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 234253 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut98 (coveredCons cut99 (coveredCons cut100 (coveredCons cut101 (coveredCons cut102 (coveredCons cut103 (coveredCons cut105 (coveredCons cut106 (coveredCons cut107 coveredNil))))))))) 55 _ _ 117127 (by decide) ?_
+                decide +kernel
+              have cut110 : St P [466567,234211,131071,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,38431,11,13,223,307] 466567 → False := by
+                have cut109 : St P [468421,466567,234211,131071,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,38431,11,13,223,307] 468421 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut109 coveredNil) 55 _ _ 466567 (by decide) ?_
+                decide +kernel
+              have cut111 : St P [234211,131071,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,117127,38431,11,13,223,307] 468421 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                decide +kernel
+              have cut112 : St P [131071,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,117127,38431,11,13,223,307] 262141 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 262141 (by decide) ?_
+                decide +kernel
+              have cut113 : St P [466567,234211,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,38431,11,13,223,307] 466567 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
+                decide +kernel
+              have cut114 : St P [234211,58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,131071,117127,38431,11,13,223,307] 468421 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                decide +kernel
+              have cut115 : St P [58321,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [234211,131071,117127,38431,11,13,223,307] 466561 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 466561 (by decide) ?_
+                decide +kernel
+              have cut126 : St P [16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,11,13,223,307] 65521 → False := by
+                have cut120 : St P [131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,11,13,223,307] 131071 → False := by
+                  have cut118 : St P [234211,131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,11,13,223,307] 468421 → False := by
+                    have cut116 : St P [468421,234211,131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,58321,38431,11,13,223,307] 468421 → False := by
+                      refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                      decide +kernel
+                    have cut117 : St P [234211,131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,468421,58321,38431,11,13,223,307] 468421 → False := by
+                      refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                      decide +kernel
+                    refine chunk_sound C _ (coveredCons cut116 (coveredCons cut117 coveredNil)) 55 _ _ 468421 (by decide) ?_
+                    decide +kernel
+                  have cut119 : St P [131071,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,234211,58321,38431,11,13,223,307] 524281 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 524281 (by decide) ?_
+                    decide +kernel
+                  refine chunk_sound C _ (coveredCons cut118 (coveredCons cut119 coveredNil)) 55 _ _ 131071 (by decide) ?_
+                  decide +kernel
+                have cut123 : St P [117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,58321,38431,11,13,223,307] 117127 → False := by
+                  have cut121 : St P [468421,234211,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,131071,58321,38431,11,13,223,307] 468421 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                    decide +kernel
+                  have cut122 : St P [234211,117127,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [468421,131071,58321,38431,11,13,223,307] 468421 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                    decide +kernel
+                  refine chunk_sound C _ (coveredCons cut121 (coveredCons cut122 coveredNil)) 55 _ _ 117127 (by decide) ?_
+                  decide +kernel
+                have cut125 : St P [234211,131071,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,38431,11,13,223,307] 468421 → False := by
+                  have cut124 : St P [468421,234211,131071,16381,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [493567,117127,58321,38431,11,13,223,307] 468421 → False := by
+                    refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                    decide +kernel
+                  refine chunk_sound C _ (coveredCons cut124 coveredNil) 55 _ _ 468421 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut120 (coveredCons cut123 (coveredCons cut125 coveredNil))) 55 _ _ 65521 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut108 (coveredCons cut110 (coveredCons cut111 (coveredCons cut112 (coveredCons cut113 (coveredCons cut114 (coveredCons cut115 (coveredCons cut126 coveredNil)))))))) 55 _ _ 32761 (by decide) ?_
+              decide +kernel
+            have cut129 : St P [131071,117127,58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,11,13,223,307] 131071 → False := by
+              have cut128 : St P [466567,262111,234211,131071,117127,58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,11,13,223,307] 466567 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut128 coveredNil) 55 _ _ 131071 (by decide) ?_
+              decide +kernel
+            have cut130 : St P [117127,58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,16381,11,13,223,307] 117127 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 117127 (by decide) ?_
+              decide +kernel
+            have cut131 : St P [131071,58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,16381,11,13,223,307] 131071 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+              decide +kernel
+            have cut132 : St P [58321,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,16381,11,13,223,307] 116641 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 116641 (by decide) ?_
+              decide +kernel
+            have cut134 : St P [117127,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,16381,11,13,223,307] 117127 → False := by
+              have cut133 : St P [131071,117127,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,16381,11,13,223,307] 131071 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut133 coveredNil) 55 _ _ 117127 (by decide) ?_
+              decide +kernel
+            have cut136 : St P [38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,16381,11,13,223,307] 76861 → False := by
+              have cut135 : St P [131071,38431,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,16381,11,13,223,307] 131071 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut135 coveredNil) 55 _ _ 76861 (by decide) ?_
+              decide +kernel
+            have cut144 : St P [15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,16381,11,13,223,307] 31165 → False := by
+              have cut137 : St P [131071,117127,58321,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,16381,11,13,223,307] 131071 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+                decide +kernel
+              have cut138 : St P [117127,58321,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,38431,16381,11,13,223,307] 117127 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 117127 (by decide) ?_
+                decide +kernel
+              have cut139 : St P [131071,58321,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,38431,16381,11,13,223,307] 131071 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+                decide +kernel
+              have cut140 : St P [58321,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,38431,16381,11,13,223,307] 116641 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 116641 (by decide) ?_
+                decide +kernel
+              have cut142 : St P [117127,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,16381,11,13,223,307] 117127 → False := by
+                have cut141 : St P [131071,117127,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,16381,11,13,223,307] 131071 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut141 coveredNil) 55 _ _ 117127 (by decide) ?_
+                decide +kernel
+              have cut143 : St P [131071,15583,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,58321,38431,16381,11,13,223,307] 131071 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut137 (coveredCons cut138 (coveredCons cut139 (coveredCons cut140 (coveredCons cut142 (coveredCons cut143 coveredNil)))))) 55 _ _ 31165 (by decide) ?_
+              decide +kernel
+            refine chunk_sound C _ (coveredCons cut60 (coveredCons cut97 (coveredCons cut127 (coveredCons cut129 (coveredCons cut130 (coveredCons cut131 (coveredCons cut132 (coveredCons cut134 (coveredCons cut136 (coveredCons cut144 coveredNil)))))))))) 55 _ _ 15583 (by decide) ?_
+            decide +kernel
+          have cut169 : St P [16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,11,13,223,307] 32761 → False := by
+            have cut148 : St P [117127,85711,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,11,13,223,307] 117127 → False := by
+              have cut146 : St P [466567,234211,131071,117127,85711,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,11,13,223,307] 466567 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 466567 (by decide) ?_
+                decide +kernel
+              have cut147 : St P [234211,131071,117127,85711,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [466567,15583,11,13,223,307] 468421 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 468421 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut146 (coveredCons cut147 coveredNil)) 55 _ _ 117127 (by decide) ?_
+              decide +kernel
+            have cut149 : St P [85711,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,15583,11,13,223,307] 85711 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
+              decide +kernel
+            have cut150 : St P [131071,117127,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,15583,11,13,223,307] 131071 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+              decide +kernel
+            have cut151 : St P [117127,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,85711,15583,11,13,223,307] 117127 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 117127 (by decide) ?_
+              decide +kernel
+            have cut152 : St P [131071,58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,85711,15583,11,13,223,307] 131071 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+              decide +kernel
+            have cut153 : St P [58321,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [131071,117127,85711,15583,11,13,223,307] 233281 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 233281 (by decide) ?_
+              decide +kernel
+            have cut154 : St P [85711,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,15583,11,13,223,307] 85711 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
+              decide +kernel
+            have cut158 : St P [38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,15583,11,13,223,307] 76861 → False := by
+              have cut156 : St P [117127,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,15583,11,13,223,307] 117127 → False := by
+                have cut155 : St P [131071,117127,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,15583,11,13,223,307] 131071 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut155 coveredNil) 55 _ _ 117127 (by decide) ?_
+                decide +kernel
+              have cut157 : St P [131071,38431,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,85711,58321,15583,11,13,223,307] 131071 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut156 (coveredCons cut157 coveredNil)) 55 _ _ 76861 (by decide) ?_
+              decide +kernel
+            have cut163 : St P [58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,15583,11,13,223,307] 58321 → False := by
+              have cut160 : St P [85711,58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,15583,11,13,223,307] 85711 → False := by
+                have cut159 : St P [117127,85711,58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,15583,11,13,223,307] 117127 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 117127 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut159 coveredNil) 55 _ _ 85711 (by decide) ?_
+                decide +kernel
+              have cut161 : St P [131071,117127,58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,38431,15583,11,13,223,307] 131071 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+                decide +kernel
+              have cut162 : St P [58321,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,85711,38431,15583,11,13,223,307] 116641 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 116641 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut160 (coveredCons cut161 (coveredCons cut162 coveredNil))) 55 _ _ 58321 (by decide) ?_
+              decide +kernel
+            have cut168 : St P [16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,15583,11,13,223,307] 65521 → False := by
+              have cut164 : St P [85711,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,15583,11,13,223,307] 85711 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
+                decide +kernel
+              have cut166 : St P [117127,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,38431,15583,11,13,223,307] 117127 → False := by
+                have cut165 : St P [131071,117127,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,38431,15583,11,13,223,307] 131071 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut165 coveredNil) 55 _ _ 117127 (by decide) ?_
+                decide +kernel
+              have cut167 : St P [131071,16381,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,85711,58321,38431,15583,11,13,223,307] 131071 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut164 (coveredCons cut166 (coveredCons cut167 coveredNil))) 55 _ _ 65521 (by decide) ?_
+              decide +kernel
+            refine chunk_sound C _ (coveredCons cut148 (coveredCons cut149 (coveredCons cut150 (coveredCons cut151 (coveredCons cut152 (coveredCons cut153 (coveredCons cut154 (coveredCons cut158 (coveredCons cut163 (coveredCons cut168 coveredNil)))))))))) 55 _ _ 32761 (by decide) ?_
+            decide +kernel
+          have cut179 : St P [38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,11,13,223,307] 38431 → False := by
+            have cut175 : St P [58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,11,13,223,307] 58321 → False := by
+              have cut171 : St P [117127,85711,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,11,13,223,307] 117127 → False := by
+                have cut170 : St P [131071,117127,85711,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,11,13,223,307] 131071 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut170 coveredNil) 55 _ _ 117127 (by decide) ?_
+                decide +kernel
+              have cut172 : St P [85711,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [117127,16381,15583,11,13,223,307] 85711 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
+                decide +kernel
+              have cut174 : St P [117127,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,16381,15583,11,13,223,307] 117127 → False := by
+                have cut173 : St P [131071,117127,58321,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,16381,15583,11,13,223,307] 131071 → False := by
+                  refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+                  decide +kernel
+                refine chunk_sound C _ (coveredCons cut173 coveredNil) 55 _ _ 117127 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut171 (coveredCons cut172 (coveredCons cut174 coveredNil))) 55 _ _ 58321 (by decide) ?_
+              decide +kernel
+            have cut176 : St P [117127,85711,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,16381,15583,11,13,223,307] 117127 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 117127 (by decide) ?_
+              decide +kernel
+            have cut178 : St P [38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,16381,15583,11,13,223,307] 76861 → False := by
+              have cut177 : St P [131071,117127,38431,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,16381,15583,11,13,223,307] 131071 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 131071 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut177 coveredNil) 55 _ _ 76861 (by decide) ?_
+              decide +kernel
+            refine chunk_sound C _ (coveredCons cut175 (coveredCons cut176 (coveredCons cut178 coveredNil))) 55 _ _ 38431 (by decide) ?_
+            decide +kernel
+          have cut180 : St P [85711,58321,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,16381,15583,11,13,223,307] 85711 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
+            decide +kernel
+          have cut181 : St P [58321,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,38431,16381,15583,11,13,223,307] 116641 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 116641 (by decide) ?_
+            decide +kernel
+          have cut182 : St P [85711,8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,38431,16381,15583,11,13,223,307] 85711 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 85711 (by decide) ?_
+            decide +kernel
+          have cut183 : St P [8191,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [85711,58321,38431,16381,15583,11,13,223,307] 65521 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 65521 (by decide) ?_
+            decide +kernel
+          have cut184 : St P [38431,15583,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [8191,11,13,223,307] 38431 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 38431 (by decide) ?_
+            decide +kernel
+          have cut185 : St P [15583,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,8191,11,13,223,307] 31165 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 31165 (by decide) ?_
+            decide +kernel
+          have cut187 : St P [38431,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,8191,11,13,223,307] 38431 → False := by
+            have cut186 : St P [38431,5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [58321,15583,8191,11,13,223,307] 76861 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 76861 (by decide) ?_
+              decide +kernel
+            refine chunk_sound C _ (coveredCons cut186 coveredNil) 55 _ _ 38431 (by decide) ?_
+            decide +kernel
+          have cut188 : St P [5323,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,15583,8191,11,13,223,307] 42577 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 42577 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut145 (coveredCons cut169 (coveredCons cut179 (coveredCons cut180 (coveredCons cut181 (coveredCons cut182 (coveredCons cut183 (coveredCons cut184 (coveredCons cut185 (coveredCons cut187 (coveredCons cut188 coveredNil))))))))))) 55 _ _ 5323 (by decide) ?_
+          decide +kernel
+        have cut190 : St P [38431,16381,15583,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [5323,11,13,223,307] 38431 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 38431 (by decide) ?_
+          decide +kernel
+        have cut191 : St P [16381,15583,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,5323,11,13,223,307] 32761 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 32761 (by decide) ?_
+          decide +kernel
+        have cut192 : St P [15583,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,5323,11,13,223,307] 15583 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 15583 (by decide) ?_
+          decide +kernel
+        have cut193 : St P [38431,16381,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,5323,11,13,223,307] 38431 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 38431 (by decide) ?_
+          decide +kernel
+        have cut194 : St P [16381,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [38431,15583,5323,11,13,223,307] 32761 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 32761 (by decide) ?_
+          decide +kernel
+        have cut196 : St P [8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,5323,11,13,223,307] 16381 → False := by
+          have cut195 : St P [38431,8191,1933,1201,967,601,487,3,5,7,31,43,61,127,241] [16381,15583,5323,11,13,223,307] 38431 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 38431 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut195 coveredNil) 55 _ _ 16381 (by decide) ?_
+          decide +kernel
+        have cut197 : St P [1933,1201,967,601,487,3,5,7,31,43,61,127,241] [8191,5323,11,13,223,307] 15457 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 15457 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut189 (coveredCons cut190 (coveredCons cut191 (coveredCons cut192 (coveredCons cut193 (coveredCons cut194 (coveredCons cut196 (coveredCons cut197 coveredNil)))))))) 55 _ _ 3865 (by decide) ?_
+        decide +kernel
+      have cut199 : St P [15583,8191,5323,1201,967,601,487,3,5,7,31,43,61,127,241] [1933,11,13,223,307] 15583 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 15583 (by decide) ?_
+        decide +kernel
+      have cut200 : St P [8191,5323,1201,967,601,487,3,5,7,31,43,61,127,241] [15583,1933,11,13,223,307] 16381 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+        decide +kernel
+      have cut201 : St P [5323,1201,967,601,487,3,5,7,31,43,61,127,241] [8191,1933,11,13,223,307] 5323 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut203 : St P [8191,1201,967,601,487,3,5,7,31,43,61,127,241] [5323,1933,11,13,223,307] 8191 → False := by
+        have cut202 : St P [15583,8191,1201,967,601,487,3,5,7,31,43,61,127,241] [5323,1933,11,13,223,307] 15583 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 15583 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut202 coveredNil) 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut198 (coveredCons cut199 (coveredCons cut200 (coveredCons cut201 (coveredCons cut203 coveredNil))))) 55 _ _ 1201 (by decide) ?_
+      decide +kernel
+    have cut208 : St P [1933,967,601,487,3,5,7,31,43,61,127,241] [1201,11,13,223,307] 3865 → False := by
+      have cut206 : St P [8191,5323,1933,967,601,487,3,5,7,31,43,61,127,241] [1201,11,13,223,307] 8191 → False := by
+        have cut205 : St P [15583,8191,5323,1933,967,601,487,3,5,7,31,43,61,127,241] [1201,11,13,223,307] 15583 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 15583 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut205 coveredNil) 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut207 : St P [8191,1933,967,601,487,3,5,7,31,43,61,127,241] [5323,1201,11,13,223,307] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut206 (coveredCons cut207 coveredNil)) 55 _ _ 3865 (by decide) ?_
+      decide +kernel
+    have cut211 : St P [967,601,487,3,5,7,31,43,61,127,241] [1933,1201,11,13,223,307] 3865 → False := by
+      have cut209 : St P [8191,5323,967,601,487,3,5,7,31,43,61,127,241] [1933,1201,11,13,223,307] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut210 : St P [8191,967,601,487,3,5,7,31,43,61,127,241] [5323,1933,1201,11,13,223,307] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut209 (coveredCons cut210 coveredNil)) 55 _ _ 3865 (by decide) ?_
+      decide +kernel
+    have cut213 : St P [601,487,3,5,7,31,43,61,127,241] [967,11,13,223,307] 1201 → False := by
+      have cut212 : St P [1201,601,487,3,5,7,31,43,61,127,241] [967,11,13,223,307] 4801 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 4801 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut212 coveredNil) 55 _ _ 1201 (by decide) ?_
+      decide +kernel
+    have cut246 : St P [487,3,5,7,31,43,61,127,241] [601,11,13,223,307] 487 → False := by
+      have cut215 : St P [5323,1933,1231,967,487,3,5,7,31,43,61,127,241] [601,11,13,223,307] 5323 → False := by
+        have cut214 : St P [8191,5323,1933,1231,967,487,3,5,7,31,43,61,127,241] [5503,601,11,13,223,307] 8191 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut214 coveredNil) 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut217 : St P [1933,1231,967,487,3,5,7,31,43,61,127,241] [5323,601,11,13,223,307] 3865 → False := by
+        have cut216 : St P [8191,1933,1231,967,487,3,5,7,31,43,61,127,241] [5503,5323,601,11,13,223,307] 8191 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut216 coveredNil) 55 _ _ 3865 (by decide) ?_
+        decide +kernel
+      have cut218 : St P [5323,1231,967,487,3,5,7,31,43,61,127,241] [1933,601,11,13,223,307] 5323 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut219 : St P [1231,967,487,3,5,7,31,43,61,127,241] [5323,1933,601,11,13,223,307] 4921 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 4921 (by decide) ?_
+        decide +kernel
+      have cut224 : St P [1693,967,487,3,5,7,31,43,61,127,241] [1231,601,11,13,223,307] 1693 → False := by
+        have cut221 : St P [5323,1933,1693,967,487,3,5,7,31,43,61,127,241] [1231,601,11,13,223,307] 5323 → False := by
+          have cut220 : St P [8191,5323,1933,1693,967,487,3,5,7,31,43,61,127,241] [5503,1231,601,11,13,223,307] 8191 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut220 coveredNil) 55 _ _ 5323 (by decide) ?_
+          decide +kernel
+        have cut222 : St P [1933,1693,967,487,3,5,7,31,43,61,127,241] [5323,1231,601,11,13,223,307] 3865 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
+          decide +kernel
+        have cut223 : St P [5323,1693,967,487,3,5,7,31,43,61,127,241] [1933,1231,601,11,13,223,307] 5323 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut221 (coveredCons cut222 (coveredCons cut223 coveredNil))) 55 _ _ 1693 (by decide) ?_
+        decide +kernel
+      have cut228 : St P [1777,967,487,3,5,7,31,43,61,127,241] [1693,1231,601,11,13,223,307] 1777 → False := by
+        have cut226 : St P [1933,1777,967,487,3,5,7,31,43,61,127,241] [1693,1231,601,11,13,223,307] 3865 → False := by
+          have cut225 : St P [5323,1933,1777,967,487,3,5,7,31,43,61,127,241] [1693,1231,601,11,13,223,307] 5323 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut225 coveredNil) 55 _ _ 3865 (by decide) ?_
+          decide +kernel
+        have cut227 : St P [5323,1777,967,487,3,5,7,31,43,61,127,241] [1933,1693,1231,601,11,13,223,307] 5323 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut226 (coveredCons cut227 coveredNil)) 55 _ _ 1777 (by decide) ?_
+        decide +kernel
+      have cut239 : St P [967,487,3,5,7,31,43,61,127,241] [1777,1693,1231,601,11,13,223,307] 1933 → False := by
+        have cut230 : St P [3373,1933,967,487,3,5,7,31,43,61,127,241] [1777,1693,1231,601,11,13,223,307] 3373 → False := by
+          have cut229 : St P [5323,3373,1933,967,487,3,5,7,31,43,61,127,241] [1777,1693,1231,601,11,13,223,307] 5323 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut229 coveredNil) 55 _ _ 3373 (by decide) ?_
+          decide +kernel
+        have cut232 : St P [3583,1933,967,487,3,5,7,31,43,61,127,241] [3373,1777,1693,1231,601,11,13,223,307] 3583 → False := by
+          have cut231 : St P [5323,3583,1933,967,487,3,5,7,31,43,61,127,241] [3373,1777,1693,1231,601,11,13,223,307] 5323 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut231 coveredNil) 55 _ _ 3583 (by decide) ?_
+          decide +kernel
+        have cut233 : St P [5323,1933,967,487,3,5,7,31,43,61,127,241] [5503,3583,3373,1777,1693,1231,601,11,13,223,307] 5323 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+          decide +kernel
+        have cut234 : St P [1933,967,487,3,5,7,31,43,61,127,241] [5323,3583,3373,1777,1693,1231,601,11,13,223,307] 3865 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
+          decide +kernel
+        have cut235 : St P [3373,967,487,3,5,7,31,43,61,127,241] [1933,1777,1693,1231,601,11,13,223,307] 3373 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 3373 (by decide) ?_
+          decide +kernel
+        have cut236 : St P [3583,967,487,3,5,7,31,43,61,127,241] [3373,1933,1777,1693,1231,601,11,13,223,307] 3583 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 3583 (by decide) ?_
+          decide +kernel
+        have cut237 : St P [5323,967,487,3,5,7,31,43,61,127,241] [3583,3373,1933,1777,1693,1231,601,11,13,223,307] 5323 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+          decide +kernel
+        have cut238 : St P [967,487,3,5,7,31,43,61,127,241] [5323,3583,3373,1933,1777,1693,1231,601,11,13,223,307] 3865 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut230 (coveredCons cut232 (coveredCons cut233 (coveredCons cut234 (coveredCons cut235 (coveredCons cut236 (coveredCons cut237 (coveredCons cut238 coveredNil)))))))) 55 _ _ 1933 (by decide) ?_
+        decide +kernel
+      have cut240 : St P [1231,487,3,5,7,31,43,61,127,241] [967,601,11,13,223,307] 4921 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 4921 (by decide) ?_
+        decide +kernel
+      have cut241 : St P [1693,487,3,5,7,31,43,61,127,241] [1231,967,601,11,13,223,307] 3385 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 3385 (by decide) ?_
+        decide +kernel
+      have cut242 : St P [1777,487,3,5,7,31,43,61,127,241] [1693,1231,967,601,11,13,223,307] 3553 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 3553 (by decide) ?_
+        decide +kernel
+      have cut245 : St P [487,3,5,7,31,43,61,127,241] [1777,1693,1231,967,601,11,13,223,307] 1945 → False := by
+        have cut243 : St P [3583,487,3,5,7,31,43,61,127,241] [3373,1777,1693,1231,967,601,11,13,223,307] 3583 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 3583 (by decide) ?_
+          decide +kernel
+        have cut244 : St P [487,3,5,7,31,43,61,127,241] [3583,3373,1777,1693,1231,967,601,11,13,223,307] 1945 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1945 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut243 (coveredCons cut244 coveredNil)) 55 _ _ 1945 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut215 (coveredCons cut217 (coveredCons cut218 (coveredCons cut219 (coveredCons cut224 (coveredCons cut228 (coveredCons cut239 (coveredCons cut240 (coveredCons cut241 (coveredCons cut242 (coveredCons cut245 coveredNil))))))))))) 55 _ _ 487 (by decide) ?_
+      decide +kernel
+    have cut302 : St P [3,5,7,31,43,61,127,241] [487,11,13,223,307] 257 → False := by
+      have cut247 : St P [1951,1933,1201,967,601,3,5,7,31,43,61,127,241] [487,11,13,223,307] 3901 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
+        decide +kernel
+      have cut249 : St P [1933,1201,967,601,3,5,7,31,43,61,127,241] [1951,487,11,13,223,307] 1933 → False := by
+        have cut248 : St P [1933,1201,967,601,3,5,7,31,43,61,127,241] [2683,1951,487,11,13,223,307] 1933 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut248 coveredNil) 55 _ _ 1933 (by decide) ?_
+        decide +kernel
+      have cut250 : St P [1951,1201,967,601,3,5,7,31,43,61,127,241] [1933,487,11,13,223,307] 1951 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 1951 (by decide) ?_
+        decide +kernel
+      have cut251 : St P [1201,967,601,3,5,7,31,43,61,127,241] [1951,1933,487,11,13,223,307] 2401 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 2401 (by decide) ?_
+        decide +kernel
+      have cut255 : St P [967,601,3,5,7,31,43,61,127,241] [1201,487,11,13,223,307] 1933 → False := by
+        have cut252 : St P [1951,1933,967,601,3,5,7,31,43,61,127,241] [1201,487,11,13,223,307] 3901 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
+          decide +kernel
+        have cut253 : St P [1933,967,601,3,5,7,31,43,61,127,241] [1951,1201,487,11,13,223,307] 1933 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
+          decide +kernel
+        have cut254 : St P [967,601,3,5,7,31,43,61,127,241] [1951,1933,1201,487,11,13,223,307] 1933 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut252 (coveredCons cut253 (coveredCons cut254 coveredNil))) 55 _ _ 1933 (by decide) ?_
+        decide +kernel
+      have cut258 : St P [601,3,5,7,31,43,61,127,241] [967,487,11,13,223,307] 1201 → False := by
+        have cut256 : St P [1201,601,3,5,7,31,43,61,127,241] [1951,967,487,11,13,223,307] 2401 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 2401 (by decide) ?_
+          decide +kernel
+        have cut257 : St P [601,3,5,7,31,43,61,127,241] [1951,1201,967,487,11,13,223,307] 2401 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 2401 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut256 (coveredCons cut257 coveredNil)) 55 _ _ 1201 (by decide) ?_
+        decide +kernel
+      have cut262 : St P [853,3,5,7,31,43,61,127,241] [601,487,11,13,223,307] 853 → False := by
+        have cut260 : St P [1933,967,853,3,5,7,31,43,61,127,241] [601,487,11,13,223,307] 3865 → False := by
+          have cut259 : St P [5323,1933,967,853,3,5,7,31,43,61,127,241] [601,487,11,13,223,307] 5323 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut259 coveredNil) 55 _ _ 3865 (by decide) ?_
+          decide +kernel
+        have cut261 : St P [5323,967,853,3,5,7,31,43,61,127,241] [1933,601,487,11,13,223,307] 5323 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut260 (coveredCons cut261 coveredNil)) 55 _ _ 853 (by decide) ?_
+        decide +kernel
+      have cut301 : St P [3,5,7,31,43,61,127,241] [853,601,487,11,13,223,307] 513 → False := by
+        have cut263 : St P [1951,1933,1231,967,3,5,7,31,43,61,127,241] [853,601,487,11,13,223,307] 3901 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
+          decide +kernel
+        have cut264 : St P [2683,1933,1231,967,3,5,7,31,43,61,127,241] [1951,853,601,487,11,13,223,307] 2683 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
+          decide +kernel
+        have cut265 : St P [1933,1231,967,3,5,7,31,43,61,127,241] [2683,1951,853,601,487,11,13,223,307] 3865 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
+          decide +kernel
+        have cut266 : St P [1951,1231,967,3,5,7,31,43,61,127,241] [1933,853,601,487,11,13,223,307] 3901 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
+          decide +kernel
+        have cut267 : St P [2683,1231,967,3,5,7,31,43,61,127,241] [1951,1933,853,601,487,11,13,223,307] 2683 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
+          decide +kernel
+        have cut268 : St P [1231,967,3,5,7,31,43,61,127,241] [2683,1951,1933,853,601,487,11,13,223,307] 2461 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 2461 (by decide) ?_
+          decide +kernel
+        have cut295 : St P [967,3,5,7,31,43,61,127,241] [1231,853,601,487,11,13,223,307] 967 → False := by
+          have cut269 : St P [1951,1933,1693,967,3,5,7,31,43,61,127,241] [1231,853,601,487,11,13,223,307] 3901 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
+            decide +kernel
+          have cut270 : St P [2683,1933,1693,967,3,5,7,31,43,61,127,241] [1951,1231,853,601,487,11,13,223,307] 2683 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
+            decide +kernel
+          have cut271 : St P [1933,1693,967,3,5,7,31,43,61,127,241] [2683,1951,1231,853,601,487,11,13,223,307] 3865 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3865 (by decide) ?_
+            decide +kernel
+          have cut272 : St P [1951,1693,967,3,5,7,31,43,61,127,241] [1933,1231,853,601,487,11,13,223,307] 3901 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
+            decide +kernel
+          have cut274 : St P [1693,967,3,5,7,31,43,61,127,241] [1951,1933,1231,853,601,487,11,13,223,307] 1693 → False := by
+            have cut273 : St P [2683,1693,967,3,5,7,31,43,61,127,241] [1951,1933,1231,853,601,487,11,13,223,307] 2683 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
+              decide +kernel
+            refine chunk_sound C _ (coveredCons cut273 coveredNil) 55 _ _ 1693 (by decide) ?_
+            decide +kernel
+          have cut275 : St P [1951,1933,1777,967,3,5,7,31,43,61,127,241] [1693,1231,853,601,487,11,13,223,307] 3901 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
+            decide +kernel
+          have cut277 : St P [1933,1777,967,3,5,7,31,43,61,127,241] [1951,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
+            have cut276 : St P [2683,1933,1777,967,3,5,7,31,43,61,127,241] [1951,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
+              decide +kernel
+            refine chunk_sound C _ (coveredCons cut276 coveredNil) 55 _ _ 1933 (by decide) ?_
+            decide +kernel
+          have cut280 : St P [1777,967,3,5,7,31,43,61,127,241] [1933,1693,1231,853,601,487,11,13,223,307] 1777 → False := by
+            have cut279 : St P [1777,967,3,5,7,31,43,61,127,241] [1951,1933,1693,1231,853,601,487,11,13,223,307] 1777 → False := by
+              have cut278 : St P [2683,1777,967,3,5,7,31,43,61,127,241] [1951,1933,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut278 coveredNil) 55 _ _ 1777 (by decide) ?_
+              decide +kernel
+            refine chunk_sound C _ (coveredCons cut279 coveredNil) 55 _ _ 1777 (by decide) ?_
+            decide +kernel
+          have cut281 : St P [3373,1951,1933,967,3,5,7,31,43,61,127,241] [1777,1693,1231,853,601,487,11,13,223,307] 3373 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3373 (by decide) ?_
+            decide +kernel
+          have cut282 : St P [3583,1951,1933,967,3,5,7,31,43,61,127,241] [3373,1777,1693,1231,853,601,487,11,13,223,307] 3583 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3583 (by decide) ?_
+            decide +kernel
+          have cut283 : St P [1951,1933,967,3,5,7,31,43,61,127,241] [3583,3373,1777,1693,1231,853,601,487,11,13,223,307] 3901 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 3901 (by decide) ?_
+            decide +kernel
+          have cut288 : St P [1933,967,3,5,7,31,43,61,127,241] [1951,1777,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
+            have cut285 : St P [2683,1933,967,3,5,7,31,43,61,127,241] [3373,1951,1777,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
+              have cut284 : St P [2683,1933,967,3,5,7,31,43,61,127,241] [3583,3373,1951,1777,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut284 coveredNil) 55 _ _ 2683 (by decide) ?_
+              decide +kernel
+            have cut287 : St P [1933,967,3,5,7,31,43,61,127,241] [2683,1951,1777,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
+              have cut286 : St P [1933,967,3,5,7,31,43,61,127,241] [3583,3373,2683,1951,1777,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut286 coveredNil) 55 _ _ 1933 (by decide) ?_
+              decide +kernel
+            refine chunk_sound C _ (coveredCons cut285 (coveredCons cut287 coveredNil)) 55 _ _ 1933 (by decide) ?_
+            decide +kernel
+          have cut294 : St P [967,3,5,7,31,43,61,127,241] [1933,1777,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
+            have cut290 : St P [1951,967,3,5,7,31,43,61,127,241] [1933,1777,1693,1231,853,601,487,11,13,223,307] 1951 → False := by
+              have cut289 : St P [1951,967,3,5,7,31,43,61,127,241] [3583,3373,1933,1777,1693,1231,853,601,487,11,13,223,307] 1951 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 1951 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut289 coveredNil) 55 _ _ 1951 (by decide) ?_
+              decide +kernel
+            have cut292 : St P [2683,967,3,5,7,31,43,61,127,241] [1951,1933,1777,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
+              have cut291 : St P [2683,967,3,5,7,31,43,61,127,241] [3583,3373,1951,1933,1777,1693,1231,853,601,487,11,13,223,307] 2683 → False := by
+                refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
+                decide +kernel
+              refine chunk_sound C _ (coveredCons cut291 coveredNil) 55 _ _ 2683 (by decide) ?_
+              decide +kernel
+            have cut293 : St P [967,3,5,7,31,43,61,127,241] [3373,2683,1951,1933,1777,1693,1231,853,601,487,11,13,223,307] 1933 → False := by
+              refine chunk_sound C _ coveredNil 55 _ _ 1933 (by decide) ?_
+              decide +kernel
+            refine chunk_sound C _ (coveredCons cut290 (coveredCons cut292 (coveredCons cut293 coveredNil))) 55 _ _ 1933 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut269 (coveredCons cut270 (coveredCons cut271 (coveredCons cut272 (coveredCons cut274 (coveredCons cut275 (coveredCons cut277 (coveredCons cut280 (coveredCons cut281 (coveredCons cut282 (coveredCons cut283 (coveredCons cut288 (coveredCons cut294 coveredNil))))))))))))) 55 _ _ 967 (by decide) ?_
+          decide +kernel
+        have cut296 : St P [1231,3,5,7,31,43,61,127,241] [967,853,601,487,11,13,223,307] 1231 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1231 (by decide) ?_
+          decide +kernel
+        have cut297 : St P [1693,3,5,7,31,43,61,127,241] [1231,967,853,601,487,11,13,223,307] 1693 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1693 (by decide) ?_
+          decide +kernel
+        have cut298 : St P [1777,3,5,7,31,43,61,127,241] [1693,1231,967,853,601,487,11,13,223,307] 1777 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1777 (by decide) ?_
+          decide +kernel
+        have cut299 : St P [1951,3,5,7,31,43,61,127,241] [1777,1693,1231,967,853,601,487,11,13,223,307] 1951 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 1951 (by decide) ?_
+          decide +kernel
+        have cut300 : St P [3,5,7,31,43,61,127,241] [1951,1777,1693,1231,967,853,601,487,11,13,223,307] 2049 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 2049 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut263 (coveredCons cut264 (coveredCons cut265 (coveredCons cut266 (coveredCons cut267 (coveredCons cut268 (coveredCons cut295 (coveredCons cut296 (coveredCons cut297 (coveredCons cut298 (coveredCons cut299 (coveredCons cut300 coveredNil)))))))))))) 55 _ _ 513 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut247 (coveredCons cut249 (coveredCons cut250 (coveredCons cut251 (coveredCons cut255 (coveredCons cut258 (coveredCons cut262 (coveredCons cut301 coveredNil)))))))) 55 _ _ 257 (by decide) ?_
+      decide +kernel
+    refine chunk_sound C _ (coveredCons cut204 (coveredCons cut208 (coveredCons cut211 (coveredCons cut213 (coveredCons cut246 (coveredCons cut302 coveredNil)))))) 55 _ _ 9 (by decide) ?_
+    decide +kernel
+  refine chunk_sound C _ (coveredCons cut303 coveredNil) 55 _ _ 3 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with223 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,223] [11,13,487,967] 3 → False := by
-  refine chunk_sound C _ (coveredCons (with223c48 C) coveredNil) 55 _ _ 3 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,487,3,5,7,31,43,61,127,241,307] [613,11,13,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c1 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15583,8191,5323,487,3,5,7,31,43,61,127,241,307] [5503,613,11,13,967] 15583 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 15583 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c2 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,487,3,5,7,31,43,61,127,241,307] [15583,5503,613,11,13,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c3 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,487,3,5,7,31,43,61,127,241,307] [613,11,13,967] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (need967c0 C) (coveredCons (need967c1 C) (coveredCons (need967c2 C) coveredNil))) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c4 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,487,3,5,7,31,43,61,127,241,307] [5323,613,11,13,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c5 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,487,3,5,7,31,43,61,127,241,307] [5503,5323,613,11,13,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c6 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [487,3,5,7,31,43,61,127,241,307] [5323,613,11,13,967] 3889 → False := by
-  refine chunk_sound C _ (coveredCons (need967c4 C) (coveredCons (need967c5 C) coveredNil)) 55 _ _ 3889 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [15607,487,11,13,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c8 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [487,11,13,967] 8191 → False := by
-  refine chunk_sound C _ (coveredCons (need967c7 C) coveredNil) 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c9 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15607,8191,5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [5503,487,11,13,967] 15607 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c10 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [15607,5503,487,11,13,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c11 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [8191,5503,487,11,13,967] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c12 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [487,11,13,967] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (need967c8 C) (coveredCons (need967c9 C) (coveredCons (need967c10 C) (coveredCons (need967c11 C) coveredNil)))) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c13 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,4903,1951,613,3,5,7,31,43,61,127,241,307] [5323,487,11,13,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c14 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15607,8191,4903,1951,613,3,5,7,31,43,61,127,241,307] [5503,5323,487,11,13,967] 15607 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c15 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,4903,1951,613,3,5,7,31,43,61,127,241,307] [15607,5503,5323,487,11,13,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c16 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,1951,613,3,5,7,31,43,61,127,241,307] [8191,5503,5323,487,11,13,967] 4903 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c17 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,1951,613,3,5,7,31,43,61,127,241,307] [487,11,13,967] 4903 → False := by
-  refine chunk_sound C _ (coveredCons (need967c12 C) (coveredCons (need967c13 C) (coveredCons (need967c14 C) (coveredCons (need967c15 C) (coveredCons (need967c16 C) coveredNil))))) 55 _ _ 4903 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c18 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,1951,613,3,5,7,31,43,61,127,241,307] [4903,487,11,13,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c19 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15607,8191,5323,1951,613,3,5,7,31,43,61,127,241,307] [5503,4903,487,11,13,967] 15607 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c20 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1951,613,3,5,7,31,43,61,127,241,307] [15607,5503,4903,487,11,13,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c21 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1951,613,3,5,7,31,43,61,127,241,307] [8191,5503,4903,487,11,13,967] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c22 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,1951,613,3,5,7,31,43,61,127,241,307] [5323,4903,487,11,13,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c23 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1951,613,3,5,7,31,43,61,127,241,307] [5503,5323,4903,487,11,13,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c24 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,613,3,5,7,31,43,61,127,241,307] [5323,4903,487,11,13,967] 3901 → False := by
-  refine chunk_sound C _ (coveredCons (need967c22 C) (coveredCons (need967c23 C) coveredNil)) 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c25 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,613,3,5,7,31,43,61,127,241,307] [4903,487,11,13,967] 3901 → False := by
-  refine chunk_sound C _ (coveredCons (need967c18 C) (coveredCons (need967c19 C) (coveredCons (need967c20 C) (coveredCons (need967c21 C) (coveredCons (need967c24 C) coveredNil))))) 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c26 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,4903,2683,613,3,5,7,31,43,61,127,241,307] [5503,1951,487,11,13,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c27 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,4903,2683,613,3,5,7,31,43,61,127,241,307] [1951,487,11,13,967] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (need967c26 C) coveredNil) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c28 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,2683,613,3,5,7,31,43,61,127,241,307] [5503,5323,1951,487,11,13,967] 4903 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c29 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,2683,613,3,5,7,31,43,61,127,241,307] [1951,487,11,13,967] 4903 → False := by
-  refine chunk_sound C _ (coveredCons (need967c27 C) (coveredCons (need967c28 C) coveredNil)) 55 _ _ 4903 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c30 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,2683,613,3,5,7,31,43,61,127,241,307] [5503,4903,1951,487,11,13,967] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c31 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,613,3,5,7,31,43,61,127,241,307] [5323,4903,1951,487,11,13,967] 5365 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5365 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c32 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,613,3,5,7,31,43,61,127,241,307] [4903,1951,487,11,13,967] 2683 → False := by
-  refine chunk_sound C _ (coveredCons (need967c30 C) (coveredCons (need967c31 C) coveredNil)) 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c33 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,4903,613,3,5,7,31,43,61,127,241,307] [15493,2683,1951,487,11,13,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c34 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5503,5323,4903,613,3,5,7,31,43,61,127,241,307] [2683,1951,487,11,13,967] 5503 → False := by
-  refine chunk_sound C _ (coveredCons (need967c33 C) coveredNil) 55 _ _ 5503 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c35 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,4903,613,3,5,7,31,43,61,127,241,307] [15493,5503,2683,1951,487,11,13,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c36 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,4903,613,3,5,7,31,43,61,127,241,307] [5503,2683,1951,487,11,13,967] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (need967c35 C) coveredNil) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c37 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,4903,613,3,5,7,31,43,61,127,241,307] [5323,2683,1951,487,11,13,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c38 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,4903,613,3,5,7,31,43,61,127,241,307] [15493,5503,5323,2683,1951,487,11,13,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c39 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,613,3,5,7,31,43,61,127,241,307] [5503,5323,2683,1951,487,11,13,967] 4903 → False := by
-  refine chunk_sound C _ (coveredCons (need967c38 C) coveredNil) 55 _ _ 4903 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c40 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [4903,613,3,5,7,31,43,61,127,241,307] [2683,1951,487,11,13,967] 4903 → False := by
-  refine chunk_sound C _ (coveredCons (need967c34 C) (coveredCons (need967c36 C) (coveredCons (need967c37 C) (coveredCons (need967c39 C) coveredNil)))) 55 _ _ 4903 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c41 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,613,3,5,7,31,43,61,127,241,307] [4903,2683,1951,487,11,13,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c42 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,613,3,5,7,31,43,61,127,241,307] [15493,5503,4903,2683,1951,487,11,13,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c43 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,613,3,5,7,31,43,61,127,241,307] [5503,4903,2683,1951,487,11,13,967] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (need967c42 C) coveredNil) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c44 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,613,3,5,7,31,43,61,127,241,307] [5323,4903,2683,1951,487,11,13,967] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c45 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,613,3,5,7,31,43,61,127,241,307] [15493,5503,5323,4903,2683,1951,487,11,13,967] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c46 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [613,3,5,7,31,43,61,127,241,307] [5503,5323,4903,2683,1951,487,11,13,967] 4897 → False := by
-  refine chunk_sound C _ (coveredCons (need967c45 C) coveredNil) 55 _ _ 4897 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c47 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [613,3,5,7,31,43,61,127,241,307] [4903,2683,1951,487,11,13,967] 4897 → False := by
-  refine chunk_sound C _ (coveredCons (need967c41 C) (coveredCons (need967c43 C) (coveredCons (need967c44 C) (coveredCons (need967c46 C) coveredNil)))) 55 _ _ 4897 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c48 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1951,3,5,7,31,43,61,127,241,307] [613,487,11,13,967] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c49 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,3,5,7,31,43,61,127,241,307] [1951,613,487,11,13,967] 2683 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c50 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307] [2683,1951,613,487,11,13,967] 4097 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 4097 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c51 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307] [613,487,11,13,967] 1025 → False := by
-  refine chunk_sound C _ (coveredCons (need967c48 C) (coveredCons (need967c49 C) (coveredCons (need967c50 C) coveredNil))) 55 _ _ 1025 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem need967c52 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307] [11,13,967] 257 → False := by
-  refine chunk_sound C _ (coveredCons (need967c3 C) (coveredCons (need967c6 C) (coveredCons (need967c17 C) (coveredCons (need967c25 C) (coveredCons (need967c29 C) (coveredCons (need967c32 C) (coveredCons (need967c40 C) (coveredCons (need967c47 C) (coveredCons (need967c51 C) coveredNil))))))))) 55 _ _ 257 (by decide) ?_
+  have cut48 : St P [3,5,7,31,43,61,127,241,223] [11,13,487,967] 129 → False := by
+    have cut5 : St P [5323,1951,1783,3,5,7,31,43,61,127,241,223] [11,13,487,967] 5323 → False := by
+      have cut1 : St P [8191,5503,5323,1951,1783,3,5,7,31,43,61,127,241,223] [11,13,487,967] 8191 → False := by
+        have cut0 : St P [8191,5503,5323,1951,1783,3,5,7,31,43,61,127,241,223] [15607,11,13,487,967] 16381 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut0 coveredNil) 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut2 : St P [15607,8191,5323,1951,1783,3,5,7,31,43,61,127,241,223] [5503,11,13,487,967] 15607 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
+        decide +kernel
+      have cut3 : St P [8191,5323,1951,1783,3,5,7,31,43,61,127,241,223] [15607,5503,11,13,487,967] 16381 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+        decide +kernel
+      have cut4 : St P [5323,1951,1783,3,5,7,31,43,61,127,241,223] [8191,5503,11,13,487,967] 5323 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut1 (coveredCons cut2 (coveredCons cut3 (coveredCons cut4 coveredNil)))) 55 _ _ 5323 (by decide) ?_
+      decide +kernel
+    have cut9 : St P [1951,1783,3,5,7,31,43,61,127,241,223] [5323,11,13,487,967] 3901 → False := by
+      have cut6 : St P [8191,5503,1951,1783,3,5,7,31,43,61,127,241,223] [5323,11,13,487,967] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut7 : St P [15607,8191,1951,1783,3,5,7,31,43,61,127,241,223] [5503,5323,11,13,487,967] 15607 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
+        decide +kernel
+      have cut8 : St P [8191,1951,1783,3,5,7,31,43,61,127,241,223] [15607,5503,5323,11,13,487,967] 16381 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut6 (coveredCons cut7 (coveredCons cut8 coveredNil))) 55 _ _ 3901 (by decide) ?_
+      decide +kernel
+    have cut21 : St P [1783,3,5,7,31,43,61,127,241,223] [1951,11,13,487,967] 1783 → False := by
+      have cut11 : St P [5323,2683,1783,3,5,7,31,43,61,127,241,223] [1951,11,13,487,967] 5323 → False := by
+        have cut10 : St P [8191,5323,2683,1783,3,5,7,31,43,61,127,241,223] [5503,1951,11,13,487,967] 16381 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut10 coveredNil) 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut13 : St P [2683,1783,3,5,7,31,43,61,127,241,223] [5323,1951,11,13,487,967] 2683 → False := by
+        have cut12 : St P [2683,1783,3,5,7,31,43,61,127,241,223] [5503,5323,1951,11,13,487,967] 5365 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 5365 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut12 coveredNil) 55 _ _ 2683 (by decide) ?_
+        decide +kernel
+      have cut15 : St P [5503,5323,1783,3,5,7,31,43,61,127,241,223] [2683,1951,11,13,487,967] 5503 → False := by
+        have cut14 : St P [8191,5503,5323,1783,3,5,7,31,43,61,127,241,223] [15493,2683,1951,11,13,487,967] 16381 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut14 coveredNil) 55 _ _ 5503 (by decide) ?_
+        decide +kernel
+      have cut17 : St P [5323,1783,3,5,7,31,43,61,127,241,223] [5503,2683,1951,11,13,487,967] 5323 → False := by
+        have cut16 : St P [8191,5323,1783,3,5,7,31,43,61,127,241,223] [15493,5503,2683,1951,11,13,487,967] 16381 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut16 coveredNil) 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut18 : St P [8191,5503,1783,3,5,7,31,43,61,127,241,223] [5323,2683,1951,11,13,487,967] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut20 : St P [1783,3,5,7,31,43,61,127,241,223] [5503,5323,2683,1951,11,13,487,967] 7129 → False := by
+        have cut19 : St P [8191,1783,3,5,7,31,43,61,127,241,223] [15493,5503,5323,2683,1951,11,13,487,967] 16381 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut19 coveredNil) 55 _ _ 7129 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut11 (coveredCons cut13 (coveredCons cut15 (coveredCons cut17 (coveredCons cut18 (coveredCons cut20 coveredNil)))))) 55 _ _ 1783 (by decide) ?_
+      decide +kernel
+    have cut27 : St P [5323,1951,3,5,7,31,43,61,127,241,223] [1783,11,13,487,967] 5323 → False := by
+      have cut23 : St P [8191,5503,5323,1951,3,5,7,31,43,61,127,241,223] [1783,11,13,487,967] 8191 → False := by
+        have cut22 : St P [9811,8191,5503,5323,1951,3,5,7,31,43,61,127,241,223] [1783,11,13,487,967] 9811 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut22 coveredNil) 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut24 : St P [9811,8191,5323,1951,3,5,7,31,43,61,127,241,223] [5503,1783,11,13,487,967] 9811 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
+        decide +kernel
+      have cut25 : St P [8191,5323,1951,3,5,7,31,43,61,127,241,223] [9811,5503,1783,11,13,487,967] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut26 : St P [5323,1951,3,5,7,31,43,61,127,241,223] [8191,5503,1783,11,13,487,967] 5323 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut23 (coveredCons cut24 (coveredCons cut25 (coveredCons cut26 coveredNil)))) 55 _ _ 5323 (by decide) ?_
+      decide +kernel
+    have cut32 : St P [1951,3,5,7,31,43,61,127,241,223] [5323,1783,11,13,487,967] 3901 → False := by
+      have cut28 : St P [8191,5503,1951,3,5,7,31,43,61,127,241,223] [5323,1783,11,13,487,967] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut29 : St P [9811,8191,1951,3,5,7,31,43,61,127,241,223] [5503,5323,1783,11,13,487,967] 9811 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
+        decide +kernel
+      have cut30 : St P [8191,1951,3,5,7,31,43,61,127,241,223] [9811,5503,5323,1783,11,13,487,967] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut31 : St P [1951,3,5,7,31,43,61,127,241,223] [8191,5503,5323,1783,11,13,487,967] 7801 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 7801 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut28 (coveredCons cut29 (coveredCons cut30 (coveredCons cut31 coveredNil)))) 55 _ _ 3901 (by decide) ?_
+      decide +kernel
+    have cut37 : St P [2683,3,5,7,31,43,61,127,241,223] [1951,1783,11,13,487,967] 2683 → False := by
+      have cut33 : St P [5503,5323,2683,3,5,7,31,43,61,127,241,223] [1951,1783,11,13,487,967] 5503 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5503 (by decide) ?_
+        decide +kernel
+      have cut34 : St P [8191,5323,2683,3,5,7,31,43,61,127,241,223] [5503,1951,1783,11,13,487,967] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut35 : St P [5503,2683,3,5,7,31,43,61,127,241,223] [5323,1951,1783,11,13,487,967] 5503 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5503 (by decide) ?_
+        decide +kernel
+      have cut36 : St P [8191,2683,3,5,7,31,43,61,127,241,223] [5503,5323,1951,1783,11,13,487,967] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut33 (coveredCons cut34 (coveredCons cut35 (coveredCons cut36 coveredNil)))) 55 _ _ 2683 (by decide) ?_
+      decide +kernel
+    have cut47 : St P [3,5,7,31,43,61,127,241,223] [2683,1951,1783,11,13,487,967] 4097 → False := by
+      have cut38 : St P [9811,8191,5503,5323,3,5,7,31,43,61,127,241,223] [2683,1951,1783,11,13,487,967] 9811 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
+        decide +kernel
+      have cut39 : St P [8191,5503,5323,3,5,7,31,43,61,127,241,223] [9811,2683,1951,1783,11,13,487,967] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut43 : St P [5323,3,5,7,31,43,61,127,241,223] [5503,2683,1951,1783,11,13,487,967] 5323 → False := by
+        have cut42 : St P [8191,5323,3,5,7,31,43,61,127,241,223] [5503,2683,1951,1783,11,13,487,967] 8191 → False := by
+          have cut40 : St P [9811,8191,5323,3,5,7,31,43,61,127,241,223] [15493,5503,2683,1951,1783,11,13,487,967] 9811 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
+            decide +kernel
+          have cut41 : St P [8191,5323,3,5,7,31,43,61,127,241,223] [15493,9811,5503,2683,1951,1783,11,13,487,967] 16381 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut40 (coveredCons cut41 coveredNil)) 55 _ _ 8191 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut42 coveredNil) 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut45 : St P [5503,3,5,7,31,43,61,127,241,223] [5323,2683,1951,1783,11,13,487,967] 5503 → False := by
+        have cut44 : St P [8191,5503,3,5,7,31,43,61,127,241,223] [9811,5323,2683,1951,1783,11,13,487,967] 8191 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut44 coveredNil) 55 _ _ 5503 (by decide) ?_
+        decide +kernel
+      have cut46 : St P [9811,8191,3,5,7,31,43,61,127,241,223] [5503,5323,2683,1951,1783,11,13,487,967] 9811 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 9811 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut38 (coveredCons cut39 (coveredCons cut43 (coveredCons cut45 (coveredCons cut46 coveredNil))))) 55 _ _ 4097 (by decide) ?_
+      decide +kernel
+    refine chunk_sound C _ (coveredCons cut5 (coveredCons cut9 (coveredCons cut21 (coveredCons cut27 (coveredCons cut32 (coveredCons cut37 (coveredCons cut47 coveredNil))))))) 55 _ _ 129 (by decide) ?_
+    decide +kernel
+  refine chunk_sound C _ (coveredCons cut48 coveredNil) 55 _ _ 3 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem need967 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307] [11,13,967] 3 → False := by
-  refine chunk_sound C _ (coveredCons (need967c52 C) coveredNil) 55 _ _ 3 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c0 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,1951,1933,967,3,5,7,31,43,61,127,241,307] [11,13,487,613] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c1 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [15607,8191,5323,1951,1933,967,3,5,7,31,43,61,127,241,307] [5503,11,13,487,613] 15607 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c2 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1951,1933,967,3,5,7,31,43,61,127,241,307] [15607,5503,11,13,487,613] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c3 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1951,1933,967,3,5,7,31,43,61,127,241,307] [8191,5503,11,13,487,613] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c4 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,1951,1933,967,3,5,7,31,43,61,127,241,307] [5323,11,13,487,613] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c5 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1951,1933,967,3,5,7,31,43,61,127,241,307] [5503,5323,11,13,487,613] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c6 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,967,3,5,7,31,43,61,127,241,307] [5323,11,13,487,613] 3901 → False := by
-  refine chunk_sound C _ (coveredCons (with307c4 C) (coveredCons (with307c5 C) coveredNil)) 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c7 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,1933,967,3,5,7,31,43,61,127,241,307] [11,13,487,613] 3901 → False := by
-  refine chunk_sound C _ (coveredCons (with307c0 C) (coveredCons (with307c1 C) (coveredCons (with307c2 C) (coveredCons (with307c3 C) (coveredCons (with307c6 C) coveredNil))))) 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c8 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,2683,1933,967,3,5,7,31,43,61,127,241,307] [5503,1951,11,13,487,613] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c9 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,967,3,5,7,31,43,61,127,241,307] [5323,1951,11,13,487,613] 5365 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5365 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c10 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,1933,967,3,5,7,31,43,61,127,241,307] [1951,11,13,487,613] 2683 → False := by
-  refine chunk_sound C _ (coveredCons (with307c8 C) (coveredCons (with307c9 C) coveredNil)) 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c11 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,1933,967,3,5,7,31,43,61,127,241,307] [2683,1951,11,13,487,613] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c12 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1933,967,3,5,7,31,43,61,127,241,307] [15493,5503,2683,1951,11,13,487,613] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c13 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1933,967,3,5,7,31,43,61,127,241,307] [5503,2683,1951,11,13,487,613] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (with307c12 C) coveredNil) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c14 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,1933,967,3,5,7,31,43,61,127,241,307] [5323,2683,1951,11,13,487,613] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c15 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1933,967,3,5,7,31,43,61,127,241,307] [15493,5503,5323,2683,1951,11,13,487,613] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c16 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,3,5,7,31,43,61,127,241,307] [5503,5323,2683,1951,11,13,487,613] 7729 → False := by
-  refine chunk_sound C _ (coveredCons (with307c15 C) coveredNil) 55 _ _ 7729 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c17 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1933,967,3,5,7,31,43,61,127,241,307] [2683,1951,11,13,487,613] 3865 → False := by
-  refine chunk_sound C _ (coveredCons (with307c11 C) (coveredCons (with307c13 C) (coveredCons (with307c14 C) (coveredCons (with307c16 C) coveredNil)))) 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c18 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5503,5323,1951,967,3,5,7,31,43,61,127,241,307] [1933,11,13,487,613] 5503 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5503 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c19 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,1951,967,3,5,7,31,43,61,127,241,307] [5503,1933,11,13,487,613] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c20 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,1951,967,3,5,7,31,43,61,127,241,307] [5503,5323,1933,11,13,487,613] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c21 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [1951,967,3,5,7,31,43,61,127,241,307] [5323,1933,11,13,487,613] 3901 → False := by
-  refine chunk_sound C _ (coveredCons (with307c20 C) coveredNil) 55 _ _ 3901 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c22 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,2683,967,3,5,7,31,43,61,127,241,307] [1951,1933,11,13,487,613] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c23 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,967,3,5,7,31,43,61,127,241,307] [5323,1951,1933,11,13,487,613] 5365 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5365 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c24 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,5323,967,3,5,7,31,43,61,127,241,307] [2683,1951,1933,11,13,487,613] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c25 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5323,967,3,5,7,31,43,61,127,241,307] [15493,5503,2683,1951,1933,11,13,487,613] 16381 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c26 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,967,3,5,7,31,43,61,127,241,307] [5503,2683,1951,1933,11,13,487,613] 5323 → False := by
-  refine chunk_sound C _ (coveredCons (with307c25 C) coveredNil) 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c27 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [8191,5503,967,3,5,7,31,43,61,127,241,307] [5323,2683,1951,1933,11,13,487,613] 8191 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c28 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,3,5,7,31,43,61,127,241,307] [2683,1951,1933,11,13,487,613] 3865 → False := by
-  refine chunk_sound C _ (coveredCons (with307c24 C) (coveredCons (with307c26 C) (coveredCons (with307c27 C) coveredNil))) 55 _ _ 3865 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c29 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [967,3,5,7,31,43,61,127,241,307] [1933,11,13,487,613] 1933 → False := by
-  refine chunk_sound C _ (coveredCons (with307c18 C) (coveredCons (with307c19 C) (coveredCons (with307c21 C) (coveredCons (with307c22 C) (coveredCons (with307c23 C) (coveredCons (with307c28 C) coveredNil)))))) 55 _ _ 1933 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c30 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [5323,1951,3,5,7,31,43,61,127,241,307] [967,11,13,487,613] 5323 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c31 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [2683,3,5,7,31,43,61,127,241,307] [1951,967,11,13,487,613] 2683 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c32 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307] [2683,1951,967,11,13,487,613] 4097 → False := by
-  refine chunk_sound C _ coveredNil 55 _ _ 4097 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c33 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307] [967,11,13,487,613] 1025 → False := by
-  refine chunk_sound C _ (coveredCons (with307c30 C) (coveredCons (with307c31 C) (coveredCons (with307c32 C) coveredNil))) 55 _ _ 1025 (by decide) ?_
-  decide +kernel
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem with307c34 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307] [11,13,487,613] 5 → False := by
-  refine chunk_sound C _ (coveredCons (with307c7 C) (coveredCons (with307c10 C) (coveredCons (with307c17 C) (coveredCons (with307c29 C) (coveredCons (with307c33 C) coveredNil))))) 55 _ _ 5 (by decide) ?_
+  have cut52 : St P [3,5,7,31,43,61,127,241,307] [11,13,967] 257 → False := by
+    have cut3 : St P [5323,487,3,5,7,31,43,61,127,241,307] [613,11,13,967] 5323 → False := by
+      have cut0 : St P [8191,5503,5323,487,3,5,7,31,43,61,127,241,307] [613,11,13,967] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut1 : St P [15583,8191,5323,487,3,5,7,31,43,61,127,241,307] [5503,613,11,13,967] 15583 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 15583 (by decide) ?_
+        decide +kernel
+      have cut2 : St P [8191,5323,487,3,5,7,31,43,61,127,241,307] [15583,5503,613,11,13,967] 16381 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut0 (coveredCons cut1 (coveredCons cut2 coveredNil))) 55 _ _ 5323 (by decide) ?_
+      decide +kernel
+    have cut6 : St P [487,3,5,7,31,43,61,127,241,307] [5323,613,11,13,967] 3889 → False := by
+      have cut4 : St P [8191,5503,487,3,5,7,31,43,61,127,241,307] [5323,613,11,13,967] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut5 : St P [8191,487,3,5,7,31,43,61,127,241,307] [5503,5323,613,11,13,967] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut4 (coveredCons cut5 coveredNil)) 55 _ _ 3889 (by decide) ?_
+      decide +kernel
+    have cut17 : St P [4903,1951,613,3,5,7,31,43,61,127,241,307] [487,11,13,967] 4903 → False := by
+      have cut12 : St P [5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [487,11,13,967] 5323 → False := by
+        have cut8 : St P [8191,5503,5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [487,11,13,967] 8191 → False := by
+          have cut7 : St P [8191,5503,5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [15607,487,11,13,967] 16381 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut7 coveredNil) 55 _ _ 8191 (by decide) ?_
+          decide +kernel
+        have cut9 : St P [15607,8191,5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [5503,487,11,13,967] 15607 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
+          decide +kernel
+        have cut10 : St P [8191,5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [15607,5503,487,11,13,967] 16381 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+          decide +kernel
+        have cut11 : St P [5323,4903,1951,613,3,5,7,31,43,61,127,241,307] [8191,5503,487,11,13,967] 5323 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut8 (coveredCons cut9 (coveredCons cut10 (coveredCons cut11 coveredNil)))) 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut13 : St P [8191,5503,4903,1951,613,3,5,7,31,43,61,127,241,307] [5323,487,11,13,967] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut14 : St P [15607,8191,4903,1951,613,3,5,7,31,43,61,127,241,307] [5503,5323,487,11,13,967] 15607 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
+        decide +kernel
+      have cut15 : St P [8191,4903,1951,613,3,5,7,31,43,61,127,241,307] [15607,5503,5323,487,11,13,967] 16381 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+        decide +kernel
+      have cut16 : St P [4903,1951,613,3,5,7,31,43,61,127,241,307] [8191,5503,5323,487,11,13,967] 4903 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut12 (coveredCons cut13 (coveredCons cut14 (coveredCons cut15 (coveredCons cut16 coveredNil))))) 55 _ _ 4903 (by decide) ?_
+      decide +kernel
+    have cut25 : St P [1951,613,3,5,7,31,43,61,127,241,307] [4903,487,11,13,967] 3901 → False := by
+      have cut18 : St P [8191,5503,5323,1951,613,3,5,7,31,43,61,127,241,307] [4903,487,11,13,967] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut19 : St P [15607,8191,5323,1951,613,3,5,7,31,43,61,127,241,307] [5503,4903,487,11,13,967] 15607 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
+        decide +kernel
+      have cut20 : St P [8191,5323,1951,613,3,5,7,31,43,61,127,241,307] [15607,5503,4903,487,11,13,967] 16381 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+        decide +kernel
+      have cut21 : St P [5323,1951,613,3,5,7,31,43,61,127,241,307] [8191,5503,4903,487,11,13,967] 5323 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut24 : St P [1951,613,3,5,7,31,43,61,127,241,307] [5323,4903,487,11,13,967] 3901 → False := by
+        have cut22 : St P [8191,5503,1951,613,3,5,7,31,43,61,127,241,307] [5323,4903,487,11,13,967] 8191 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+          decide +kernel
+        have cut23 : St P [8191,1951,613,3,5,7,31,43,61,127,241,307] [5503,5323,4903,487,11,13,967] 8191 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut22 (coveredCons cut23 coveredNil)) 55 _ _ 3901 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut18 (coveredCons cut19 (coveredCons cut20 (coveredCons cut21 (coveredCons cut24 coveredNil))))) 55 _ _ 3901 (by decide) ?_
+      decide +kernel
+    have cut29 : St P [4903,2683,613,3,5,7,31,43,61,127,241,307] [1951,487,11,13,967] 4903 → False := by
+      have cut27 : St P [5323,4903,2683,613,3,5,7,31,43,61,127,241,307] [1951,487,11,13,967] 5323 → False := by
+        have cut26 : St P [8191,5323,4903,2683,613,3,5,7,31,43,61,127,241,307] [5503,1951,487,11,13,967] 16381 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut26 coveredNil) 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut28 : St P [4903,2683,613,3,5,7,31,43,61,127,241,307] [5503,5323,1951,487,11,13,967] 4903 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 4903 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut27 (coveredCons cut28 coveredNil)) 55 _ _ 4903 (by decide) ?_
+      decide +kernel
+    have cut32 : St P [2683,613,3,5,7,31,43,61,127,241,307] [4903,1951,487,11,13,967] 2683 → False := by
+      have cut30 : St P [5323,2683,613,3,5,7,31,43,61,127,241,307] [5503,4903,1951,487,11,13,967] 5323 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut31 : St P [2683,613,3,5,7,31,43,61,127,241,307] [5323,4903,1951,487,11,13,967] 5365 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5365 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut30 (coveredCons cut31 coveredNil)) 55 _ _ 2683 (by decide) ?_
+      decide +kernel
+    have cut40 : St P [4903,613,3,5,7,31,43,61,127,241,307] [2683,1951,487,11,13,967] 4903 → False := by
+      have cut34 : St P [5503,5323,4903,613,3,5,7,31,43,61,127,241,307] [2683,1951,487,11,13,967] 5503 → False := by
+        have cut33 : St P [8191,5503,5323,4903,613,3,5,7,31,43,61,127,241,307] [15493,2683,1951,487,11,13,967] 16381 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut33 coveredNil) 55 _ _ 5503 (by decide) ?_
+        decide +kernel
+      have cut36 : St P [5323,4903,613,3,5,7,31,43,61,127,241,307] [5503,2683,1951,487,11,13,967] 5323 → False := by
+        have cut35 : St P [8191,5323,4903,613,3,5,7,31,43,61,127,241,307] [15493,5503,2683,1951,487,11,13,967] 16381 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut35 coveredNil) 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut37 : St P [8191,5503,4903,613,3,5,7,31,43,61,127,241,307] [5323,2683,1951,487,11,13,967] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut39 : St P [4903,613,3,5,7,31,43,61,127,241,307] [5503,5323,2683,1951,487,11,13,967] 4903 → False := by
+        have cut38 : St P [8191,4903,613,3,5,7,31,43,61,127,241,307] [15493,5503,5323,2683,1951,487,11,13,967] 16381 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut38 coveredNil) 55 _ _ 4903 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut34 (coveredCons cut36 (coveredCons cut37 (coveredCons cut39 coveredNil)))) 55 _ _ 4903 (by decide) ?_
+      decide +kernel
+    have cut47 : St P [613,3,5,7,31,43,61,127,241,307] [4903,2683,1951,487,11,13,967] 4897 → False := by
+      have cut41 : St P [8191,5503,5323,613,3,5,7,31,43,61,127,241,307] [4903,2683,1951,487,11,13,967] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut43 : St P [5323,613,3,5,7,31,43,61,127,241,307] [5503,4903,2683,1951,487,11,13,967] 5323 → False := by
+        have cut42 : St P [8191,5323,613,3,5,7,31,43,61,127,241,307] [15493,5503,4903,2683,1951,487,11,13,967] 16381 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut42 coveredNil) 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut44 : St P [8191,5503,613,3,5,7,31,43,61,127,241,307] [5323,4903,2683,1951,487,11,13,967] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut46 : St P [613,3,5,7,31,43,61,127,241,307] [5503,5323,4903,2683,1951,487,11,13,967] 4897 → False := by
+        have cut45 : St P [8191,613,3,5,7,31,43,61,127,241,307] [15493,5503,5323,4903,2683,1951,487,11,13,967] 16381 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut45 coveredNil) 55 _ _ 4897 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut41 (coveredCons cut43 (coveredCons cut44 (coveredCons cut46 coveredNil)))) 55 _ _ 4897 (by decide) ?_
+      decide +kernel
+    have cut51 : St P [3,5,7,31,43,61,127,241,307] [613,487,11,13,967] 1025 → False := by
+      have cut48 : St P [5323,1951,3,5,7,31,43,61,127,241,307] [613,487,11,13,967] 5323 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut49 : St P [2683,3,5,7,31,43,61,127,241,307] [1951,613,487,11,13,967] 2683 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
+        decide +kernel
+      have cut50 : St P [3,5,7,31,43,61,127,241,307] [2683,1951,613,487,11,13,967] 4097 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 4097 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut48 (coveredCons cut49 (coveredCons cut50 coveredNil))) 55 _ _ 1025 (by decide) ?_
+      decide +kernel
+    refine chunk_sound C _ (coveredCons cut3 (coveredCons cut6 (coveredCons cut17 (coveredCons cut25 (coveredCons cut29 (coveredCons cut32 (coveredCons cut40 (coveredCons cut47 (coveredCons cut51 coveredNil))))))))) 55 _ _ 257 (by decide) ?_
+    decide +kernel
+  refine chunk_sound C _ (coveredCons cut52 coveredNil) 55 _ _ 3 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 0 in
 private theorem with307 {P : Finset ℕ} {m K K' : ℕ} (C : Ctx 8 11 P m K K') : St P [3,5,7,31,43,61,127,241,307] [11,13,487,613] 3 → False := by
-  refine chunk_sound C _ (coveredCons (with307c34 C) coveredNil) 55 _ _ 3 (by decide) ?_
+  have cut34 : St P [3,5,7,31,43,61,127,241,307] [11,13,487,613] 5 → False := by
+    have cut7 : St P [1951,1933,967,3,5,7,31,43,61,127,241,307] [11,13,487,613] 3901 → False := by
+      have cut0 : St P [8191,5503,5323,1951,1933,967,3,5,7,31,43,61,127,241,307] [11,13,487,613] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut1 : St P [15607,8191,5323,1951,1933,967,3,5,7,31,43,61,127,241,307] [5503,11,13,487,613] 15607 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 15607 (by decide) ?_
+        decide +kernel
+      have cut2 : St P [8191,5323,1951,1933,967,3,5,7,31,43,61,127,241,307] [15607,5503,11,13,487,613] 16381 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+        decide +kernel
+      have cut3 : St P [5323,1951,1933,967,3,5,7,31,43,61,127,241,307] [8191,5503,11,13,487,613] 5323 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut6 : St P [1951,1933,967,3,5,7,31,43,61,127,241,307] [5323,11,13,487,613] 3901 → False := by
+        have cut4 : St P [8191,5503,1951,1933,967,3,5,7,31,43,61,127,241,307] [5323,11,13,487,613] 8191 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+          decide +kernel
+        have cut5 : St P [8191,1951,1933,967,3,5,7,31,43,61,127,241,307] [5503,5323,11,13,487,613] 8191 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut4 (coveredCons cut5 coveredNil)) 55 _ _ 3901 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut0 (coveredCons cut1 (coveredCons cut2 (coveredCons cut3 (coveredCons cut6 coveredNil))))) 55 _ _ 3901 (by decide) ?_
+      decide +kernel
+    have cut10 : St P [2683,1933,967,3,5,7,31,43,61,127,241,307] [1951,11,13,487,613] 2683 → False := by
+      have cut8 : St P [5323,2683,1933,967,3,5,7,31,43,61,127,241,307] [5503,1951,11,13,487,613] 5323 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut9 : St P [2683,1933,967,3,5,7,31,43,61,127,241,307] [5323,1951,11,13,487,613] 5365 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5365 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut8 (coveredCons cut9 coveredNil)) 55 _ _ 2683 (by decide) ?_
+      decide +kernel
+    have cut17 : St P [1933,967,3,5,7,31,43,61,127,241,307] [2683,1951,11,13,487,613] 3865 → False := by
+      have cut11 : St P [8191,5503,5323,1933,967,3,5,7,31,43,61,127,241,307] [2683,1951,11,13,487,613] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut13 : St P [5323,1933,967,3,5,7,31,43,61,127,241,307] [5503,2683,1951,11,13,487,613] 5323 → False := by
+        have cut12 : St P [8191,5323,1933,967,3,5,7,31,43,61,127,241,307] [15493,5503,2683,1951,11,13,487,613] 16381 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut12 coveredNil) 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut14 : St P [8191,5503,1933,967,3,5,7,31,43,61,127,241,307] [5323,2683,1951,11,13,487,613] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut16 : St P [1933,967,3,5,7,31,43,61,127,241,307] [5503,5323,2683,1951,11,13,487,613] 7729 → False := by
+        have cut15 : St P [8191,1933,967,3,5,7,31,43,61,127,241,307] [15493,5503,5323,2683,1951,11,13,487,613] 16381 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut15 coveredNil) 55 _ _ 7729 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut11 (coveredCons cut13 (coveredCons cut14 (coveredCons cut16 coveredNil)))) 55 _ _ 3865 (by decide) ?_
+      decide +kernel
+    have cut29 : St P [967,3,5,7,31,43,61,127,241,307] [1933,11,13,487,613] 1933 → False := by
+      have cut18 : St P [5503,5323,1951,967,3,5,7,31,43,61,127,241,307] [1933,11,13,487,613] 5503 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5503 (by decide) ?_
+        decide +kernel
+      have cut19 : St P [8191,5323,1951,967,3,5,7,31,43,61,127,241,307] [5503,1933,11,13,487,613] 8191 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+        decide +kernel
+      have cut21 : St P [1951,967,3,5,7,31,43,61,127,241,307] [5323,1933,11,13,487,613] 3901 → False := by
+        have cut20 : St P [8191,1951,967,3,5,7,31,43,61,127,241,307] [5503,5323,1933,11,13,487,613] 8191 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut20 coveredNil) 55 _ _ 3901 (by decide) ?_
+        decide +kernel
+      have cut22 : St P [5323,2683,967,3,5,7,31,43,61,127,241,307] [1951,1933,11,13,487,613] 5323 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut23 : St P [2683,967,3,5,7,31,43,61,127,241,307] [5323,1951,1933,11,13,487,613] 5365 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5365 (by decide) ?_
+        decide +kernel
+      have cut28 : St P [967,3,5,7,31,43,61,127,241,307] [2683,1951,1933,11,13,487,613] 3865 → False := by
+        have cut24 : St P [8191,5503,5323,967,3,5,7,31,43,61,127,241,307] [2683,1951,1933,11,13,487,613] 8191 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+          decide +kernel
+        have cut26 : St P [5323,967,3,5,7,31,43,61,127,241,307] [5503,2683,1951,1933,11,13,487,613] 5323 → False := by
+          have cut25 : St P [8191,5323,967,3,5,7,31,43,61,127,241,307] [15493,5503,2683,1951,1933,11,13,487,613] 16381 → False := by
+            refine chunk_sound C _ coveredNil 55 _ _ 16381 (by decide) ?_
+            decide +kernel
+          refine chunk_sound C _ (coveredCons cut25 coveredNil) 55 _ _ 5323 (by decide) ?_
+          decide +kernel
+        have cut27 : St P [8191,5503,967,3,5,7,31,43,61,127,241,307] [5323,2683,1951,1933,11,13,487,613] 8191 → False := by
+          refine chunk_sound C _ coveredNil 55 _ _ 8191 (by decide) ?_
+          decide +kernel
+        refine chunk_sound C _ (coveredCons cut24 (coveredCons cut26 (coveredCons cut27 coveredNil))) 55 _ _ 3865 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut18 (coveredCons cut19 (coveredCons cut21 (coveredCons cut22 (coveredCons cut23 (coveredCons cut28 coveredNil)))))) 55 _ _ 1933 (by decide) ?_
+      decide +kernel
+    have cut33 : St P [3,5,7,31,43,61,127,241,307] [967,11,13,487,613] 1025 → False := by
+      have cut30 : St P [5323,1951,3,5,7,31,43,61,127,241,307] [967,11,13,487,613] 5323 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 5323 (by decide) ?_
+        decide +kernel
+      have cut31 : St P [2683,3,5,7,31,43,61,127,241,307] [1951,967,11,13,487,613] 2683 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 2683 (by decide) ?_
+        decide +kernel
+      have cut32 : St P [3,5,7,31,43,61,127,241,307] [2683,1951,967,11,13,487,613] 4097 → False := by
+        refine chunk_sound C _ coveredNil 55 _ _ 4097 (by decide) ?_
+        decide +kernel
+      refine chunk_sound C _ (coveredCons cut30 (coveredCons cut31 (coveredCons cut32 coveredNil))) 55 _ _ 1025 (by decide) ?_
+      decide +kernel
+    refine chunk_sound C _ (coveredCons cut7 (coveredCons cut10 (coveredCons cut17 (coveredCons cut29 (coveredCons cut33 coveredNil))))) 55 _ _ 5 (by decide) ?_
+    decide +kernel
+  refine chunk_sound C _ (coveredCons cut34 coveredNil) 55 _ _ 3 (by decide) ?_
   decide +kernel
 
 set_option maxRecDepth 30000 in
@@ -4480,997 +2728,1068 @@ private theorem prime_of_cert (p a : ℕ) (L : List ℕ) :
       rw [cast_power, h, Nat.cast_one]
     have hmod := (ZMod.natCast_eq_natCast_iff' _ _ _).mp hcast
     exact hall q hx (by simpa only [Nat.mod_eq_of_lt (power_lt _), Nat.mod_eq_of_lt hp] using hmod)
-set_option maxRecDepth 12000 in
-private theorem primeIndex0 : Nat.Prime 5021 := by
-  apply prime_of_cert 5021 3 [2, 2, 5, 251] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex1 : Nat.Prime 5189 := by
-  apply prime_of_cert 5189 2 [2, 2, 1297] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex2 : Nat.Prime 5273 := by
-  apply prime_of_cert 5273 3 [2, 2, 2, 659] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex3 : Nat.Prime 5393 := by
-  apply prime_of_cert 5393 3 [2, 2, 2, 2, 337] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex4 : Nat.Prime 5449 := by
-  apply prime_of_cert 5449 7 [2, 2, 2, 3, 227] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex5 : Nat.Prime 5981 := by
-  apply prime_of_cert 5981 3 [2, 2, 5, 13, 23] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex6 : Nat.Prime 6473 := by
-  apply prime_of_cert 6473 3 [2, 2, 2, 809] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex7 : Nat.Prime 6547 := by
-  apply prime_of_cert 6547 2 [2, 3, 1091] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex8 : Nat.Prime 7213 := by
-  apply prime_of_cert 7213 5 [2, 2, 3, 601] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex9 : Nat.Prime 7433 := by
-  apply prime_of_cert 7433 3 [2, 2, 2, 929] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex10 : Nat.Prime 8369 := by
-  apply prime_of_cert 8369 3 [2, 2, 2, 2, 523] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex11 : Nat.Prime 8887 := by
-  apply prime_of_cert 8887 3 [2, 3, 1481] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex12 : Nat.Prime 9283 := by
-  apply prime_of_cert 9283 2 [2, 3, 7, 13, 17] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex13 : Nat.Prime 9497 := by
-  apply prime_of_cert 9497 3 [2, 2, 2, 1187] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex14 : Nat.Prime 10313 := by
-  apply prime_of_cert 10313 3 [2, 2, 2, 1289] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex15 : Nat.Prime 11057 := by
-  apply prime_of_cert 11057 3 [2, 2, 2, 2, 691] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex16 : Nat.Prime 11161 := by
-  apply prime_of_cert 11161 7 [2, 2, 2, 3, 3, 5, 31] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex17 : Nat.Prime 11213 := by
-  apply prime_of_cert 11213 2 [2, 2, 2803] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex18 : Nat.Prime 11273 := by
-  apply prime_of_cert 11273 3 [2, 2, 2, 1409] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex19 : Nat.Prime 11549 := by
-  apply prime_of_cert 11549 2 [2, 2, 2887] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex20 : Nat.Prime 12109 := by
-  apply prime_of_cert 12109 6 [2, 2, 3, 1009] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex21 : Nat.Prime 13093 := by
-  apply prime_of_cert 13093 6 [2, 2, 3, 1091] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex22 : Nat.Prime 14369 := by
-  apply prime_of_cert 14369 3 [2, 2, 2, 2, 2, 449] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex23 : Nat.Prime 15091 := by
-  apply prime_of_cert 15091 2 [2, 3, 5, 503] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex24 : Nat.Prime 15271 := by
-  apply prime_of_cert 15271 11 [2, 3, 5, 509] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex25 : Nat.Prime 15671 := by
-  apply prime_of_cert 15671 13 [2, 5, 1567] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex26 : Nat.Prime 16673 := by
-  apply prime_of_cert 16673 3 [2, 2, 2, 2, 2, 521] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex27 : Nat.Prime 19211 := by
-  apply prime_of_cert 19211 6 [2, 5, 17, 113] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex28 : Nat.Prime 19421 := by
-  apply prime_of_cert 19421 3 [2, 2, 5, 971] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex29 : Nat.Prime 23099 := by
-  apply prime_of_cert 23099 2 [2, 11549] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl <;> first
-    | exact primeIndex19
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex30 : Nat.Prime 23173 := by
-  apply prime_of_cert 23173 5 [2, 2, 3, 1931] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex31 : Nat.Prime 23633 := by
-  apply prime_of_cert 23633 5 [2, 2, 2, 2, 7, 211] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex32 : Nat.Prime 30757 := by
-  apply prime_of_cert 30757 5 [2, 2, 3, 11, 233] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex33 : Nat.Prime 35221 := by
-  apply prime_of_cert 35221 6 [2, 2, 3, 5, 587] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex34 : Nat.Prime 36389 := by
-  apply prime_of_cert 36389 3 [2, 2, 11, 827] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex35 : Nat.Prime 37217 := by
-  apply prime_of_cert 37217 3 [2, 2, 2, 2, 2, 1163] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex36 : Nat.Prime 41233 := by
-  apply prime_of_cert 41233 5 [2, 2, 2, 2, 3, 859] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex37 : Nat.Prime 42569 := by
-  apply prime_of_cert 42569 3 [2, 2, 2, 17, 313] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex38 : Nat.Prime 44497 := by
-  apply prime_of_cert 44497 5 [2, 2, 2, 2, 3, 3, 3, 103] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex39 : Nat.Prime 51797 := by
-  apply prime_of_cert 51797 3 [2, 2, 23, 563] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex40 : Nat.Prime 53633 := by
-  apply prime_of_cert 53633 3 [2, 2, 2, 2, 2, 2, 2, 419] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex41 : Nat.Prime 59561 := by
-  apply prime_of_cert 59561 3 [2, 2, 2, 5, 1489] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex42 : Nat.Prime 61141 := by
-  apply prime_of_cert 61141 6 [2, 2, 3, 5, 1019] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex43 : Nat.Prime 61687 := by
-  apply prime_of_cert 61687 6 [2, 3, 3, 23, 149] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex44 : Nat.Prime 71293 := by
-  apply prime_of_cert 71293 5 [2, 2, 3, 13, 457] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex45 : Nat.Prime 76099 := by
-  apply prime_of_cert 76099 7 [2, 3, 11, 1153] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex46 : Nat.Prime 82189 := by
-  apply prime_of_cert 82189 10 [2, 2, 3, 3, 3, 761] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex47 : Nat.Prime 86171 := by
-  apply prime_of_cert 86171 7 [2, 5, 7, 1231] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex48 : Nat.Prime 86381 := by
-  apply prime_of_cert 86381 3 [2, 2, 5, 7, 617] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex49 : Nat.Prime 92489 := by
-  apply prime_of_cert 92489 3 [2, 2, 2, 11, 1051] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex50 : Nat.Prime 94531 := by
-  apply prime_of_cert 94531 10 [2, 3, 5, 23, 137] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex51 : Nat.Prime 98057 := by
-  apply prime_of_cert 98057 3 [2, 2, 2, 7, 17, 103] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex52 : Nat.Prime 109789 := by
-  apply prime_of_cert 109789 10 [2, 2, 3, 7, 1307] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex53 : Nat.Prime 114089 := by
-  apply prime_of_cert 114089 3 [2, 2, 2, 13, 1097] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex54 : Nat.Prime 122921 := by
-  apply prime_of_cert 122921 3 [2, 2, 2, 5, 7, 439] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex55 : Nat.Prime 128657 := by
-  apply prime_of_cert 128657 6 [2, 2, 2, 2, 11, 17, 43] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex56 : Nat.Prime 133493 := by
-  apply prime_of_cert 133493 3 [2, 2, 23, 1451] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex57 : Nat.Prime 152197 := by
-  apply prime_of_cert 152197 5 [2, 2, 3, 11, 1153] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex58 : Nat.Prime 157877 := by
-  apply prime_of_cert 157877 3 [2, 2, 29, 1361] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex59 : Nat.Prime 189061 := by
-  apply prime_of_cert 189061 10 [2, 2, 3, 5, 23, 137] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex60 : Nat.Prime 189401 := by
-  apply prime_of_cert 189401 15 [2, 2, 2, 5, 5, 947] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex61 : Nat.Prime 247613 := by
-  apply prime_of_cert 247613 2 [2, 2, 103, 601] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex62 : Nat.Prime 257189 := by
-  apply prime_of_cert 257189 3 [2, 2, 113, 569] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex63 : Nat.Prime 267671 := by
-  apply prime_of_cert 267671 17 [2, 5, 13, 29, 71] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex64 : Nat.Prime 292493 := by
-  apply prime_of_cert 292493 3 [2, 2, 83, 881] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex65 : Nat.Prime 298937 := by
-  apply prime_of_cert 298937 3 [2, 2, 2, 11, 43, 79] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex66 : Nat.Prime 321289 := by
-  apply prime_of_cert 321289 7 [2, 2, 2, 3, 11, 1217] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex67 : Nat.Prime 406093 := by
-  apply prime_of_cert 406093 6 [2, 2, 3, 43, 787] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex68 : Nat.Prime 529577 := by
-  apply prime_of_cert 529577 3 [2, 2, 2, 53, 1249] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex69 : Nat.Prime 589181 := by
-  apply prime_of_cert 589181 3 [2, 2, 5, 89, 331] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex70 : Nat.Prime 639043 := by
-  apply prime_of_cert 639043 2 [2, 3, 73, 1459] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex71 : Nat.Prime 661721 := by
-  apply prime_of_cert 661721 3 [2, 2, 2, 5, 71, 233] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex72 : Nat.Prime 689713 := by
-  apply prime_of_cert 689713 5 [2, 2, 2, 2, 3, 14369] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex22
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex73 : Nat.Prime 713501 := by
-  apply prime_of_cert 713501 3 [2, 2, 5, 5, 5, 1427] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex74 : Nat.Prime 802073 := by
-  apply prime_of_cert 802073 3 [2, 2, 2, 107, 937] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex75 : Nat.Prime 1372981 := by
-  apply prime_of_cert 1372981 26 [2, 2, 3, 5, 7, 7, 467] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex76 : Nat.Prime 1565867 := by
-  apply prime_of_cert 1565867 2 [2, 19, 89, 463] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex77 : Nat.Prime 1681003 := by
-  apply prime_of_cert 1681003 11 [2, 3, 3, 47, 1987] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex78 : Nat.Prime 1885151 := by
-  apply prime_of_cert 1885151 7 [2, 5, 5, 37, 1019] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex79 : Nat.Prime 2384497 := by
-  apply prime_of_cert 2384497 5 [2, 2, 2, 2, 3, 3, 29, 571] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex80 : Nat.Prime 2786321 := by
-  apply prime_of_cert 2786321 3 [2, 2, 2, 2, 5, 29, 1201] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex81 : Nat.Prime 3424073 := by
-  apply prime_of_cert 3424073 3 [2, 2, 2, 17, 17, 1481] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex82 : Nat.Prime 3827221 := by
-  apply prime_of_cert 3827221 6 [2, 2, 3, 5, 227, 281] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex83 : Nat.Prime 4395497 := by
-  apply prime_of_cert 4395497 3 [2, 2, 2, 7, 7, 11213] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex17
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex84 : Nat.Prime 4640777 := by
-  apply prime_of_cert 4640777 3 [2, 2, 2, 7, 79, 1049] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex85 : Nat.Prime 5336381 := by
-  apply prime_of_cert 5336381 3 [2, 2, 5, 7, 47, 811] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex86 : Nat.Prime 7416361 := by
-  apply prime_of_cert 7416361 11 [2, 2, 2, 3, 3, 3, 3, 3, 5, 7, 109] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex87 : Nat.Prime 13035571 := by
-  apply prime_of_cert 13035571 3 [2, 3, 5, 293, 1483] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex88 : Nat.Prime 13152673 := by
-  apply prime_of_cert 13152673 5 [2, 2, 2, 2, 2, 3, 3, 3, 13, 1171] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex89 : Nat.Prime 13371103 := by
-  apply prime_of_cert 13371103 3 [2, 3, 3, 3, 247613] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex61
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex90 : Nat.Prime 15594629 := by
-  apply prime_of_cert 15594629 10 [2, 2, 7, 241, 2311] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex91 : Nat.Prime 26071141 := by
-  apply prime_of_cert 26071141 7 [2, 2, 3, 5, 293, 1483] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex92 : Nat.Prime 28277141 := by
-  apply prime_of_cert 28277141 10 [2, 2, 5, 1123, 1259] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex93 : Nat.Prime 28564009 := by
-  apply prime_of_cert 28564009 7 [2, 2, 2, 3, 11, 257, 421] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex94 : Nat.Prime 31815461 := by
-  apply prime_of_cert 31815461 7 [2, 2, 5, 179, 8887] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex11
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex95 : Nat.Prime 35564761 := by
-  apply prime_of_cert 35564761 19 [2, 2, 2, 3, 3, 5, 7, 11, 1283] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex96 : Nat.Prime 47392381 := by
-  apply prime_of_cert 47392381 6 [2, 2, 3, 3, 5, 7, 29, 1297] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex97 : Nat.Prime 53484413 := by
-  apply prime_of_cert 53484413 2 [2, 2, 13371103] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl <;> first
-    | exact primeIndex89
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex98 : Nat.Prime 62248793 := by
-  apply prime_of_cert 62248793 3 [2, 2, 2, 61, 199, 641] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex99 : Nat.Prime 67887077 := by
-  apply prime_of_cert 67887077 3 [2, 2, 19, 23, 71, 547] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex100 : Nat.Prime 95110361 := by
-  apply prime_of_cert 95110361 3 [2, 2, 2, 5, 59, 191, 211] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex101 : Nat.Prime 269665073 := by
-  apply prime_of_cert 269665073 3 [2, 2, 2, 2, 131, 128657] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex55
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex102 : Nat.Prime 592880653 := by
-  apply prime_of_cert 592880653 6 [2, 2, 3, 3, 7, 13, 137, 1321] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex103 : Nat.Prime 1283625913 := by
-  apply prime_of_cert 1283625913 5 [2, 2, 2, 3, 53484413] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex97
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex104 : Nat.Prime 1508116661 := by
-  apply prime_of_cert 1508116661 3 [2, 2, 5, 769, 98057] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex51
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex105 : Nat.Prime 2164868701 := by
-  apply prime_of_cert 2164868701 2 [2, 2, 3, 5, 5, 1847, 3907] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex106 : Nat.Prime 5937987557 := by
-  apply prime_of_cert 5937987557 2 [2, 2, 23, 101, 639043] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex70
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex107 : Nat.Prime 7981661881 := by
-  apply prime_of_cert 7981661881 11 [2, 2, 2, 3, 3, 5, 29, 29, 41, 643] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex108 : Nat.Prime 20405494957 := by
-  apply prime_of_cert 20405494957 14 [2, 2, 3, 7, 11, 953, 23173] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex30
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex109 : Nat.Prime 35273039401 := by
-  apply prime_of_cert 35273039401 7 [2, 2, 2, 3, 3, 5, 5, 47, 293, 1423] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex110 : Nat.Prime 36716449417 := by
-  apply prime_of_cert 36716449417 11 [2, 2, 2, 3, 977, 1565867] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex76
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex111 : Nat.Prime 55665356141 := by
-  apply prime_of_cert 55665356141 3 [2, 2, 5, 101, 1193, 23099] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex29
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex112 : Nat.Prime 111349165273 := by
-  apply prime_of_cert 111349165273 5 [2, 2, 2, 3, 47, 61, 331, 4889] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex113 : Nat.Prime 141912771239 := by
-  apply prime_of_cert 141912771239 13 [2, 7, 503, 1049, 19211] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex27
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex114 : Nat.Prime 165768537521 := by
-  apply prime_of_cert 165768537521 3 [2, 2, 2, 2, 5, 47, 2887, 15271] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex24
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex115 : Nat.Prime 177519233483 := by
-  apply prime_of_cert 177519233483 2 [2, 41, 2164868701] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl <;> first
-    | exact primeIndex105
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex116 : Nat.Prime 773339215189 := by
-  apply prime_of_cert 773339215189 6 [2, 2, 3, 443, 9283, 15671] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex12
-    | exact primeIndex25
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex117 : Nat.Prime 1246977386971 := by
-  apply prime_of_cert 1246977386971 2 [2, 3, 5, 7, 5937987557] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex106
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex118 : Nat.Prime 1951402384429 := by
-  apply prime_of_cert 1951402384429 14 [2, 2, 3, 7, 41, 317, 683, 2617] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex119 : Nat.Prime 4702664630197 := by
-  apply prime_of_cert 4702664630197 5 [2, 2, 3, 3, 13, 17, 857, 689713] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex72
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex120 : Nat.Prime 30277164043193 := by
-  apply prime_of_cert 30277164043193 3 [2, 2, 2, 11, 881, 1459, 267671] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex63
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex121 : Nat.Prime 33714884229217 := by
-  apply prime_of_cert 33714884229217 5 [2, 2, 2, 2, 2, 3, 523, 15091, 44497] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex23
-    | exact primeIndex38
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex122 : Nat.Prime 76632896469061 := by
-  apply prime_of_cert 76632896469061 2 [2, 2, 3, 3, 3, 5, 141912771239] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex113
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex123 : Nat.Prime 110366155999741 := by
-  apply prime_of_cert 110366155999741 10 [2, 2, 3, 5, 1433, 1283625913] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex103
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex124 : Nat.Prime 541028249071570661 := by
-  apply prime_of_cert 541028249071570661 10 [2, 2, 5, 353, 76632896469061] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex122
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex125 : Nat.Prime 6773252811881236867 := by
-  apply prime_of_cert 6773252811881236867 2 [2, 3, 3, 11161, 33714884229217] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex16
-    | exact primeIndex121
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex126 : Nat.Prime 36684968468392674349 := by
-  apply prime_of_cert 36684968468392674349 6 [2, 2, 3, 907, 5981, 298937, 1885151] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex5
-    | exact primeIndex65
-    | exact primeIndex78
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex127 : Nat.Prime 23360190343863455255753897 := by
-  apply prime_of_cert 23360190343863455255753897 3 [2, 2, 2, 593, 727, 6773252811881236867] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex125
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex128 : Nat.Prime 36123396542237915182866917 := by
-  apply prime_of_cert 36123396542237915182866917 3 [2, 2, 7, 1103, 1499, 4395497, 177519233483] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex83
-    | exact primeIndex115
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex129 : Nat.Prime 199505629454028359771143201093 := by
-  apply prime_of_cert 199505629454028359771143201093 7 [2, 2, 3, 11, 23, 1291, 61687, 661721, 1246977386971] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex43
-    | exact primeIndex71
-    | exact primeIndex117
-    | decide +kernel
-
-set_option maxRecDepth 12000 in
-private theorem primeIndex130 : Nat.Prime 3108270227561166513471139050917630250627849827446163307471742778796333223910258298061 := by
-  apply prime_of_cert 3108270227561166513471139050917630250627849827446163307471742778796333223910258298061 7 [2, 2, 3, 3, 3, 5, 11, 29, 31, 41, 43, 71, 113, 127, 281, 283, 86171, 122921, 1681003, 7416361, 47392381, 35273039401, 111349165273, 165768537521] (by decide +kernel)
-  intro q hq
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
-    | exact primeIndex47
-    | exact primeIndex54
-    | exact primeIndex77
-    | exact primeIndex86
-    | exact primeIndex96
-    | exact primeIndex109
-    | exact primeIndex112
-    | exact primeIndex114
-    | decide +kernel
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+private theorem primeBlock0 : Nat.Prime 5021 ∧ Nat.Prime 5189 ∧ Nat.Prime 5273 ∧ Nat.Prime 5393 ∧ Nat.Prime 5449 ∧ Nat.Prime 5981 ∧ Nat.Prime 6473 ∧ Nat.Prime 6547 ∧ Nat.Prime 7213 ∧ Nat.Prime 7433 := by
+  have primeIndex0 : Nat.Prime 5021 := by
+    apply prime_of_cert 5021 3 [2, 2, 5, 251] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex1 : Nat.Prime 5189 := by
+    apply prime_of_cert 5189 2 [2, 2, 1297] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl <;> decide +kernel
+  have primeIndex2 : Nat.Prime 5273 := by
+    apply prime_of_cert 5273 3 [2, 2, 2, 659] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex3 : Nat.Prime 5393 := by
+    apply prime_of_cert 5393 3 [2, 2, 2, 2, 337] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex4 : Nat.Prime 5449 := by
+    apply prime_of_cert 5449 7 [2, 2, 2, 3, 227] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex5 : Nat.Prime 5981 := by
+    apply prime_of_cert 5981 3 [2, 2, 5, 13, 23] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex6 : Nat.Prime 6473 := by
+    apply prime_of_cert 6473 3 [2, 2, 2, 809] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex7 : Nat.Prime 6547 := by
+    apply prime_of_cert 6547 2 [2, 3, 1091] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl <;> decide +kernel
+  have primeIndex8 : Nat.Prime 7213 := by
+    apply prime_of_cert 7213 5 [2, 2, 3, 601] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex9 : Nat.Prime 7433 := by
+    apply prime_of_cert 7433 3 [2, 2, 2, 929] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  exact ⟨primeIndex0, primeIndex1, primeIndex2, primeIndex3, primeIndex4, primeIndex5, primeIndex6, primeIndex7, primeIndex8, primeIndex9⟩
+
+private theorem primeIndex0 : Nat.Prime 5021 := primeBlock0.1
+
+private theorem primeIndex1 : Nat.Prime 5189 := primeBlock0.2.1
+
+private theorem primeIndex2 : Nat.Prime 5273 := primeBlock0.2.2.1
+
+private theorem primeIndex3 : Nat.Prime 5393 := primeBlock0.2.2.2.1
+
+private theorem primeIndex4 : Nat.Prime 5449 := primeBlock0.2.2.2.2.1
+
+private theorem primeIndex5 : Nat.Prime 5981 := primeBlock0.2.2.2.2.2.1
+
+private theorem primeIndex6 : Nat.Prime 6473 := primeBlock0.2.2.2.2.2.2.1
+
+private theorem primeIndex7 : Nat.Prime 6547 := primeBlock0.2.2.2.2.2.2.2.1
+
+private theorem primeIndex8 : Nat.Prime 7213 := primeBlock0.2.2.2.2.2.2.2.2.1
+
+private theorem primeIndex9 : Nat.Prime 7433 := primeBlock0.2.2.2.2.2.2.2.2.2
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+private theorem primeBlock1 : Nat.Prime 8369 ∧ Nat.Prime 8887 ∧ Nat.Prime 9283 ∧ Nat.Prime 9497 ∧ Nat.Prime 10313 ∧ Nat.Prime 11057 ∧ Nat.Prime 11161 ∧ Nat.Prime 11213 ∧ Nat.Prime 11273 ∧ Nat.Prime 11549 := by
+  have primeIndex10 : Nat.Prime 8369 := by
+    apply prime_of_cert 8369 3 [2, 2, 2, 2, 523] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex11 : Nat.Prime 8887 := by
+    apply prime_of_cert 8887 3 [2, 3, 1481] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl <;> decide +kernel
+  have primeIndex12 : Nat.Prime 9283 := by
+    apply prime_of_cert 9283 2 [2, 3, 7, 13, 17] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex13 : Nat.Prime 9497 := by
+    apply prime_of_cert 9497 3 [2, 2, 2, 1187] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex14 : Nat.Prime 10313 := by
+    apply prime_of_cert 10313 3 [2, 2, 2, 1289] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex15 : Nat.Prime 11057 := by
+    apply prime_of_cert 11057 3 [2, 2, 2, 2, 691] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex16 : Nat.Prime 11161 := by
+    apply prime_of_cert 11161 7 [2, 2, 2, 3, 3, 5, 31] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex17 : Nat.Prime 11213 := by
+    apply prime_of_cert 11213 2 [2, 2, 2803] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl <;> decide +kernel
+  have primeIndex18 : Nat.Prime 11273 := by
+    apply prime_of_cert 11273 3 [2, 2, 2, 1409] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex19 : Nat.Prime 11549 := by
+    apply prime_of_cert 11549 2 [2, 2, 2887] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl <;> decide +kernel
+  exact ⟨primeIndex10, primeIndex11, primeIndex12, primeIndex13, primeIndex14, primeIndex15, primeIndex16, primeIndex17, primeIndex18, primeIndex19⟩
+
+private theorem primeIndex10 : Nat.Prime 8369 := primeBlock1.1
+
+private theorem primeIndex11 : Nat.Prime 8887 := primeBlock1.2.1
+
+private theorem primeIndex12 : Nat.Prime 9283 := primeBlock1.2.2.1
+
+private theorem primeIndex13 : Nat.Prime 9497 := primeBlock1.2.2.2.1
+
+private theorem primeIndex14 : Nat.Prime 10313 := primeBlock1.2.2.2.2.1
+
+private theorem primeIndex15 : Nat.Prime 11057 := primeBlock1.2.2.2.2.2.1
+
+private theorem primeIndex16 : Nat.Prime 11161 := primeBlock1.2.2.2.2.2.2.1
+
+private theorem primeIndex17 : Nat.Prime 11213 := primeBlock1.2.2.2.2.2.2.2.1
+
+private theorem primeIndex18 : Nat.Prime 11273 := primeBlock1.2.2.2.2.2.2.2.2.1
+
+private theorem primeIndex19 : Nat.Prime 11549 := primeBlock1.2.2.2.2.2.2.2.2.2
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+private theorem primeBlock2 : Nat.Prime 12109 ∧ Nat.Prime 13093 ∧ Nat.Prime 14369 ∧ Nat.Prime 15091 ∧ Nat.Prime 15271 ∧ Nat.Prime 15671 ∧ Nat.Prime 16673 ∧ Nat.Prime 19211 ∧ Nat.Prime 19421 ∧ Nat.Prime 23099 := by
+  have primeIndex20 : Nat.Prime 12109 := by
+    apply prime_of_cert 12109 6 [2, 2, 3, 1009] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex21 : Nat.Prime 13093 := by
+    apply prime_of_cert 13093 6 [2, 2, 3, 1091] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex22 : Nat.Prime 14369 := by
+    apply prime_of_cert 14369 3 [2, 2, 2, 2, 2, 449] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex23 : Nat.Prime 15091 := by
+    apply prime_of_cert 15091 2 [2, 3, 5, 503] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex24 : Nat.Prime 15271 := by
+    apply prime_of_cert 15271 11 [2, 3, 5, 509] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex25 : Nat.Prime 15671 := by
+    apply prime_of_cert 15671 13 [2, 5, 1567] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl <;> decide +kernel
+  have primeIndex26 : Nat.Prime 16673 := by
+    apply prime_of_cert 16673 3 [2, 2, 2, 2, 2, 521] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex27 : Nat.Prime 19211 := by
+    apply prime_of_cert 19211 6 [2, 5, 17, 113] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex28 : Nat.Prime 19421 := by
+    apply prime_of_cert 19421 3 [2, 2, 5, 971] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex29 : Nat.Prime 23099 := by
+    apply prime_of_cert 23099 2 [2, 11549] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl <;> first
+      | exact primeIndex19
+      | decide +kernel
+  exact ⟨primeIndex20, primeIndex21, primeIndex22, primeIndex23, primeIndex24, primeIndex25, primeIndex26, primeIndex27, primeIndex28, primeIndex29⟩
+
+private theorem primeIndex20 : Nat.Prime 12109 := primeBlock2.1
+
+private theorem primeIndex21 : Nat.Prime 13093 := primeBlock2.2.1
+
+private theorem primeIndex22 : Nat.Prime 14369 := primeBlock2.2.2.1
+
+private theorem primeIndex23 : Nat.Prime 15091 := primeBlock2.2.2.2.1
+
+private theorem primeIndex24 : Nat.Prime 15271 := primeBlock2.2.2.2.2.1
+
+private theorem primeIndex25 : Nat.Prime 15671 := primeBlock2.2.2.2.2.2.1
+
+private theorem primeIndex26 : Nat.Prime 16673 := primeBlock2.2.2.2.2.2.2.1
+
+private theorem primeIndex27 : Nat.Prime 19211 := primeBlock2.2.2.2.2.2.2.2.1
+
+private theorem primeIndex28 : Nat.Prime 19421 := primeBlock2.2.2.2.2.2.2.2.2.1
+
+private theorem primeIndex29 : Nat.Prime 23099 := primeBlock2.2.2.2.2.2.2.2.2.2
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+private theorem primeBlock3 : Nat.Prime 23173 ∧ Nat.Prime 23633 ∧ Nat.Prime 30757 ∧ Nat.Prime 35221 ∧ Nat.Prime 36389 ∧ Nat.Prime 37217 ∧ Nat.Prime 41233 ∧ Nat.Prime 42569 ∧ Nat.Prime 44497 ∧ Nat.Prime 51797 := by
+  have primeIndex30 : Nat.Prime 23173 := by
+    apply prime_of_cert 23173 5 [2, 2, 3, 1931] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex31 : Nat.Prime 23633 := by
+    apply prime_of_cert 23633 5 [2, 2, 2, 2, 7, 211] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex32 : Nat.Prime 30757 := by
+    apply prime_of_cert 30757 5 [2, 2, 3, 11, 233] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex33 : Nat.Prime 35221 := by
+    apply prime_of_cert 35221 6 [2, 2, 3, 5, 587] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex34 : Nat.Prime 36389 := by
+    apply prime_of_cert 36389 3 [2, 2, 11, 827] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex35 : Nat.Prime 37217 := by
+    apply prime_of_cert 37217 3 [2, 2, 2, 2, 2, 1163] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex36 : Nat.Prime 41233 := by
+    apply prime_of_cert 41233 5 [2, 2, 2, 2, 3, 859] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex37 : Nat.Prime 42569 := by
+    apply prime_of_cert 42569 3 [2, 2, 2, 17, 313] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex38 : Nat.Prime 44497 := by
+    apply prime_of_cert 44497 5 [2, 2, 2, 2, 3, 3, 3, 103] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex39 : Nat.Prime 51797 := by
+    apply prime_of_cert 51797 3 [2, 2, 23, 563] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  exact ⟨primeIndex30, primeIndex31, primeIndex32, primeIndex33, primeIndex34, primeIndex35, primeIndex36, primeIndex37, primeIndex38, primeIndex39⟩
+
+private theorem primeIndex30 : Nat.Prime 23173 := primeBlock3.1
+
+private theorem primeIndex31 : Nat.Prime 23633 := primeBlock3.2.1
+
+private theorem primeIndex32 : Nat.Prime 30757 := primeBlock3.2.2.1
+
+private theorem primeIndex33 : Nat.Prime 35221 := primeBlock3.2.2.2.1
+
+private theorem primeIndex34 : Nat.Prime 36389 := primeBlock3.2.2.2.2.1
+
+private theorem primeIndex35 : Nat.Prime 37217 := primeBlock3.2.2.2.2.2.1
+
+private theorem primeIndex36 : Nat.Prime 41233 := primeBlock3.2.2.2.2.2.2.1
+
+private theorem primeIndex37 : Nat.Prime 42569 := primeBlock3.2.2.2.2.2.2.2.1
+
+private theorem primeIndex38 : Nat.Prime 44497 := primeBlock3.2.2.2.2.2.2.2.2.1
+
+private theorem primeIndex39 : Nat.Prime 51797 := primeBlock3.2.2.2.2.2.2.2.2.2
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+private theorem primeBlock4 : Nat.Prime 53633 ∧ Nat.Prime 59561 ∧ Nat.Prime 61141 ∧ Nat.Prime 61687 ∧ Nat.Prime 71293 ∧ Nat.Prime 76099 ∧ Nat.Prime 82189 ∧ Nat.Prime 86171 ∧ Nat.Prime 86381 ∧ Nat.Prime 92489 := by
+  have primeIndex40 : Nat.Prime 53633 := by
+    apply prime_of_cert 53633 3 [2, 2, 2, 2, 2, 2, 2, 419] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex41 : Nat.Prime 59561 := by
+    apply prime_of_cert 59561 3 [2, 2, 2, 5, 1489] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex42 : Nat.Prime 61141 := by
+    apply prime_of_cert 61141 6 [2, 2, 3, 5, 1019] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex43 : Nat.Prime 61687 := by
+    apply prime_of_cert 61687 6 [2, 3, 3, 23, 149] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex44 : Nat.Prime 71293 := by
+    apply prime_of_cert 71293 5 [2, 2, 3, 13, 457] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex45 : Nat.Prime 76099 := by
+    apply prime_of_cert 76099 7 [2, 3, 11, 1153] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex46 : Nat.Prime 82189 := by
+    apply prime_of_cert 82189 10 [2, 2, 3, 3, 3, 761] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex47 : Nat.Prime 86171 := by
+    apply prime_of_cert 86171 7 [2, 5, 7, 1231] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex48 : Nat.Prime 86381 := by
+    apply prime_of_cert 86381 3 [2, 2, 5, 7, 617] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex49 : Nat.Prime 92489 := by
+    apply prime_of_cert 92489 3 [2, 2, 2, 11, 1051] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  exact ⟨primeIndex40, primeIndex41, primeIndex42, primeIndex43, primeIndex44, primeIndex45, primeIndex46, primeIndex47, primeIndex48, primeIndex49⟩
+
+private theorem primeIndex40 : Nat.Prime 53633 := primeBlock4.1
+
+private theorem primeIndex41 : Nat.Prime 59561 := primeBlock4.2.1
+
+private theorem primeIndex42 : Nat.Prime 61141 := primeBlock4.2.2.1
+
+private theorem primeIndex43 : Nat.Prime 61687 := primeBlock4.2.2.2.1
+
+private theorem primeIndex44 : Nat.Prime 71293 := primeBlock4.2.2.2.2.1
+
+private theorem primeIndex45 : Nat.Prime 76099 := primeBlock4.2.2.2.2.2.1
+
+private theorem primeIndex46 : Nat.Prime 82189 := primeBlock4.2.2.2.2.2.2.1
+
+private theorem primeIndex47 : Nat.Prime 86171 := primeBlock4.2.2.2.2.2.2.2.1
+
+private theorem primeIndex48 : Nat.Prime 86381 := primeBlock4.2.2.2.2.2.2.2.2.1
+
+private theorem primeIndex49 : Nat.Prime 92489 := primeBlock4.2.2.2.2.2.2.2.2.2
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+private theorem primeBlock5 : Nat.Prime 94531 ∧ Nat.Prime 98057 ∧ Nat.Prime 109789 ∧ Nat.Prime 114089 ∧ Nat.Prime 122921 ∧ Nat.Prime 128657 ∧ Nat.Prime 133493 ∧ Nat.Prime 152197 ∧ Nat.Prime 157877 ∧ Nat.Prime 189061 := by
+  have primeIndex50 : Nat.Prime 94531 := by
+    apply prime_of_cert 94531 10 [2, 3, 5, 23, 137] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex51 : Nat.Prime 98057 := by
+    apply prime_of_cert 98057 3 [2, 2, 2, 7, 17, 103] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex52 : Nat.Prime 109789 := by
+    apply prime_of_cert 109789 10 [2, 2, 3, 7, 1307] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex53 : Nat.Prime 114089 := by
+    apply prime_of_cert 114089 3 [2, 2, 2, 13, 1097] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex54 : Nat.Prime 122921 := by
+    apply prime_of_cert 122921 3 [2, 2, 2, 5, 7, 439] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex55 : Nat.Prime 128657 := by
+    apply prime_of_cert 128657 6 [2, 2, 2, 2, 11, 17, 43] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex56 : Nat.Prime 133493 := by
+    apply prime_of_cert 133493 3 [2, 2, 23, 1451] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex57 : Nat.Prime 152197 := by
+    apply prime_of_cert 152197 5 [2, 2, 3, 11, 1153] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex58 : Nat.Prime 157877 := by
+    apply prime_of_cert 157877 3 [2, 2, 29, 1361] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex59 : Nat.Prime 189061 := by
+    apply prime_of_cert 189061 10 [2, 2, 3, 5, 23, 137] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  exact ⟨primeIndex50, primeIndex51, primeIndex52, primeIndex53, primeIndex54, primeIndex55, primeIndex56, primeIndex57, primeIndex58, primeIndex59⟩
+
+private theorem primeIndex50 : Nat.Prime 94531 := primeBlock5.1
+
+private theorem primeIndex51 : Nat.Prime 98057 := primeBlock5.2.1
+
+private theorem primeIndex52 : Nat.Prime 109789 := primeBlock5.2.2.1
+
+private theorem primeIndex53 : Nat.Prime 114089 := primeBlock5.2.2.2.1
+
+private theorem primeIndex54 : Nat.Prime 122921 := primeBlock5.2.2.2.2.1
+
+private theorem primeIndex55 : Nat.Prime 128657 := primeBlock5.2.2.2.2.2.1
+
+private theorem primeIndex56 : Nat.Prime 133493 := primeBlock5.2.2.2.2.2.2.1
+
+private theorem primeIndex57 : Nat.Prime 152197 := primeBlock5.2.2.2.2.2.2.2.1
+
+private theorem primeIndex58 : Nat.Prime 157877 := primeBlock5.2.2.2.2.2.2.2.2.1
+
+private theorem primeIndex59 : Nat.Prime 189061 := primeBlock5.2.2.2.2.2.2.2.2.2
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+private theorem primeBlock6 : Nat.Prime 189401 ∧ Nat.Prime 247613 ∧ Nat.Prime 257189 ∧ Nat.Prime 267671 ∧ Nat.Prime 292493 ∧ Nat.Prime 298937 ∧ Nat.Prime 321289 ∧ Nat.Prime 406093 ∧ Nat.Prime 529577 ∧ Nat.Prime 589181 := by
+  have primeIndex60 : Nat.Prime 189401 := by
+    apply prime_of_cert 189401 15 [2, 2, 2, 5, 5, 947] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex61 : Nat.Prime 247613 := by
+    apply prime_of_cert 247613 2 [2, 2, 103, 601] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex62 : Nat.Prime 257189 := by
+    apply prime_of_cert 257189 3 [2, 2, 113, 569] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex63 : Nat.Prime 267671 := by
+    apply prime_of_cert 267671 17 [2, 5, 13, 29, 71] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex64 : Nat.Prime 292493 := by
+    apply prime_of_cert 292493 3 [2, 2, 83, 881] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex65 : Nat.Prime 298937 := by
+    apply prime_of_cert 298937 3 [2, 2, 2, 11, 43, 79] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex66 : Nat.Prime 321289 := by
+    apply prime_of_cert 321289 7 [2, 2, 2, 3, 11, 1217] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex67 : Nat.Prime 406093 := by
+    apply prime_of_cert 406093 6 [2, 2, 3, 43, 787] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex68 : Nat.Prime 529577 := by
+    apply prime_of_cert 529577 3 [2, 2, 2, 53, 1249] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex69 : Nat.Prime 589181 := by
+    apply prime_of_cert 589181 3 [2, 2, 5, 89, 331] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  exact ⟨primeIndex60, primeIndex61, primeIndex62, primeIndex63, primeIndex64, primeIndex65, primeIndex66, primeIndex67, primeIndex68, primeIndex69⟩
+
+private theorem primeIndex60 : Nat.Prime 189401 := primeBlock6.1
+
+private theorem primeIndex61 : Nat.Prime 247613 := primeBlock6.2.1
+
+private theorem primeIndex62 : Nat.Prime 257189 := primeBlock6.2.2.1
+
+private theorem primeIndex63 : Nat.Prime 267671 := primeBlock6.2.2.2.1
+
+private theorem primeIndex64 : Nat.Prime 292493 := primeBlock6.2.2.2.2.1
+
+private theorem primeIndex65 : Nat.Prime 298937 := primeBlock6.2.2.2.2.2.1
+
+private theorem primeIndex66 : Nat.Prime 321289 := primeBlock6.2.2.2.2.2.2.1
+
+private theorem primeIndex67 : Nat.Prime 406093 := primeBlock6.2.2.2.2.2.2.2.1
+
+private theorem primeIndex68 : Nat.Prime 529577 := primeBlock6.2.2.2.2.2.2.2.2.1
+
+private theorem primeIndex69 : Nat.Prime 589181 := primeBlock6.2.2.2.2.2.2.2.2.2
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+private theorem primeBlock7 : Nat.Prime 639043 ∧ Nat.Prime 661721 ∧ Nat.Prime 689713 ∧ Nat.Prime 713501 ∧ Nat.Prime 802073 ∧ Nat.Prime 1372981 ∧ Nat.Prime 1565867 ∧ Nat.Prime 1681003 ∧ Nat.Prime 1885151 ∧ Nat.Prime 2384497 := by
+  have primeIndex70 : Nat.Prime 639043 := by
+    apply prime_of_cert 639043 2 [2, 3, 73, 1459] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex71 : Nat.Prime 661721 := by
+    apply prime_of_cert 661721 3 [2, 2, 2, 5, 71, 233] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex72 : Nat.Prime 689713 := by
+    apply prime_of_cert 689713 5 [2, 2, 2, 2, 3, 14369] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex22
+      | decide +kernel
+  have primeIndex73 : Nat.Prime 713501 := by
+    apply prime_of_cert 713501 3 [2, 2, 5, 5, 5, 1427] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex74 : Nat.Prime 802073 := by
+    apply prime_of_cert 802073 3 [2, 2, 2, 107, 937] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex75 : Nat.Prime 1372981 := by
+    apply prime_of_cert 1372981 26 [2, 2, 3, 5, 7, 7, 467] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex76 : Nat.Prime 1565867 := by
+    apply prime_of_cert 1565867 2 [2, 19, 89, 463] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex77 : Nat.Prime 1681003 := by
+    apply prime_of_cert 1681003 11 [2, 3, 3, 47, 1987] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex78 : Nat.Prime 1885151 := by
+    apply prime_of_cert 1885151 7 [2, 5, 5, 37, 1019] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex79 : Nat.Prime 2384497 := by
+    apply prime_of_cert 2384497 5 [2, 2, 2, 2, 3, 3, 29, 571] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  exact ⟨primeIndex70, primeIndex71, primeIndex72, primeIndex73, primeIndex74, primeIndex75, primeIndex76, primeIndex77, primeIndex78, primeIndex79⟩
+
+private theorem primeIndex70 : Nat.Prime 639043 := primeBlock7.1
+
+private theorem primeIndex71 : Nat.Prime 661721 := primeBlock7.2.1
+
+private theorem primeIndex72 : Nat.Prime 689713 := primeBlock7.2.2.1
+
+private theorem primeIndex73 : Nat.Prime 713501 := primeBlock7.2.2.2.1
+
+private theorem primeIndex74 : Nat.Prime 802073 := primeBlock7.2.2.2.2.1
+
+private theorem primeIndex75 : Nat.Prime 1372981 := primeBlock7.2.2.2.2.2.1
+
+private theorem primeIndex76 : Nat.Prime 1565867 := primeBlock7.2.2.2.2.2.2.1
+
+private theorem primeIndex77 : Nat.Prime 1681003 := primeBlock7.2.2.2.2.2.2.2.1
+
+private theorem primeIndex78 : Nat.Prime 1885151 := primeBlock7.2.2.2.2.2.2.2.2.1
+
+private theorem primeIndex79 : Nat.Prime 2384497 := primeBlock7.2.2.2.2.2.2.2.2.2
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+private theorem primeBlock8 : Nat.Prime 2786321 ∧ Nat.Prime 3424073 ∧ Nat.Prime 3827221 ∧ Nat.Prime 4395497 ∧ Nat.Prime 4640777 ∧ Nat.Prime 5336381 ∧ Nat.Prime 7416361 ∧ Nat.Prime 13035571 ∧ Nat.Prime 13152673 ∧ Nat.Prime 13371103 := by
+  have primeIndex80 : Nat.Prime 2786321 := by
+    apply prime_of_cert 2786321 3 [2, 2, 2, 2, 5, 29, 1201] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex81 : Nat.Prime 3424073 := by
+    apply prime_of_cert 3424073 3 [2, 2, 2, 17, 17, 1481] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex82 : Nat.Prime 3827221 := by
+    apply prime_of_cert 3827221 6 [2, 2, 3, 5, 227, 281] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex83 : Nat.Prime 4395497 := by
+    apply prime_of_cert 4395497 3 [2, 2, 2, 7, 7, 11213] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex17
+      | decide +kernel
+  have primeIndex84 : Nat.Prime 4640777 := by
+    apply prime_of_cert 4640777 3 [2, 2, 2, 7, 79, 1049] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex85 : Nat.Prime 5336381 := by
+    apply prime_of_cert 5336381 3 [2, 2, 5, 7, 47, 811] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex86 : Nat.Prime 7416361 := by
+    apply prime_of_cert 7416361 11 [2, 2, 2, 3, 3, 3, 3, 3, 5, 7, 109] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex87 : Nat.Prime 13035571 := by
+    apply prime_of_cert 13035571 3 [2, 3, 5, 293, 1483] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex88 : Nat.Prime 13152673 := by
+    apply prime_of_cert 13152673 5 [2, 2, 2, 2, 2, 3, 3, 3, 13, 1171] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex89 : Nat.Prime 13371103 := by
+    apply prime_of_cert 13371103 3 [2, 3, 3, 3, 247613] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex61
+      | decide +kernel
+  exact ⟨primeIndex80, primeIndex81, primeIndex82, primeIndex83, primeIndex84, primeIndex85, primeIndex86, primeIndex87, primeIndex88, primeIndex89⟩
+
+private theorem primeIndex80 : Nat.Prime 2786321 := primeBlock8.1
+
+private theorem primeIndex81 : Nat.Prime 3424073 := primeBlock8.2.1
+
+private theorem primeIndex82 : Nat.Prime 3827221 := primeBlock8.2.2.1
+
+private theorem primeIndex83 : Nat.Prime 4395497 := primeBlock8.2.2.2.1
+
+private theorem primeIndex84 : Nat.Prime 4640777 := primeBlock8.2.2.2.2.1
+
+private theorem primeIndex85 : Nat.Prime 5336381 := primeBlock8.2.2.2.2.2.1
+
+private theorem primeIndex86 : Nat.Prime 7416361 := primeBlock8.2.2.2.2.2.2.1
+
+private theorem primeIndex87 : Nat.Prime 13035571 := primeBlock8.2.2.2.2.2.2.2.1
+
+private theorem primeIndex88 : Nat.Prime 13152673 := primeBlock8.2.2.2.2.2.2.2.2.1
+
+private theorem primeIndex89 : Nat.Prime 13371103 := primeBlock8.2.2.2.2.2.2.2.2.2
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+private theorem primeBlock9 : Nat.Prime 15594629 ∧ Nat.Prime 26071141 ∧ Nat.Prime 28277141 ∧ Nat.Prime 28564009 ∧ Nat.Prime 31815461 ∧ Nat.Prime 35564761 ∧ Nat.Prime 47392381 ∧ Nat.Prime 53484413 ∧ Nat.Prime 62248793 ∧ Nat.Prime 67887077 := by
+  have primeIndex90 : Nat.Prime 15594629 := by
+    apply prime_of_cert 15594629 10 [2, 2, 7, 241, 2311] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex91 : Nat.Prime 26071141 := by
+    apply prime_of_cert 26071141 7 [2, 2, 3, 5, 293, 1483] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex92 : Nat.Prime 28277141 := by
+    apply prime_of_cert 28277141 10 [2, 2, 5, 1123, 1259] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex93 : Nat.Prime 28564009 := by
+    apply prime_of_cert 28564009 7 [2, 2, 2, 3, 11, 257, 421] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex94 : Nat.Prime 31815461 := by
+    apply prime_of_cert 31815461 7 [2, 2, 5, 179, 8887] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex11
+      | decide +kernel
+  have primeIndex95 : Nat.Prime 35564761 := by
+    apply prime_of_cert 35564761 19 [2, 2, 2, 3, 3, 5, 7, 11, 1283] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex96 : Nat.Prime 47392381 := by
+    apply prime_of_cert 47392381 6 [2, 2, 3, 3, 5, 7, 29, 1297] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex97 : Nat.Prime 53484413 := by
+    apply prime_of_cert 53484413 2 [2, 2, 13371103] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl <;> first
+      | exact primeIndex89
+      | decide +kernel
+  have primeIndex98 : Nat.Prime 62248793 := by
+    apply prime_of_cert 62248793 3 [2, 2, 2, 61, 199, 641] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex99 : Nat.Prime 67887077 := by
+    apply prime_of_cert 67887077 3 [2, 2, 19, 23, 71, 547] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  exact ⟨primeIndex90, primeIndex91, primeIndex92, primeIndex93, primeIndex94, primeIndex95, primeIndex96, primeIndex97, primeIndex98, primeIndex99⟩
+
+private theorem primeIndex90 : Nat.Prime 15594629 := primeBlock9.1
+
+private theorem primeIndex91 : Nat.Prime 26071141 := primeBlock9.2.1
+
+private theorem primeIndex92 : Nat.Prime 28277141 := primeBlock9.2.2.1
+
+private theorem primeIndex93 : Nat.Prime 28564009 := primeBlock9.2.2.2.1
+
+private theorem primeIndex94 : Nat.Prime 31815461 := primeBlock9.2.2.2.2.1
+
+private theorem primeIndex95 : Nat.Prime 35564761 := primeBlock9.2.2.2.2.2.1
+
+private theorem primeIndex96 : Nat.Prime 47392381 := primeBlock9.2.2.2.2.2.2.1
+
+private theorem primeIndex97 : Nat.Prime 53484413 := primeBlock9.2.2.2.2.2.2.2.1
+
+private theorem primeIndex98 : Nat.Prime 62248793 := primeBlock9.2.2.2.2.2.2.2.2.1
+
+private theorem primeIndex99 : Nat.Prime 67887077 := primeBlock9.2.2.2.2.2.2.2.2.2
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+private theorem primeBlock10 : Nat.Prime 95110361 ∧ Nat.Prime 269665073 ∧ Nat.Prime 592880653 ∧ Nat.Prime 1283625913 ∧ Nat.Prime 1508116661 ∧ Nat.Prime 2164868701 ∧ Nat.Prime 5937987557 ∧ Nat.Prime 7981661881 ∧ Nat.Prime 20405494957 ∧ Nat.Prime 35273039401 := by
+  have primeIndex100 : Nat.Prime 95110361 := by
+    apply prime_of_cert 95110361 3 [2, 2, 2, 5, 59, 191, 211] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex101 : Nat.Prime 269665073 := by
+    apply prime_of_cert 269665073 3 [2, 2, 2, 2, 131, 128657] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex55
+      | decide +kernel
+  have primeIndex102 : Nat.Prime 592880653 := by
+    apply prime_of_cert 592880653 6 [2, 2, 3, 3, 7, 13, 137, 1321] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex103 : Nat.Prime 1283625913 := by
+    apply prime_of_cert 1283625913 5 [2, 2, 2, 3, 53484413] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex97
+      | decide +kernel
+  have primeIndex104 : Nat.Prime 1508116661 := by
+    apply prime_of_cert 1508116661 3 [2, 2, 5, 769, 98057] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex51
+      | decide +kernel
+  have primeIndex105 : Nat.Prime 2164868701 := by
+    apply prime_of_cert 2164868701 2 [2, 2, 3, 5, 5, 1847, 3907] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex106 : Nat.Prime 5937987557 := by
+    apply prime_of_cert 5937987557 2 [2, 2, 23, 101, 639043] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex70
+      | decide +kernel
+  have primeIndex107 : Nat.Prime 7981661881 := by
+    apply prime_of_cert 7981661881 11 [2, 2, 2, 3, 3, 5, 29, 29, 41, 643] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex108 : Nat.Prime 20405494957 := by
+    apply prime_of_cert 20405494957 14 [2, 2, 3, 7, 11, 953, 23173] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex30
+      | decide +kernel
+  have primeIndex109 : Nat.Prime 35273039401 := by
+    apply prime_of_cert 35273039401 7 [2, 2, 2, 3, 3, 5, 5, 47, 293, 1423] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  exact ⟨primeIndex100, primeIndex101, primeIndex102, primeIndex103, primeIndex104, primeIndex105, primeIndex106, primeIndex107, primeIndex108, primeIndex109⟩
+
+private theorem primeIndex100 : Nat.Prime 95110361 := primeBlock10.1
+
+private theorem primeIndex101 : Nat.Prime 269665073 := primeBlock10.2.1
+
+private theorem primeIndex102 : Nat.Prime 592880653 := primeBlock10.2.2.1
+
+private theorem primeIndex103 : Nat.Prime 1283625913 := primeBlock10.2.2.2.1
+
+private theorem primeIndex104 : Nat.Prime 1508116661 := primeBlock10.2.2.2.2.1
+
+private theorem primeIndex105 : Nat.Prime 2164868701 := primeBlock10.2.2.2.2.2.1
+
+private theorem primeIndex106 : Nat.Prime 5937987557 := primeBlock10.2.2.2.2.2.2.1
+
+private theorem primeIndex107 : Nat.Prime 7981661881 := primeBlock10.2.2.2.2.2.2.2.1
+
+private theorem primeIndex108 : Nat.Prime 20405494957 := primeBlock10.2.2.2.2.2.2.2.2.1
+
+private theorem primeIndex109 : Nat.Prime 35273039401 := primeBlock10.2.2.2.2.2.2.2.2.2
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+private theorem primeBlock11 : Nat.Prime 36716449417 ∧ Nat.Prime 55665356141 ∧ Nat.Prime 111349165273 ∧ Nat.Prime 141912771239 ∧ Nat.Prime 165768537521 ∧ Nat.Prime 177519233483 ∧ Nat.Prime 773339215189 ∧ Nat.Prime 1246977386971 ∧ Nat.Prime 1951402384429 ∧ Nat.Prime 4702664630197 := by
+  have primeIndex110 : Nat.Prime 36716449417 := by
+    apply prime_of_cert 36716449417 11 [2, 2, 2, 3, 977, 1565867] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex76
+      | decide +kernel
+  have primeIndex111 : Nat.Prime 55665356141 := by
+    apply prime_of_cert 55665356141 3 [2, 2, 5, 101, 1193, 23099] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex29
+      | decide +kernel
+  have primeIndex112 : Nat.Prime 111349165273 := by
+    apply prime_of_cert 111349165273 5 [2, 2, 2, 3, 47, 61, 331, 4889] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex113 : Nat.Prime 141912771239 := by
+    apply prime_of_cert 141912771239 13 [2, 7, 503, 1049, 19211] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex27
+      | decide +kernel
+  have primeIndex114 : Nat.Prime 165768537521 := by
+    apply prime_of_cert 165768537521 3 [2, 2, 2, 2, 5, 47, 2887, 15271] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex24
+      | decide +kernel
+  have primeIndex115 : Nat.Prime 177519233483 := by
+    apply prime_of_cert 177519233483 2 [2, 41, 2164868701] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl <;> first
+      | exact primeIndex105
+      | decide +kernel
+  have primeIndex116 : Nat.Prime 773339215189 := by
+    apply prime_of_cert 773339215189 6 [2, 2, 3, 443, 9283, 15671] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex12
+      | exact primeIndex25
+      | decide +kernel
+  have primeIndex117 : Nat.Prime 1246977386971 := by
+    apply prime_of_cert 1246977386971 2 [2, 3, 5, 7, 5937987557] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex106
+      | decide +kernel
+  have primeIndex118 : Nat.Prime 1951402384429 := by
+    apply prime_of_cert 1951402384429 14 [2, 2, 3, 7, 41, 317, 683, 2617] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  have primeIndex119 : Nat.Prime 4702664630197 := by
+    apply prime_of_cert 4702664630197 5 [2, 2, 3, 3, 13, 17, 857, 689713] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex72
+      | decide +kernel
+  exact ⟨primeIndex110, primeIndex111, primeIndex112, primeIndex113, primeIndex114, primeIndex115, primeIndex116, primeIndex117, primeIndex118, primeIndex119⟩
+
+private theorem primeIndex110 : Nat.Prime 36716449417 := primeBlock11.1
+
+private theorem primeIndex111 : Nat.Prime 55665356141 := primeBlock11.2.1
+
+private theorem primeIndex112 : Nat.Prime 111349165273 := primeBlock11.2.2.1
+
+private theorem primeIndex113 : Nat.Prime 141912771239 := primeBlock11.2.2.2.1
+
+private theorem primeIndex114 : Nat.Prime 165768537521 := primeBlock11.2.2.2.2.1
+
+private theorem primeIndex115 : Nat.Prime 177519233483 := primeBlock11.2.2.2.2.2.1
+
+private theorem primeIndex116 : Nat.Prime 773339215189 := primeBlock11.2.2.2.2.2.2.1
+
+private theorem primeIndex117 : Nat.Prime 1246977386971 := primeBlock11.2.2.2.2.2.2.2.1
+
+private theorem primeIndex118 : Nat.Prime 1951402384429 := primeBlock11.2.2.2.2.2.2.2.2.1
+
+private theorem primeIndex119 : Nat.Prime 4702664630197 := primeBlock11.2.2.2.2.2.2.2.2.2
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+private theorem primeBlock12 : Nat.Prime 30277164043193 ∧ Nat.Prime 33714884229217 ∧ Nat.Prime 76632896469061 ∧ Nat.Prime 110366155999741 ∧ Nat.Prime 541028249071570661 ∧ Nat.Prime 6773252811881236867 ∧ Nat.Prime 36684968468392674349 ∧ Nat.Prime 23360190343863455255753897 ∧ Nat.Prime 36123396542237915182866917 ∧ Nat.Prime 199505629454028359771143201093 := by
+  have primeIndex120 : Nat.Prime 30277164043193 := by
+    apply prime_of_cert 30277164043193 3 [2, 2, 2, 11, 881, 1459, 267671] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex63
+      | decide +kernel
+  have primeIndex121 : Nat.Prime 33714884229217 := by
+    apply prime_of_cert 33714884229217 5 [2, 2, 2, 2, 2, 3, 523, 15091, 44497] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex23
+      | exact primeIndex38
+      | decide +kernel
+  have primeIndex122 : Nat.Prime 76632896469061 := by
+    apply prime_of_cert 76632896469061 2 [2, 2, 3, 3, 3, 5, 141912771239] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex113
+      | decide +kernel
+  have primeIndex123 : Nat.Prime 110366155999741 := by
+    apply prime_of_cert 110366155999741 10 [2, 2, 3, 5, 1433, 1283625913] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex103
+      | decide +kernel
+  have primeIndex124 : Nat.Prime 541028249071570661 := by
+    apply prime_of_cert 541028249071570661 10 [2, 2, 5, 353, 76632896469061] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex122
+      | decide +kernel
+  have primeIndex125 : Nat.Prime 6773252811881236867 := by
+    apply prime_of_cert 6773252811881236867 2 [2, 3, 3, 11161, 33714884229217] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex16
+      | exact primeIndex121
+      | decide +kernel
+  have primeIndex126 : Nat.Prime 36684968468392674349 := by
+    apply prime_of_cert 36684968468392674349 6 [2, 2, 3, 907, 5981, 298937, 1885151] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex5
+      | exact primeIndex65
+      | exact primeIndex78
+      | decide +kernel
+  have primeIndex127 : Nat.Prime 23360190343863455255753897 := by
+    apply prime_of_cert 23360190343863455255753897 3 [2, 2, 2, 593, 727, 6773252811881236867] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex125
+      | decide +kernel
+  have primeIndex128 : Nat.Prime 36123396542237915182866917 := by
+    apply prime_of_cert 36123396542237915182866917 3 [2, 2, 7, 1103, 1499, 4395497, 177519233483] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex83
+      | exact primeIndex115
+      | decide +kernel
+  have primeIndex129 : Nat.Prime 199505629454028359771143201093 := by
+    apply prime_of_cert 199505629454028359771143201093 7 [2, 2, 3, 11, 23, 1291, 61687, 661721, 1246977386971] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex43
+      | exact primeIndex71
+      | exact primeIndex117
+      | decide +kernel
+  exact ⟨primeIndex120, primeIndex121, primeIndex122, primeIndex123, primeIndex124, primeIndex125, primeIndex126, primeIndex127, primeIndex128, primeIndex129⟩
+
+private theorem primeIndex120 : Nat.Prime 30277164043193 := primeBlock12.1
+
+private theorem primeIndex121 : Nat.Prime 33714884229217 := primeBlock12.2.1
+
+private theorem primeIndex122 : Nat.Prime 76632896469061 := primeBlock12.2.2.1
+
+private theorem primeIndex123 : Nat.Prime 110366155999741 := primeBlock12.2.2.2.1
+
+private theorem primeIndex124 : Nat.Prime 541028249071570661 := primeBlock12.2.2.2.2.1
+
+private theorem primeIndex125 : Nat.Prime 6773252811881236867 := primeBlock12.2.2.2.2.2.1
+
+private theorem primeIndex126 : Nat.Prime 36684968468392674349 := primeBlock12.2.2.2.2.2.2.1
+
+private theorem primeIndex127 : Nat.Prime 23360190343863455255753897 := primeBlock12.2.2.2.2.2.2.2.1
+
+private theorem primeIndex128 : Nat.Prime 36123396542237915182866917 := primeBlock12.2.2.2.2.2.2.2.2.1
+
+private theorem primeIndex129 : Nat.Prime 199505629454028359771143201093 := primeBlock12.2.2.2.2.2.2.2.2.2
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 0 in
+private theorem primeBlock13 : Nat.Prime 3108270227561166513471139050917630250627849827446163307471742778796333223910258298061 := by
+  have primeIndex130 : Nat.Prime 3108270227561166513471139050917630250627849827446163307471742778796333223910258298061 := by
+    apply prime_of_cert 3108270227561166513471139050917630250627849827446163307471742778796333223910258298061 7 [2, 2, 3, 3, 3, 5, 11, 29, 31, 41, 43, 71, 113, 127, 281, 283, 86171, 122921, 1681003, 7416361, 47392381, 35273039401, 111349165273, 165768537521] (by decide +kernel)
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first
+      | exact primeIndex47
+      | exact primeIndex54
+      | exact primeIndex77
+      | exact primeIndex86
+      | exact primeIndex96
+      | exact primeIndex109
+      | exact primeIndex112
+      | exact primeIndex114
+      | decide +kernel
+  exact primeIndex130
+
+private theorem primeIndex130 : Nat.Prime 3108270227561166513471139050917630250627849827446163307471742778796333223910258298061 := primeBlock13
+
 
 private theorem mod_of_dvd_two_mod_four {d m : ℕ} (hd : d ∣ m) (hd2 : d % 2 = 1) (hm : m % 4 = 2) :
     m % (2 * (2 * d)) = 2 * d := by
