@@ -1,5 +1,7 @@
 import OMAReductions.R_Erdos101_erdos_101_R3_H2_R1_H2_R2_H1_R3
 
+/-! The four-point incidence identity and its point-pencil bound. -/
+
 -- Step Erdos101.erdos_101.R3.H2.R1.H2.R2.H1.R3.H1: the incidence identity
 -- and point-pencil bound for four-point lines.
 -- Credit: @DomTheDeveloper; structural lemmas from @ubuwaits.
@@ -22,6 +24,6 @@ theorem OMA.solution :
           ∑ _L ∈ A, 4 :=
         Finset.sum_congr rfl fun L hL =>
           OMA.R_Erdos101_erdos_101_R3_H2_R1.four_points (hA L hL)
-      _ = 4 * A.card := by simp
+      _ = 4 * A.card := by simp [Nat.mul_comm]
   · intro p hp
     exact OMA.R_Erdos101_erdos_101_R3_H2_R1.pencil_bound hA hp
