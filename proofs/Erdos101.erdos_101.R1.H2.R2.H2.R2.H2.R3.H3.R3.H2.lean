@@ -1,16 +1,10 @@
 import OMAReductions.R_Erdos101_erdos_101_R1_H2_R2_H2_R2_H2_R3_H3_R3
 
-theorem OMA.solution : OMA.R_Erdos101_erdos_101_R1_H2_R2_H2_R2_H2_R3_H3_R3.H2 := by
-  intro F
-  rw [MvPolynomial.totalDegree]
-  apply Finset.sup_le
-  intro m hm
-  rw [MvPolynomial.mem_support_iff, MvPolynomial.coeff_pderiv] at hm
-  have hmem : m + Finsupp.single 1 1 ∈ F.support := by
-    rw [MvPolynomial.mem_support_iff]
-    intro h0
-    apply hm
-    simp [h0]
-  have hle := MvPolynomial.le_totalDegree hmem
-  refine le_trans ?_ hle
+-- A monomial m of the derivative comes from the monomial m + single i 1 of F (coeff_pderiv).
+
+open MvPolynomial
+
+theorem OMA.solution : OMA.R_Erdos101_erdos_101_R1_H2_R2_H2_R2_H2_R3_H3_R3.H2 := fun F => Finset.sup_le fun m hm => by
+  rw [mem_support_iff, coeff_pderiv] at hm
+  refine le_trans ?_ (le_totalDegree (mem_support_iff.2 (left_ne_zero_of_mul hm)))
   simp [Finsupp.sum_add_index']
