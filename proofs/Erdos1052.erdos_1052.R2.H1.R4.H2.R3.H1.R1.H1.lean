@@ -1,18 +1,8 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R2_H1_R4_H2_R3_H1_R1
 
--- Step Erdos1052.erdos_1052.R2.H1.R4.H2.R3.H1.R1.H1: hypothesis H1 of reduction Erdos1052.erdos_1052.R2.H1.R4.H2.R3.H1.R1
 -- Credit: @Ciphore
-
-theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R4_H2_R3_H1_R1.H1 := by
-  intro n
-  constructor
-  · rintro ⟨hs, hpos⟩
-    refine ⟨hpos, ?_⟩
-    rw [← OMA.R_Erdos1052_erdos_1052_R2.sum_udiv_eq_prod hpos.ne',
-      OMA.R_Erdos1052_erdos_1052_R2.sum_udiv_eq_sum_proper_add hpos.ne', hs]
-    omega
-  · rintro ⟨hpos, hprod⟩
-    refine ⟨?_, hpos⟩
-    have hsum := OMA.R_Erdos1052_erdos_1052_R2.sum_udiv_eq_sum_proper_add hpos.ne'
-    rw [OMA.R_Erdos1052_erdos_1052_R2.sum_udiv_eq_prod hpos.ne', hprod] at hsum
-    omega
+-- The unitary divisor sum equals the proper sum plus n and the product of (1 + p^a) (root reduction lemmas).
+open OMA.R_Erdos1052_erdos_1052_R2 in
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R4_H2_R3_H1_R1.H1 := fun n =>
+  ⟨fun h => ⟨h.2, by linarith [sum_udiv_eq_prod h.2.ne', sum_udiv_eq_sum_proper_add h.2.ne', h.1]⟩,
+   fun h => ⟨by linarith [sum_udiv_eq_prod h.1.ne', sum_udiv_eq_sum_proper_add h.1.ne', h.2], h.1⟩⟩
