@@ -1,18 +1,7 @@
 import OMAReductions.R_oeis_a020700_R2
-import Mathlib
 
-theorem OMA.solution : OMA.R_oeis_a020700_R2.H2 := by
-  intro a r ha hr
-  have hprod : ([3, a] ++ r.primeFactorsList).prod = 3 * a * r := by
-    rw [List.prod_append]
-    simp [Nat.prod_primeFactorsList (by omega : r ≠ 0), mul_assoc]
-  have hmem : ∀ p ∈ ([3, a] ++ r.primeFactorsList), p.Prime := by
-    intro p hp
-    simp at hp
-    rcases hp with rfl | rfl | hp
-    · exact Nat.prime_three
-    · exact ha
-    · exact hp.1
-  have hperm := Nat.primeFactorsList_unique hprod hmem
-  have hsum := hperm.sum_eq.symm
-  simpa [add_assoc] using hsum
+-- primeFactorsList of a product is a permutation of the concatenation (Nat.perm_primeFactorsList_mul).
+theorem OMA.solution : OMA.R_oeis_a020700_R2.H2 := fun {a r} ha hr => by
+  rw [(Nat.perm_primeFactorsList_mul (Nat.mul_ne_zero three_ne_zero ha.ne_zero) hr.ne').sum_eq, List.sum_append,
+    (Nat.perm_primeFactorsList_mul three_ne_zero ha.ne_zero).sum_eq, Nat.primeFactorsList_prime Nat.prime_three, Nat.primeFactorsList_prime ha]
+  simp [add_assoc]

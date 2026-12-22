@@ -1,24 +1,15 @@
 import OMAReductions.R_Erdos396_erdos_396_R1_H2_R2_H2_R1_H2_R4_H2_R2
 
-namespace OMAA6deLegendre2
-
-theorem count_one_eq_sum : ∀ l : List ℕ, (∀ x ∈ l, x < 2) → l.count 1 = l.sum
-  | [], _ => rfl
-  | a :: l, h => by
-    have ha : a < 2 := h a (by simp)
-    have ih := count_one_eq_sum l (fun x hx => h x (by simp [hx]))
-    grind
-
-theorem main : ∀ m : ℕ, (Nat.factorial m).factorization 2 + (Nat.digits 2 m).count 1 = m := by
-  intro m
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+-- Legendre (sub_one_mul_padicValNat_factorial) with p = 2: v_2(m!) = m - (digit sum), and binary digits sum to the count of ones.
+theorem OMA.solution : OMA.R_Erdos396_erdos_396_R1_H2_R2_H2_R1_H2_R4_H2_R2.H2 := fun m => by
+  have := Fact.mk Nat.prime_two
   have h := sub_one_mul_padicValNat_factorial (p := 2) m
-  have hle := Nat.digit_sum_le 2 m
-  have hc : (Nat.digits 2 m).count 1 = (Nat.digits 2 m).sum :=
-    count_one_eq_sum _ (fun x hx => Nat.digits_lt_base (by norm_num) hx)
-  rw [Nat.factorization_def _ Nat.prime_two, hc]
+  have e : ∀ l : List ℕ, (∀ x ∈ l, x < 2) → l.sum = l.count 1 := fun l => by
+    induction l with
+    | nil => simp
+    | cons x l ih => intro hl; have := hl x List.mem_cons_self; interval_cases x <;> simp_all <;> omega
+  rw [e _ fun x hx => Nat.digits_lt_base (by norm_num) hx] at h
+  rw [Nat.factorization_def _ Nat.prime_two]
+  have := Nat.digit_sum_le 2 m
+  rw [e _ fun x hx => Nat.digits_lt_base (by norm_num) hx] at this
   omega
-
-end OMAA6deLegendre2
-
-theorem OMA.solution : OMA.R_Erdos396_erdos_396_R1_H2_R2_H2_R1_H2_R4_H2_R2.H2 := OMAA6deLegendre2.main

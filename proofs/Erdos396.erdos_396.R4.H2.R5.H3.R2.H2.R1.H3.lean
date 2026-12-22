@@ -1,20 +1,7 @@
 import OMAReductions.R_Erdos396_erdos_396_R4_H2_R5_H3_R2_H2_R1
-import Mathlib
 
--- Step Erdos396.erdos_396.R4.H2.R5.H3.R2.H2.R1.H3: Kummer: the lowest base-p digit of q carries when doubled
 -- Credit: @jacobtop-tcg
-
-theorem OMA.solution : OMA.R_Erdos396_erdos_396_R4_H2_R5_H3_R2_H2_R1.H3 := by
-  intro p q hp hle
-  haveI := Fact.mk hp
-  have hq : q % p ≤ q := Nat.mod_le q p
-  have hlog : 0 < Nat.log p (2 * q) := Nat.log_pos hp.one_lt (by omega)
-  rw [Nat.factorization_def _ hp, Nat.centralBinom_eq_two_mul_choose,
-    padicValNat_choose (p := p) (n := 2 * q) (k := q) (b := Nat.log p (2 * q) + 1) (by omega) (Nat.lt_succ_self _)]
-  refine Nat.succ_le_of_lt (Finset.card_pos.mpr ⟨1, ?_⟩)
-  rw [Finset.mem_filter, Finset.mem_Ico]
-  refine ⟨⟨le_refl 1, by omega⟩, ?_⟩
-  rw [pow_one]
-  have e : 2 * q - q = q := by omega
-  rw [e]
-  omega
+-- Kummer (Nat.factorization_choose'): a base-p digit of n at least p/2 makes a carry in n + n, so p divides the central binomial.
+theorem OMA.solution : OMA.R_Erdos396_erdos_396_R4_H2_R5_H3_R2_H2_R1.H3 := fun p q hp hc => Nat.one_le_iff_ne_zero.2 (by
+  rw [Nat.centralBinom_eq_two_mul_choose, two_mul, Nat.factorization_choose' hp (by omega : Nat.log p (q + q) < 1 + 1 + Nat.log p (q + q))]
+  exact (Finset.card_pos.2 ⟨1, by simp; omega⟩).ne')

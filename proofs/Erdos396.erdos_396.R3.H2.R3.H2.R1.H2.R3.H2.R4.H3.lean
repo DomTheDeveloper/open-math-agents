@@ -1,24 +1,8 @@
 import OMAReductions.R_Erdos396_erdos_396_R3_H2_R3_H2_R1_H2_R3_H2_R4
-open Nat
 
-open Finset
-
-theorem OMA.solution : OMA.R_Erdos396_erdos_396_R3_H2_R3_H2_R1_H2_R3_H2_R4.H3 := by
-  intro p n hp ⟨r, hr⟩
-  have hquot := div_mul_le_self (n % p ^ (r + 1)) (p ^ r)
-  rw [pow_succ, mod_mul_right_div_self] at hquot
-  have hcarry : p ^ (r + 1) ≤ 2 * (n % p ^ (r + 1)) := by
-    calc p ^ (r + 1)
-        = p ^ r * p := by rw [pow_succ]
-      _ ≤ p ^ r * (2 * ((n / p ^ r) % p)) := mul_le_mul_left _ hr
-      _ = 2 * (((n / p ^ r) % p) * p ^ r) := by ring
-      _ ≤ 2 * (n % (p ^ r * p)) := mul_le_mul_left 2 hquot
-      _ = 2 * (n % p ^ (r + 1)) := by rw [pow_succ]
-  have hle_nn : p ^ (r + 1) ≤ n + n := by
-    have := mod_le n (p ^ (r + 1))
-    omega
-  have hlog : r + 1 ≤ log p (n + n) := le_log_of_pow_le hp.one_lt hle_nn
-  rw [centralBinom_eq_two_mul_choose, two_mul,
-    factorization_choose' hp (lt_succ_self (log p (n + n)))]
-  exact Finset.card_pos.mpr ⟨r + 1, Finset.mem_filter.mpr
-    ⟨Finset.mem_Ico.mpr ⟨succ_pos _, lt_succ_of_le hlog⟩, by omega⟩⟩
+-- Kummer (Nat.factorization_choose'): a base-p digit of n at least p/2 makes a carry in n + n, so p divides the central binomial.
+theorem OMA.solution : OMA.R_Erdos396_erdos_396_R3_H2_R3_H2_R1_H2_R3_H2_R4.H3 := fun p n hp ⟨r, hc⟩ => Nat.one_le_iff_ne_zero.2 (by
+  rw [Nat.centralBinom_eq_two_mul_choose, two_mul, Nat.factorization_choose' hp (by omega : Nat.log p (n + n) < r + 1 + 1 + Nat.log p (n + n))]
+  refine (Finset.card_pos.2 ⟨r + 1, Finset.mem_filter.2 ⟨Finset.mem_Ico.2 ⟨by omega, by omega⟩, ?_⟩⟩).ne'
+  rw [Nat.mod_pow_succ]
+  nlinarith [pow_succ p r, Nat.mul_le_mul_left (p ^ r) hc, Nat.zero_le (n % p ^ r)])

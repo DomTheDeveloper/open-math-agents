@@ -1,44 +1,12 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R2_H1_R2_H1_R1_H2_R2_H2_R1
 
--- Step Erdos1052.erdos_1052.R2.H1.R2.H1.R1.H2.R2.H2.R1.H1: hypothesis H1 of reduction Erdos1052.erdos_1052.R2.H1.R2.H1.R1.H2.R2.H2.R1
 -- Credit: @dogaozden
-
-namespace ODStep_Erdos1052_erdos_1052_R2_H1_R2_H1_R1_H2_R2_H2_R1_H1
-
-open EuclideanGeometry 
-open scoped BigOperators Classical
-
-
-theorem leaf : OMA.R_Erdos1052_erdos_1052_R2_H1_R2_H1_R1_H2_R2_H2_R1.H1 := by
-  unfold OMA.R_Erdos1052_erdos_1052_R2_H1_R2_H1_R1_H2_R2_H2_R1.H1
-  intro d e hd h2e hne
-  have he : e ≠ 0 := by rintro rfl; exact hne (dvd_zero d)
-  have hfd := (Nat.factorization_le_iff_dvd hd (by omega : 2 * e ≠ 0)).mpr h2e
-  have hfe2 : (2 * e).factorization = Finsupp.single 2 1 + e.factorization := by
-    rw [Nat.factorization_mul two_ne_zero he, Nat.Prime.factorization Nat.prime_two]
-  have hpt : ∀ q, d.factorization q ≤ ((Finsupp.single 2 1 + e.factorization : ℕ →₀ ℕ) q) := by
-    intro q; rw [← hfe2]
-    first
-    | exact hfd q
-    | exact Finsupp.le_def.mp hfd q
-  have key : d.factorization 2 = e.factorization 2 + 1 := by
-    have hle : d.factorization 2 ≤ e.factorization 2 + 1 := by
-      have := hpt 2; simpa [add_comm] using this
-    by_contra hneq
-    apply hne
-    rw [← Nat.factorization_le_iff_dvd hd he]
-    first
-    | (intro q
-       by_cases hq : q = 2
-       · subst hq; omega
-       · have := hpt q; simpa [Finsupp.single_apply, Ne.symm hq] using this)
-    | (refine Finsupp.le_def.mpr (fun q => ?_)
-       by_cases hq : q = 2
-       · subst hq; omega
-       · have := hpt q; simpa [Finsupp.single_apply, Ne.symm hq] using this)
-  rw [← Nat.factorization_def d Nat.prime_two, ← Nat.factorization_def e Nat.prime_two]
-  exact ⟨Nat.dvd_of_factorization_pos (by omega), key⟩
-
-end ODStep_Erdos1052_erdos_1052_R2_H1_R2_H1_R1_H2_R2_H2_R1_H1
-
-theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R2_H1_R1_H2_R2_H2_R1.H1 := ODStep_Erdos1052_erdos_1052_R2_H1_R2_H1_R1_H2_R2_H2_R1_H1.leaf
+-- If d were odd it would divide e; v_2(d) ≤ v_2(2e) = v_2(e) + 1, and v_2(d) ≤ v_2(e) would give d ∣ e via ordProj·ordCompl.
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R2_H1_R1_H2_R2_H2_R1.H1 := fun d e hd h hn => by
+  have e0 : e ≠ 0 := by rintro rfl; simp at hn
+  have c := Nat.coprime_ordCompl Nat.prime_two hd
+  refine ⟨by_contra fun c => hn ((Nat.prime_two.coprime_iff_not_dvd.2 c).symm.dvd_of_dvd_mul_left h), le_antisymm ?_ (by_contra fun l => hn ?_)⟩
+  · have := (padicValNat_dvd_iff_le (p := 2) (by omega : 2 * e ≠ 0)).1 (pow_padicValNat_dvd.trans h)
+    rwa [padicValNat.mul (by norm_num) e0, padicValNat.self (by norm_num), add_comm] at this
+  · rw [← Nat.ordProj_mul_ordCompl_eq_self d 2, Nat.factorization_def _ Nat.prime_two]
+    exact (c.pow_left _).mul_dvd_of_dvd_of_dvd ((pow_dvd_pow 2 (by omega)).trans pow_padicValNat_dvd) (c.symm.dvd_of_dvd_mul_left ((Nat.ordCompl_dvd d 2).trans h))
