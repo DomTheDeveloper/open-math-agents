@@ -1,21 +1,10 @@
 import OMAReductions.R_Erdos396_erdos_396_R2_H2_R2_H2_R1_H2_R1_H2_R1_H2_R2
-import Mathlib
 
--- Step Erdos396.erdos_396.R2.H2.R2.H2.R1.H2.R1.H2.R1.H2.R2.H1: hypothesis H1 of reduction Erdos396.erdos_396.R2.H2.R2.H2.R1.H2.R1.H2.R1.H2.R2
 -- Credit: @futurum-dev
-
-/-! Kummer: the p-adic valuation of C(2q, q) is the number of carry positions; if p divides it, the
-valuation is positive, so some carry position exists. -/
-
-theorem OMA.solution : OMA.R_Erdos396_erdos_396_R2_H2_R2_H2_R1_H2_R1_H2_R1_H2_R2.H1 := by
-  intro q p hp hdvd
-  have key := Nat.factorization_choose' (p := p) (n := q) (k := q)
-    (b := Nat.log p (q + q) + 1) hp (by omega)
-  have hpos : 0 < ((q + q).choose q).factorization p := by
-    have h1 : 0 < q.centralBinom.factorization p :=
-      hp.factorization_pos_of_dvd (Nat.centralBinom_ne_zero q) hdvd
-    rwa [Nat.centralBinom_eq_two_mul_choose, show 2 * q = q + q from two_mul q] at h1
-  rw [key] at hpos
-  obtain ⟨j, hj⟩ := Finset.card_pos.mp hpos
-  rw [Finset.mem_filter, Finset.mem_Ico] at hj
+-- Kummer (Nat.factorization_choose'): p ∣ C(2n, n) gives a carry place j in n + n, i.e. p^j ≤ 2 (n mod p^j).
+theorem OMA.solution : OMA.R_Erdos396_erdos_396_R2_H2_R2_H2_R1_H2_R1_H2_R1_H2_R2.H1 := fun q p hp h => by
+  have h' := hp.factorization_pos_of_dvd (Nat.centralBinom_ne_zero q) h
+  rw [Nat.centralBinom_eq_two_mul_choose, two_mul, Nat.factorization_choose' hp (lt_add_one _)] at h'
+  obtain ⟨j, hj⟩ := Finset.card_pos.1 h'
+  simp at hj
   exact ⟨j, hj.1.1, by omega⟩

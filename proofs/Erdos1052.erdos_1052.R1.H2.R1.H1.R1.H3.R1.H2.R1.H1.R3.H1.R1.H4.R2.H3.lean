@@ -1,51 +1,27 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R1_H2_R1_H1_R3_H1_R1_H4_R2
-import Mathlib
 
-theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R1_H2_R1_H1_R3_H1_R1_H4_R2.H3 := by
-  unfold OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R1_H2_R1_H1_R3_H1_R1_H4_R2.H3
-  intro n hn
-  have hn0 : n ≠ 0 := hn.2.ne'
-  obtain ⟨k, m, hm, rfl⟩ := Nat.exists_eq_two_pow_mul_odd hn0
-  have hv : padicValNat 2 (2 ^ k * m) = k := by
-    rw [padicValNat.mul (pow_ne_zero _ two_ne_zero) hm.pos.ne', padicValNat.prime_pow,
-      padicValNat.eq_zero_of_not_dvd hm.not_two_dvd_nat, add_zero]
-  refine ⟨m, hm, ?_, by rw [hv]⟩
-  by_contra hlt
-  push_neg at hlt
-  have hm1 : m = 1 := by
-    obtain ⟨r, hr⟩ := hm
+-- ∏ (1 + p^a) = 2n rules out a single prime factor, so some odd prime divides the odd part n / 2^v (lemmas of reduction Erdos1052.erdos_1052.R1.H2.R1.H1.R1).
+open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1 in
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R1_H2_R1_H1_R3_H1_R1_H4_R2.H3 := fun n h => by
+  have hP := prod_eq_two_mul h
+  have c2 : 2 ≤ n.primeFactors.card := by
+    by_contra c
+    obtain ⟨p, hp⟩ := Finset.card_le_one_iff_subset_singleton.1 (by omega : n.primeFactors.card ≤ 1)
+    have hn := Nat.prod_factorization_pow_eq_self h.2.ne'
+    rw [Finsupp.prod, Nat.support_factorization] at hn
+    rcases Finset.subset_singleton_iff.1 hp with e | e <;> rw [e] at hP hn <;> simp at hP hn
+    · omega
+    · obtain rfl : n = 1 := by omega
+      simp at e
+  obtain ⟨p, hp, h2⟩ : ∃ p ∈ n.primeFactors, p ≠ 2 := by
+    by_contra q
+    simp only [not_exists, not_and, not_not] at q
+    have := Finset.card_le_one.2 fun a ha b hb => (q a ha).trans (q b hb).symm
     omega
-  subst hm1
-  rw [mul_one] at hn
-  obtain ⟨hsum, hpos⟩ := hn
-  have hsub : Erdos1052.properUnitaryDivisors (2 ^ k) ⊆ {1} := by
-    intro d hd
-    simp only [Erdos1052.properUnitaryDivisors, Finset.mem_filter, Finset.mem_Ico] at hd
-    obtain ⟨⟨_, hdlt⟩, hdvd, hcop⟩ := hd
-    obtain ⟨j, hjk, rfl⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hdvd
-    rw [Finset.mem_singleton]
-    by_contra hj1
-    have hj : j ≠ 0 := by
-      rintro rfl
-      exact hj1 (pow_zero 2)
-    have hjk' : j ≠ k := by
-      rintro rfl
-      exact lt_irrefl _ hdlt
-    rw [Nat.pow_div hjk (by norm_num)] at hcop
-    have h1 : 2 ∣ 2 ^ j := dvd_pow_self 2 hj
-    have h2 : 2 ∣ 2 ^ (k - j) := dvd_pow_self 2 (by omega)
-    have h3 := Nat.dvd_gcd h1 h2
-    rw [Nat.Coprime.gcd_eq_one hcop] at h3
-    omega
-  have hle : (∑ i ∈ Erdos1052.properUnitaryDivisors (2 ^ k), i) ≤ ∑ i ∈ ({1} : Finset ℕ), i :=
-    Finset.sum_le_sum_of_subset hsub
-  rw [Finset.sum_singleton, hsum] at hle
-  have hk : k = 0 := by
-    by_contra hk
-    have : 2 ≤ 2 ^ k := by
-      calc 2 = 2 ^ 1 := by norm_num
-        _ ≤ 2 ^ k := Nat.pow_le_pow_right (by norm_num) (by omega)
-    omega
-  subst hk
-  revert hsum
-  decide
+  have d := pow_padicValNat_dvd (p := 2) (n := n)
+  have := (Nat.prime_of_mem_primeFactors hp).two_le
+  have := Nat.le_of_dvd (Nat.div_pos (Nat.le_of_dvd h.2 d) (by positivity))
+    ((Nat.Coprime.pow_right _ ((Nat.coprime_primes (Nat.prime_of_mem_primeFactors hp) Nat.prime_two).2 h2)).dvd_of_dvd_mul_left
+      ((Nat.mul_div_cancel' d).symm ▸ Nat.dvd_of_mem_primeFactors hp))
+  exact ⟨_, Nat.odd_iff.2 (Nat.two_dvd_ne_zero.1 fun e => pow_succ_padicValNat_not_dvd h.2.ne'
+    (pow_succ 2 _ ▸ Nat.mul_dvd_of_dvd_div d e)), by omega, (Nat.mul_div_cancel' d).symm⟩

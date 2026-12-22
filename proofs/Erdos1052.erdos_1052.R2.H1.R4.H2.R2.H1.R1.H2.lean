@@ -1,46 +1,15 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R2_H1_R4_H2_R2_H1_R1
-import Mathlib
 
--- Step Erdos1052.erdos_1052.R2.H1.R4.H2.R2.H1.R1.H2
 -- Credit: @bgross0; valuation counting argument adapted from @dogaozden's
--- accepted Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R1.H3 proof.
-
-open scoped Classical BigOperators
-
-theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R4_H2_R2_H1_R1.H2 := by
-  intro n hperfect
-  have hn0 : 0 < n := hperfect.2
-  have hid : (∏ p ∈ n.primeFactors, (1 + p ^ n.factorization p)) = 2 * n :=
-    (OMA.R_Erdos1052_erdos_1052_R2.sum_udiv_eq_prod hn0.ne').symm.trans
-      (OMA.R_Erdos1052_erdos_1052_R2.sum_udiv_of_isUnitaryPerfect hperfect).2
-  have hn : n ≠ 0 := hn0.ne'
-  have hne : ∀ p ∈ n.primeFactors, (1 + p ^ n.factorization p) ≠ 0 := fun p _ => by positivity
-  have key : (∏ p ∈ n.primeFactors, (1 + p ^ n.factorization p)).factorization 2
-      = ∑ p ∈ n.primeFactors, (1 + p ^ n.factorization p).factorization 2 := by
-    rw [Nat.factorization_prod hne, Finsupp.finsetSum_apply]
-  have rhs : (2 * n).factorization 2 = 1 + n.factorization 2 := by
-    rw [Nat.factorization_mul (by norm_num) hn, Finsupp.add_apply,
-      Nat.Prime.factorization_self Nat.prime_two]
-  have one_le : ∀ p ∈ n.primeFactors.erase 2, 1 ≤ (1 + p ^ n.factorization p).factorization 2 := by
-    intro p hp
-    have hpp := Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_erase hp)
-    have hp2 := Finset.ne_of_mem_erase hp
-    have hodd : Odd (p ^ n.factorization p) := (hpp.odd_of_ne_two hp2).pow
-    obtain ⟨k, hk⟩ := hodd
-    exact Nat.prime_two.factorization_pos_of_dvd (by positivity) ⟨k + 1, by omega⟩
-  have lower : (n.primeFactors.erase 2).card ≤
-      ∑ p ∈ n.primeFactors.erase 2, (1 + p ^ n.factorization p).factorization 2 := by
-    rw [Finset.card_eq_sum_ones]
-    exact Finset.sum_le_sum one_le
-  have sub : ∑ p ∈ n.primeFactors.erase 2, (1 + p ^ n.factorization p).factorization 2 ≤
-      ∑ p ∈ n.primeFactors, (1 + p ^ n.factorization p).factorization 2 :=
-    Finset.sum_le_sum_of_subset (Finset.erase_subset _ _)
-  rw [← key, hid, rhs] at sub
-  have hc : n.primeFactors.card ≤ (n.primeFactors.erase 2).card + 1 := by
-    by_cases h2 : 2 ∈ n.primeFactors
-    · rw [Finset.card_erase_of_mem h2]
-      have := Finset.card_pos.mpr ⟨2, h2⟩
-      omega
-    · rw [Finset.erase_eq_of_notMem h2]
-      omega
+-- Each odd prime power p^a makes 1 + p^a even, so 2^(number of odd primes) divides ∏ (1 + p^a) = 2n (lemmas of reduction Erdos1052.erdos_1052.R2).
+open OMA.R_Erdos1052_erdos_1052_R2 in
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R4_H2_R2_H1_R1.H2 := fun n h => by
+  have : 2 ^ (n.primeFactors.erase 2).card ∣ 2 * n := by
+    rw [← (sum_udiv_of_isUnitaryPerfect h).2, sum_udiv_eq_prod h.2.ne', ← Finset.prod_const]
+    exact (Finset.prod_dvd_prod_of_dvd _ _ fun p hp => (odd_one.add_odd ((Nat.prime_of_mem_primeFactors
+      (Finset.mem_of_mem_erase hp)).eq_two_or_odd'.resolve_left (Finset.ne_of_mem_erase hp)).pow).two_dvd).trans
+      (Finset.prod_dvd_prod_of_subset _ _ _ (Finset.erase_subset _ _))
+  have := (Nat.prime_two.pow_dvd_iff_le_factorization (by simp [h.2.ne'])).1 this
+  simp [Nat.factorization_mul, h.2.ne', Nat.prime_two.factorization_self] at this
+  have := Finset.pred_card_le_card_erase (s := n.primeFactors) (a := 2)
   omega

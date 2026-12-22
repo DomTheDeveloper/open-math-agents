@@ -1,16 +1,8 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R13_H3_R1
-import Mathlib
 
+-- Unitary divisor sum = ∏ (1 + p^a) and proper sum = full sum minus n (unitary-divisor lemmas of reduction Erdos1052.erdos_1052.R13).
 open OMA.R_Erdos1052_erdos_1052_R13 in
-theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R13_H3_R1.H1 := by
-  intro n
-  constructor
-  · intro h
-    exact ⟨h.2, prod_eq_two_mul h⟩
-  · rintro ⟨hpos, hp⟩
-    refine ⟨?_, hpos⟩
-    have hs := sum_udiv_eq_prod hpos.ne'
-    have h2 := hs.trans hp
-    have h3 := Finset.sum_erase_add (Finset.filter (fun d => Nat.Coprime d (n / d)) n.divisors) (fun d => d) (self_mem_udiv hpos.ne')
-    rw [← proper_eq_erase] at h3
-    omega
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R13_H3_R1.H1 := fun n => ⟨fun h => ⟨h.2, prod_eq_two_mul h⟩, fun h => ⟨by
+  have := sum_udiv_eq_prod h.1.ne'
+  rw [← Finset.sum_erase_add _ _ (self_mem_udiv h.1.ne'), ← proper_eq_erase, h.2] at this
+  omega, h.1⟩⟩
